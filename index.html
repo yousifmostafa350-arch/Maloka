@@ -400,50 +400,66 @@ check();
 (()=>{
  const main=document.querySelector('main');
  if(!main) return;
- const oldGrid=document.getElementById('homeGrid'); if(oldGrid) oldGrid.remove();
- const oldView=document.getElementById('pageView'); if(oldView) oldView.remove();
- const intro=document.createElement('header'); intro.id='homeIntro';
+ const oldGrid=document.getElementById('homeGrid');if(oldGrid)oldGrid.remove();
+ const oldView=document.getElementById('pageView');if(oldView)oldView.remove();
+ const intro=document.createElement('div');intro.id='homeIntro';
  ['welcomeTitle','today','show','arch','warn'].forEach(id=>{const el=document.getElementById(id);if(el)intro.appendChild(el)});
- const quote=main.querySelector(':scope > blockquote'); if(quote)intro.insertBefore(quote,intro.children[2]||null);
- const sections=Array.from(main.querySelectorAll(':scope > details'));
- const grid=document.createElement('div');grid.id='homeGrid';grid.setAttribute('aria-label','أقسام ملوكة');
- const view=document.createElement('section');view.id='pageView';view.hidden=true;view.setAttribute('aria-live','polite');
- const panel=document.createElement('div');panel.className='page-content';
+ const quote=main.querySelector(':scope > blockquote');if(quote)intro.insertBefore(quote,intro.children[2]||null);
+ const sections=Array.from(main.querySelectorAll(':scope > details')).filter(d=>!d.classList.contains('extra-card'));
+ const grid=document.createElement('div');grid.id='homeGrid';
+ const view=document.createElement('section');view.id='pageView';view.hidden=true;
+ const top=document.createElement('div');top.className='page-top';
  const back=document.createElement('button');back.type='button';back.className='alt';back.textContent='← رجوع للرئيسية';
- const heading=document.createElement('h2');
- const top=document.createElement('div');top.className='page-top';top.append(back,heading);
+ const heading=document.createElement('h2');top.append(back,heading);
+ const panel=document.createElement('div');panel.className='page-content';
  view.append(top,panel);
- const icons=['🌷','🌳','🌱','📝','🌙','🤲','🌱','📚','🌼','⚙️','💌','✨','🗓️','🎀','👑','🌸'];
+ const icons=['🌷','🌳','📝','🌷','🤲','🌙','📚','🌱','💾','🌼','💌','✨'];
+ function goHome(){
+   view.hidden=true;intro.hidden=false;grid.hidden=false;
+   sections.forEach(d=>{d.hidden=true});
+   window.scrollTo(0,0);
+ }
+ function showSection(detail,title){
+   if(!detail)return;
+   heading.textContent=title;
+   sections.forEach(d=>{d.hidden=true});
+   detail.hidden=false;detail.open=true;
+   panel.replaceChildren(detail);
+   intro.hidden=true;grid.hidden=true;view.hidden=false;
+   window.scrollTo(0,0);
+ }
  sections.forEach((detail,index)=>{
    const summary=Array.from(detail.children).find(el=>el.tagName==='SUMMARY');
-   const title=(summary?.textContent||'قسم ملوكة').trim();
+   const title=(summary?summary.textContent:'قسم ملوكة').trim();
    if(summary)summary.remove();
-   detail.open=true;detail.hidden=true;detail.classList.add('maloka-section');
-   const tile=document.createElement('button');tile.type='button';tile.className='home-tile';tile.dataset.section=String(index);
+   detail.hidden=true;detail.open=true;detail.classList.add('maloka-section');
+   const tile=document.createElement('button');
+   tile.type='button';tile.className='home-tile';
    tile.setAttribute('aria-label','فتح '+title);
-   const icon=document.createElement('span');icon.className='tile-icon';icon.textContent=icons[index]||'✨';
-   const name=document.createElement('span');name.className='tile-name';name.textContent=title;
-   tile.append(icon,name);grid.appendChild(tile);
+   tile.innerHTML='<span class="tile-icon">'+(icons[index]||'✨')+'</span><span class="tile-name"></span>';
+   tile.querySelector('.tile-name').textContent=title;
+   tile.addEventListener('click',function(ev){
+     ev.preventDefault();
+     ev.stopPropagation();
+     showSection(detail,title);
+   },false);
+   tile.addEventListener('touchend',function(ev){
+     ev.preventDefault();
+     showSection(detail,title);
+   },{passive:false});
+   grid.appendChild(tile);
  });
- function home(){view.hidden=true;intro.hidden=false;grid.hidden=false;window.scrollTo(0,0)}
- function open(index){
-   const detail=sections[index];if(!detail)return;
-   sections.forEach(d=>d.hidden=true);
-   heading.textContent=detail.dataset.sectionTitle||grid.children[index]?.querySelector('.tile-name')?.textContent||'قسم ملوكة';
-   detail.hidden=false;detail.open=true;panel.replaceChildren(detail);
-   intro.hidden=true;grid.hidden=true;view.hidden=false;window.scrollTo(0,0);
- }
- sections.forEach((d,i)=>{d.dataset.sectionTitle=grid.children[i]?.querySelector('.tile-name')?.textContent||'قسم ملوكة'});
- back.addEventListener('click',home);
- grid.addEventListener('click',event=>{const tile=event.target.closest('button[data-section]');if(tile)open(Number(tile.dataset.section))});
+ back.addEventListener('click',function(ev){ev.preventDefault();goHome()});
  const archive=document.getElementById('archive');
  if(archive){
    const tile=document.createElement('button');tile.type='button';tile.className='home-tile';
    tile.innerHTML='<span class="tile-icon">💌</span><span class="tile-name">أرشيف الرسائل</span>';
-   tile.addEventListener('click',()=>{heading.textContent='أرشيف الرسائل';archive.hidden=false;panel.replaceChildren(archive);intro.hidden=true;grid.hidden=true;view.hidden=false;window.scrollTo(0,0)});
+   tile.addEventListener('click',function(){heading.textContent='أرشيف الرسائل';archive.hidden=false;panel.replaceChildren(archive);intro.hidden=true;grid.hidden=true;view.hidden=false;window.scrollTo(0,0)});
    grid.appendChild(tile);
  }
- main.insertBefore(intro,main.firstChild);main.insertBefore(grid,intro.nextSibling);main.appendChild(view);
+ main.insertBefore(intro,main.firstChild);
+ main.insertBefore(grid,intro.nextSibling);
+ main.appendChild(view);
  const archButton=document.getElementById('arch');if(archButton)archButton.hidden=true;
 })();
 </script>
