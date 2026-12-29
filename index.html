@@ -437,7 +437,13 @@ check();
    button.innerHTML='<span class="tile-icon">'+emoji+'</span><span class="tile-name"></span>';
    button.querySelector('.tile-name').textContent=label;button.addEventListener('click',fn);return button;
  }
- function showAdhkar(kind){const content=makeAdhkarPage(kind);showPage('أذكار '+kind,content,showAdhkarMenu)}
+ function showAdhkar(kind){
+   const section=kind==='النوم'?oldSleep:oldMorning;
+   if(!section){showPage('أذكار '+kind,document.createTextNode('محتوى الأذكار غير متاح حاليًا.'),showAdhkarMenu);return}
+   section.hidden=false;section.removeAttribute('aria-hidden');section.open=true;
+   const title=kind==='النوم'?'أذكار النوم':'أذكار الصباح والمساء';
+   showPage(title,section,showAdhkarMenu);
+ }
  function showAdhkarMenu(){
    subPage.replaceChildren();
    subPage.append(menuButton('أذكار الصباح','🌅',()=>showAdhkar('الصباح')),menuButton('أذكار المساء','🌇',()=>showAdhkar('المساء')),menuButton('أذكار النوم','🌙',()=>showAdhkar('النوم')));
