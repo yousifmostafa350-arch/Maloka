@@ -497,7 +497,7 @@ main{background:transparent!important}
 .quran-verses{max-height:62vh;overflow:auto;padding:8px;border:1px solid rgba(201,154,67,.45);border-radius:16px}
 @media(max-width:420px){#homeGrid,.adhkar-menu{gap:8px}.adhkar-item{padding:10px}}
 </style>
-<script src="./adhkar-data.js"></script>
+<script src="./adhkar-data.js?v=20261230-adhkar1"></script>
 <script id="maloka-complete-adhkar">
 (()=>{
  const morning=document.querySelector('details > summary')?.parentElement;
@@ -506,7 +506,7 @@ main{background:transparent!important}
  const sleepSection=all.find(d=>/أذكار النوم/.test(d.querySelector(':scope>summary')?.textContent||''));
  if(!daySection||!sleepSection)return;
  const {morning:morningItems,evening:eveningItems,sleep:sleepItems}=window.MALOKA_DAILY_ADHKAR;
- const storeKey='maloka-adhkar-done-v2-'+new Date().toLocaleDateString('en-CA');
+ const storeKey='maloka-adhkar-done-v3-'+new Date().toLocaleDateString('en-CA');
  let done={},progress={};try{done=JSON.parse(localStorage.getItem(storeKey)||'{}');progress=JSON.parse(localStorage.getItem(storeKey+'-progress')||'{}')}catch(e){}
  function renderItems(section,items,prefix){
   let root=section.querySelector('.complete-adhkar-list');
