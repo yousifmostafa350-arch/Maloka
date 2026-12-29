@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رحلة ملوكة 🌸</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#fff0f5">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="claude:search" content="صفحة عربية بألوان وردية ولافندر فيها رسالة يومية قصيرة باللهجة المصرية وأرشيف للرسائل السابقة. Daily message journal page.">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff7f3;--card:#fff;--ink:#4a2f4f;--soft:#80627f;--rose:#b83f70;--on:#fff;--lav:#ece3fb;--pink:#ffe0ea;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#211827;--card:#2e2236;--ink:#f8e9f2;--soft:#c7adc6;--rose:#f39abb;--on:#32101f;--lav:#3b2e52;--pink:#4a2a3b}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#211827;--card:#2e2236;--ink:#f8e9f2;--soft:#c7adc6;--rose:#f39abb;--on:#32101f;--lav:#3b2e52;--pink:#4a2a3b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.8 Tajawal,sans-serif}
+main{max-width:34rem;margin:auto;padding:24px 18px}
+h1,h2,.msg{font-family:'El Messiri',serif;line-height:1.6;margin:0}
+.soft{color:var(--soft);margin:4px 0}
+blockquote{margin:24px 0;padding:22px;background:var(--lav);border-radius:80px 80px 20px 20px;text-align:center}
+button{font:700 1rem Tajawal,sans-serif;border:0;border-radius:99px;padding:11px 22px;background:var(--rose);color:var(--on);cursor:pointer;margin:4px}
+button.alt{background:var(--pink);color:var(--ink)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+dialog{width:min(92vw,28rem);max-height:85vh;border:6px double var(--rose);border-radius:160px 160px 28px 28px;background:var(--pink);color:var(--ink);text-align:center;padding:36px 22px 22px}
+dialog::backdrop{background:rgba(50,20,50,.55)}
+dialog[open]{animation:in .7s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(18px)}}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+.msg{font-size:1.45rem;margin:16px 0}
+li{background:var(--card);border-radius:18px;padding:14px 16px;margin:10px 0;list-style:none}
+ul{padding:0}
+</style>
+</head>
+<body>
+<main>
+<h1 id="welcomeTitle">أهلًا يا ملوكة 🌷</h1>
+<p class="soft" id="today"></p>
+<blockquote><h2>مش لازم أكون خالية من الخوف عشان أعيش يومي، أنا بتعلم أعيش حياتي حتى لو الخوف موجود.</h2></blockquote>
+<button id="show">رسالة اليوم 💌</button>
+<button class="alt" id="arch" aria-expanded="false">أرشيف الرسائل</button>
+<details class="extra-card" open><summary>وقت ما القلق يعلى 🌷</summary>
+<p>مش مطلوب منك تحلي كل الأفكار دلوقتي. خدي المساعدة خطوة خطوة، وممكن كمان تكلمي شخص موثوق جنبك.</p>
+<div class="msg-card"><strong>1. وقفة صغيرة</strong><p>حطي رجلك على الأرض، وبصي حواليكي وسمّي 3 حاجات شايفاها. خدي نفس طبيعي وهادئ من غير إجبار.</p></div>
+<div class="msg-card"><strong>2. سمّي اللي بيحصل</strong><p>«دي فكرة خوف، مش معلومة مؤكدة. مش لازم أجاوب عليها حالًا».</p></div>
+<div class="msg-card"><strong>3. اختاري خطوة دلوقتي</strong><p>ارجعي لنشاط بسيط، أو اقعدي مع حد بتثقي فيه. طلب الدعم مش فشل.</p></div>
+<label>إيه اللي محتاجاه دلوقتي؟<select id="helpNeed"><option>عاوزة أهدى وأرجع للحظة الحالية</option><option>عاوزة أتكلم مع حد موثوق</option><option>عاوزة أكتب اللي شاغلني</option><option>عاوزة أرجع لنشاط بسيط</option></select></label>
+<button id="helpStart">ابدئي خطوة المساعدة</button><p id="helpResult" role="status"></p>
+<p class="tiny">لو حاسة إنك مش آمنة أو مش قادرة تتعاملي مع الموقف، روحي فورًا لشخص بالغ موثوق واطلبي منه يبقى معاكي ويتواصل مع المختص أو الطوارئ عند الضرورة. التطبيق مش بديل عن العلاج أو المساعدة المباشرة.</p>
+</details>
+<p class="soft" id="warn" role="status"></p>
+<section id="archive" hidden><h2>رسائلك السابقة</h2><ul id="list"></ul></section>
+<style>
+details{background:var(--card);border-radius:24px;padding:14px 16px;margin:14px 0}
+summary{font:700 1.3rem 'El Messiri',serif;cursor:pointer}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--lav);border-radius:14px;padding:8px 12px;margin:4px 0}
+#study{text-align:center}#clock{font:700 3rem 'El Messiri',serif}svg{width:100%;max-width:240px}
+[aria-pressed=true]{outline:3px solid var(--rose)}
+</style>
+<details id="study" open><summary>Study with me 🌳</summary>
+<label>وقت المذاكرة (دقايق)<input id="mins" type="number" min="1" max="180" value="25"></label>
+<label>وقت الراحة (دقايق)<input id="brk" type="number" min="1" max="60" value="5"></label>
+<svg viewBox="0 0 200 200" role="img" aria-label="شجرة بتكبر مع الوقت"><ellipse cx="100" cy="185" rx="70" ry="10" fill="#c99a7a"/>
+<g id="tree"><path d="M93 185Q98 140 96 95h8Q102 140 107 185z" fill="#9a6b4f"/><g id="crown"><g fill="#8fcf9b"><circle cx="100" cy="70" r="42"/><circle cx="68" cy="95" r="28"/><circle cx="132" cy="95" r="28"/></g><g id="bloom" font-size="18"><text x="72" y="70">🌸</text><text x="112" y="60">🌸</text><text x="95" y="100">🌷</text><text x="125" y="102">🌸</text></g></g></g></svg>
+<div id="clock" role="timer">25:00</div><p id="say" role="status">ازرعي شجرتك وابدئي.</p>
+<button id="go">ابدئي المذاكرة</button><button class="alt" id="stop">إيقاف</button>
+<p>أصوات للتركيز 🎧</p>
+<button class="alt" data-s="rain" aria-pressed="false">مطر 🌧️</button><button class="alt" data-s="fire" aria-pressed="false">نار وخشب 🔥</button><button class="alt" data-s="nature" aria-pressed="false">زرع وعصافير 🌿</button>
+<label>علو الصوت<input id="vol" type="range" min="0" max="100" value="40"></label>
+</details>
+<details><summary>رحلتي نحو الاستقلال 🌷</summary>
+<p class="soft">تقدري تعيدي أي يوم. النجاح إنك تكملي يومك، مش إن القلق يختفي. ولو القلق مأثر على حياتك، كلمي أخصائي وحد كبير بتثقي فيه.</p>
+<p id="prog"></p><select id="day" aria-label="اختاري اليوم"></select><div id="info"></div>
+<textarea id="exp" placeholder="كتبتي إيه عن التجربة؟"></textarea><textarea id="learned" placeholder="اتعلمت إيه؟"></textarea>
+<label>تقييمك لليوم<select id="rate"><option value="">من غير تقييم</option><option>هادي</option><option>عادي</option><option>تقيل</option></select></label>
+<button id="done">خلصت تدريب اليوم</button><p id="jmsg" role="status"></p></details>
+<details><summary>كلام بيني وبين نفسي 📝</summary>
+<textarea id="note" rows="4" placeholder="يومك كان عامل إزاي؟ إيه الحلو اللي حصل؟"></textarea><button id="add">احفظي</button><p id="nmsg" role="status"></p>
+<input id="find" placeholder="دوري في يومياتك"><ul id="notes"></ul></details>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+// timer
+let T=load('moloka-timer',null),ac,master;
+const audio=()=>{if(!ac){ac=new(window.AudioContext||webkitAudioContext);master=ac.createGain();master.gain.value=$('vol').value/100;master.connect(ac.destination)}ac.resume()};
+function tree(p){$('tree').style.cssText=`transform-origin:100px 185px;transform:scale(${.18+.82*p})`;$('bloom').style.opacity=p>.85?1:0}
+function chime(){if(!ac)return;[523,659,784].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.25;o.frequency.value=f;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.8);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.8)})}
+function notify(t){chime();navigator.vibrate?.(300);try{if(Notification.permission==='granted')new Notification(t)}catch(e){}}
+const start=(mode,m)=>{T={mode,total:m*60000,end:Date.now()+m*60000};put('moloka-timer',T);tick()};
+const clock=ms=>{const s=Math.ceil(ms/1000);$('clock').textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const val=(id,d,max)=>Math.min(max,Math.max(1,+$(id).value||d));
+function tick(){if(!T)return;const left=T.end-Date.now(),study=T.mode==='study';
+if(left>0){clock(left);tree(study?1-left/T.total:1);$('say').textContent=study?'شجرتك بتكبر 🌱':'وقت الراحة، قومي اشربي مية وحركي جسمك ☕';return}
+if(study){const msg='عاش عليكي، قدرتي تاخدي خطوة 🌸';notify(msg+' خدي راحة');tree(1);start('rest',val('brk',5,60));$('say').textContent=msg+' دلوقتي خدي راحتك.'}
+else{T=null;put('moloka-timer',T);clock(0);$('say').textContent='الراحة خلصت. تقدري تزرعي شجرة جديدة.';notify('الراحة خلصت')}}
+$('go').onclick=()=>{audio();try{Notification.requestPermission()}catch(e){}start('study',val('mins',25,180))};
+$('stop').onclick=()=>{T=null;put('moloka-timer',T);tree(0);clock(val('mins',25,180)*60000);$('say').textContent='وقفنا. ارجعي وقت ما تحبي.'};
+$('mins').oninput=()=>{if(!T)clock(val('mins',25,180)*60000)};
+tree(0);tick();setInterval(tick,500);
+// sounds (generated in the browser, no files)
+const on={};
+function noise(type,freq,level){const b=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;l=(l+.02*w)/1.02;d[i]=type==='brown'?l*3.5:w}
+const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;s.loop=true;f.type='lowpass';f.frequency.value=freq;g.gain.value=level;s.connect(f).connect(g).connect(master);s.start();return s}
+function blip(f1,f2,dur,level){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(level,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(master);o.start(t);o.stop(t+dur)}
+function play(n){if(n==='rain'){const s=noise('white',2500,.25);return()=>s.stop()}
+const s=noise('brown',n==='fire'?600:900,.5);
+const i=setInterval(()=>{if(n==='fire'){if(Math.random()<.45)blip(800+Math.random()*2500,100,.025,.2)}else if(Math.random()<.08){const f=2200+Math.random()*1500;blip(f,f*1.35,.12,.07);setTimeout(()=>blip(f*1.1,f*.9,.15,.06),170)}},100);
+return()=>{s.stop();clearInterval(i)}}
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{audio();const n=b.dataset.s;if(on[n]){on[n]();delete on[n]}else on[n]=play(n);b.setAttribute('aria-pressed',!!on[n])});
+$('vol').oninput=()=>{if(master)master.gain.value=$('vol').value/100};
+// journey: title|idea|training|activity|study
+const D=`سمّي الفكرة|الفكرة حاجة عقلك بيقولها، مش لازم تكون حقيقة.|لما تيجي فكرة قولي: دي فكرة خوف.|رتبي مكتبك.|اقري صفحة.
+فكرة ولا حقيقة|الحقيقة ليها دليل قدامك دلوقتي.|اكتبي فكرة، وتحتها اللي حاصل فعلًا.|امشي عشر دقايق في مكان آمن.|لخصي فقرة.
+جسمي وقت القلق|القلق ممكن يظهر في الجسم، ولو عرض جديد أو مقلق قولي لأهلك.|لاحظي تلات إحساسات من غير ما تفسريهم.|اشربي مية واتمطي.|ذاكري 15 دقيقة.
+من غير خناقة|مش لازم تردي على كل فكرة.|سيبي الفكرة وارجعي للي في إيدك.|ساعدي في حاجة في البيت.|حلي تلات أسئلة.
+عدم اليقين|محدش معاه ضمان للمستقبل، ونقدر نعيش برضه.|قولي: ممكن ما أعرفش، وهكمل يومي.|اختاري حاجة صغيرة من غير ما تسألي حد.|ابدأي موضوع جديد.
+الطمأنة|الطمأنة المتكررة بتريح شوية وترجع السؤال.|أجلي سؤال طمأنة واحد عشر دقايق.|اعملي هواية ربع ساعة.|راجعي درس.
+ارجعي لنشاطك|تقدري تكملي والقلق موجود.|اختاري نشاط اتأجل وابدئيه خمس دقايق.|كملي النشاط ده.|خلصي مهمة صغيرة.
+وقت لوحدك|الوقت لوحدك مهارة بتتبني.|اقعدي وقت قصير مريح ليكي لوحدك بتعملي حاجة.|ارسمي أو رتبي.|ذاكري جلسة من غير مرافقة.
+ناس بتحبيهم|الحب مش محتاج مراقبة مستمرة.|اقعدي مع حد من أهلك من غير أسئلة قلق.|اعملوا حاجة سوا.|اشرحي له معلومة.
+وقت التفكير الزايد|مش كل مشكلة محلها دلوقتي.|اكتبي: في إيدي، ومش في إيدي.|نفذي خطوة من اللي في إيدك.|خططي لبكرة.
+النوم الهادي|السرير للنوم، مش لحل الأفكار.|قللي الموبايل قبل النوم.|جهزي روتين مسا بسيط.|حضري شنطتك أو ورقك.
+اختاري بنفسك|المهارة تبقى بتاعتك لما تستدعيها لوحدك.|افتكري الخطوات من غير ما تبصي.|اختاري نشاط اليوم كله.|اعملي خطة مذاكرتك.
+يوم صعب|الرجوع مش فشل.|اختاري مهارة واحدة بس لليوم الصعب.|اطلبي صحبة أو دعم لو محتاجة.|عشر دقايق كفاية.
+أنا أقدر أكمل|التقدم إنك بتعيشي، مش إن الخوف اختفى.|اكتبي حاجتين بقيتي تعمليهم.|احتفلي بحاجة بتحبيها.|رتبي أهداف الأسبوع الجاي.`.split('\n').map(x=>x.split('|'));
+const J=load('moloka-journey',{}),sel=$('day');
+function list(){const k=+sel.value||0;sel.replaceChildren(...D.map((d,i)=>new Option((J[i]?.done?'✓ ':'')+'اليوم '+(i+1)+': '+d[0],i)));sel.value=k;$('prog').textContent='خلصتي '+Object.values(J).filter(x=>x.done).length+' من 14 يوم'}
+function show(){const d=D[sel.value],v=J[sel.value]||{};$('info').replaceChildren(...['💡 الفكرة','🌱 التدريب','🚶‍♀️ النشاط','📚 المذاكرة'].map((t,i)=>{const p=document.createElement('p');p.textContent=t+': '+d[i+1];return p}));$('exp').value=v.exp||'';$('learned').value=v.learned||'';$('rate').value=v.rate||'';$('jmsg').textContent=''}
+function keep(done){const k=sel.value;J[k]={exp:$('exp').value,learned:$('learned').value,rate:$('rate').value,done:done||J[k]?.done};$('jmsg').textContent=put('moloka-journey',J)?'اتحفظ 💗':'مقدرناش نحفظ على الجهاز ده.';list()}
+list();sel.value=Math.max(0,D.findIndex((d,i)=>!J[i]?.done));show();
+sel.onchange=show;$('done').onclick=()=>keep(true);['exp','learned','rate'].forEach(i=>$(i).onchange=()=>keep());
+// journal
+let N=load('moloka-notes',[]),edit=null;
+const btn=(t,f)=>{const b=document.createElement('button');b.className='alt';b.textContent=t;b.onclick=()=>f(b);return b};
+function notes(){$('notes').replaceChildren(...N.filter(n=>n.text.includes($('find').value)).sort((a,b)=>b.id-a.id).map(n=>{const li=document.createElement('li'),p=document.createElement('p');p.textContent=new Date(n.id).toLocaleDateString('ar-EG')+': '+n.text;
+li.append(p,btn('تعديل',()=>{edit=n.id;$('note').value=n.text;$('note').focus()}),btn('حذف',b=>{if(b.dataset.sure){N=N.filter(x=>x!==n);put('moloka-notes',N);notes()}else{b.dataset.sure=1;b.textContent='متأكدة؟ دوسي تاني'}}));return li}))}
+$('add').onclick=()=>{const text=$('note').value.trim();if(!text){$('nmsg').textContent='اكتبي حاجة الأول.';return}const o=N.find(n=>n.id===edit);if(o)o.text=text;else N.push({id:Date.now(),text});edit=null;$('nmsg').textContent=put('moloka-notes',N)?'اتحفظ 💗':'مقدرناش نحفظ على الجهاز ده.';$('note').value='';notes()};
+document.addEventListener('addnote',e=>{N.push({id:Date.now(),text:e.detail});put('moloka-notes',N);notes()});
+$('find').oninput=notes;notes();
+})();
+
+</script>
+<style>.q{font-size:1.35rem;line-height:2.4;text-align:center}input[type=checkbox]{width:auto;margin-inline-end:8px}</style>
+<details><summary>أذكار النوم 🌙</summary>
+<p>آية الكرسي والمعوذات (البخاري)، وسورة الملك (روى الترمذي أن النبي ﷺ كان لا ينام حتى يقرأ السجدة والملك).</p>
+<button id="quran">اعرضي الآيات وسورة الملك</button><div id="ayat" class="q" lang="ar"></div>
+<p>التسبيح قبل النوم (البخاري ومسلم):</p><div data-z="سبحان الله|33"></div><div data-z="الحمد لله|33"></div><div data-z="الله أكبر|34"></div>
+<button id="slept">خلصت، عاوزة أفضفض قبل النوم</button>
+<div id="sleep" hidden><p>اكتبي اللي تحبيه بس، ومش لازم تحلي حاجة دلوقتي.</p>
+<textarea placeholder="إيه أكتر حاجة شاغلة دماغك؟"></textarea><textarea placeholder="إيه اللي حصل النهارده وعاوزة تحكيه؟"></textarea><textarea placeholder="إيه حاجة حلوة حصلت؟"></textarea><textarea placeholder="إيه اللي ممكن يستنى لبكرة؟"></textarea>
+<button id="dump">احفظي في يومياتي</button><p id="smsg" role="status"></p></div></details>
+<details><summary>أذكار الصباح والمساء 🤲</summary>
+<p>من صحيح البخاري ومسلم. لو فاتك حاجة، عادي.</p>
+<div data-z="سبحان الله وبحمده|100"></div><div data-z="لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير|100"></div>
+<div data-z="اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي، وأبوء لك بذنبي فاغفر لي، فإنه لا يغفر الذنوب إلا أنت|1"></div></details>
+<details><summary>أنا أقدر أواجه 🌱</summary>
+<p>سمّي الفكرة، افرقيها عن الحقيقة، من غير نقاش طويل، اقبلي إنك مش متأكدة، وارجعي لفعل مفيد.</p>
+<select id="sit" aria-label="الموقف"><option>جاتلي فكرة إن حد من أهلي ممكن يموت</option><option>خفت وأنا لوحدي</option><option>لاحظت تغير في جسمي وقلقت</option><option>مش عارفة أستمتع من التفكير</option><option>عاوزة أطلب طمأنة تاني</option><option>موقف تاني</option></select>
+<p class="soft">لو تغير الجسم جديد أو شديد، قولي لحد كبير أو لدكتور.</p>
+<textarea id="f1" placeholder="إيه الفكرة اللي ظهرت؟"></textarea><textarea id="f2" placeholder="هتستخدمي أنهي مهارة؟"></textarea><textarea id="f3" placeholder="رجعتي لإيه؟ واتعلمتي إيه؟"></textarea>
+<button id="face">سجلي المواجهة</button><p id="fmsg" role="status"></p><ul id="faces"></ul></details>
+<details><summary>مهام المذاكرة 📚</summary>
+<input id="task" placeholder="المادة والمهمة"><input id="due" type="date" aria-label="الموعد"><select id="pri" aria-label="الأولوية"><option>مهم</option><option>عادي</option><option>لو في وقت</option></select><input id="est" type="number" placeholder="الوقت التقريبي بالدقايق">
+<button id="addt">ضيفي المهمة</button><ul id="tasks"></ul></details>
+<details><summary>تقييم يومي 🌼</summary><div id="checks"></div>
+<label>القلق من 1 لـ 10 (اختياري)<input id="anx" type="number" min="1" max="10"></label><button id="day1">احفظي تقييم النهارده</button><p id="week" role="status"></p></details>
+<details><summary>بياناتي ⚙️</summary><button id="exp1">نزلي نسخة من بياناتي</button><button class="alt" id="wipe">امسحي كل البيانات</button></details>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+const el=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e};
+const ok=r=>r?'اتحفظ 💗':'مقدرناش نحفظ على الجهاز ده.';
+const today=()=>new Date().toLocaleDateString('en-CA');
+document.querySelectorAll('[data-z]').forEach(d=>{const[t,n]=d.dataset.z.split('|');let c=0;const b=el('button',''),r=el('button','من الأول');r.className='alt';const paint=()=>b.textContent=c+' من '+n;b.onclick=()=>{if(c<+n)c++;paint()};r.onclick=()=>{c=0;paint()};paint();d.append(el('p',t),b,r)});
+// Quran text is fetched, never typed by hand, then kept on the device
+$('quran').onclick=async()=>{const box=$('ayat');let q=load('moloka-quran',null);if(!q){box.textContent='بنحمّل...';try{q=await Promise.all(['ayah/2:255','surah/112','surah/113','surah/114','surah/67'].map(async p=>{const r=await fetch('https://api.alquran.cloud/v1/'+p+'/quran-uthmani');if(!r.ok)throw 0;const d=(await r.json()).data;return{name:d.ayahs?d.name:'آية الكرسي',text:d.ayahs?d.ayahs.map(a=>a.text+' ﴿'+a.numberInSurah+'﴾').join(' '):d.text}}));put('moloka-quran',q)}catch(e){box.textContent='معرفناش نحمّل الآيات. اتأكدي من النت ودوسي تاني، أو اقريها من المصحف.';return}}
+box.replaceChildren(...q.flatMap(s=>[el('h2',s.name),el('p',s.text)]))};
+$('slept').onclick=()=>$('sleep').hidden=false;
+$('dump').onclick=()=>{const a=[...$('sleep').querySelectorAll('textarea')],text=a.filter(x=>x.value.trim()).map(x=>x.placeholder+' '+x.value.trim()).join(' | ');if(!text){$('smsg').textContent='اكتبي حاجة الأول.';return}document.dispatchEvent(new CustomEvent('addnote',{detail:text}));a.forEach(x=>x.value='');$('smsg').textContent='اتحفظ في يومياتك. تصبحي على خير 🌙'};
+let F=load('moloka-faces',[]);
+const faces=()=>$('faces').replaceChildren(...[...F].reverse().map(x=>el('li',x)));
+$('face').onclick=()=>{if(!$('f1').value.trim()){$('fmsg').textContent='اكتبي الفكرة الأول.';return}F.push([today(),$('sit').value,$('f1').value,$('f2').value,$('f3').value].filter(Boolean).join(' | '));$('fmsg').textContent=ok(put('moloka-faces',F));['f1','f2','f3'].forEach(i=>$(i).value='');faces()};faces();
+let K=load('moloka-tasks',[]);
+function tasks(){$('tasks').replaceChildren(...[...K].sort((a,b)=>a.done-b.done||(a.due||'9').localeCompare(b.due||'9')).map(t=>{const li=el('li',''),c=document.createElement('input'),x=el('button','حذف');c.type='checkbox';c.checked=t.done;c.onchange=()=>{t.done=c.checked;put('moloka-tasks',K);tasks()};x.className='alt';x.onclick=()=>{if(x.dataset.s){K=K.filter(y=>y!==t);put('moloka-tasks',K);tasks()}else{x.dataset.s=1;x.textContent='متأكدة؟'}};li.append(c,[t.name,t.due,t.pri,t.est&&t.est+' دقيقة'].filter(Boolean).join('، '),x);return li}))}
+$('addt').onclick=()=>{const name=$('task').value.trim();if(!name){$('task').focus();return}K.push({name,due:$('due').value,pri:$('pri').value,est:$('est').value,done:false});put('moloka-tasks',K);$('task').value='';tasks()};tasks();
+const Q=['عملت نشاط مهم رغم القلق','رجعت للي كنت بعمله','استخدمت مهارة','عملت حاجة بحبها','ذاكرت جزء','عملت العبادة اللي نويتها'];
+let E=load('moloka-eval',{});
+$('checks').append(...Q.map((q,i)=>{const l=el('label',''),c=document.createElement('input');c.type='checkbox';c.checked=!!E[today()]?.a[i];l.style.display='block';l.append(c,q);return l}));
+function week(msg=''){const from=new Date(Date.now()-6*864e5).toLocaleDateString('en-CA'),d=Object.entries(E).filter(([k])=>k>=from);$('week').textContent=msg+(d.length?' في آخر 7 أيام: '+Q.map((q,i)=>q+' ('+d.filter(([,v])=>v.a[i]).length+')').join('، '):'')}
+$('day1').onclick=()=>{E[today()]={a:[...$('checks').querySelectorAll('input')].map(c=>c.checked),anx:$('anx').value};week(ok(put('moloka-eval',E)))};week();
+const keys=()=>Object.keys(localStorage).filter(k=>k.startsWith('moloka-'));
+$('exp1').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(Object.fromEntries(keys().map(k=>[k,load(k)])),null,2)],{type:'application/json'}));a.download='moloka-backup.json';a.click()};
+$('wipe').onclick=e=>{const b=e.target;if(b.dataset.s){keys().forEach(k=>localStorage.removeItem(k));location.reload()}else{b.dataset.s=1;b.textContent='متأكدة؟ مش هترجع. دوسي تاني'}};
+$('helpStart').onclick=()=>{const v=$('helpNeed').value;$('helpResult').textContent=v+' — خدي خطوة واحدة بس دلوقتي، ومش لازم تكملي كل حاجة مرة واحدة.';};
+})();
+</script>
+
+<style>
+.extra-card{background:var(--card);border:1px solid var(--lav);border-radius:24px;padding:16px;margin:14px 0}
+.extra-card h2{font-size:1.35rem}.tiny{font-size:.9rem;color:var(--soft)}
+.pill-row{display:flex;gap:7px;flex-wrap:wrap}.pill-row button{margin:2px;padding:8px 13px}
+.msg-card{background:var(--lav);border-radius:18px;padding:12px;margin:9px 0}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.calendar button{padding:7px 0;margin:0;border-radius:12px;background:var(--bg);color:var(--ink);font-size:.9rem}
+.calendar button.today{outline:2px solid var(--rose)}.calendar button.marked{background:var(--pink)}
+.avatar{width:76px;height:76px;border-radius:50%;object-fit:cover;background:var(--pink);border:3px solid var(--rose)}
+</style>
+<details class="extra-card"><summary>رسائل لنفسي 💌</summary>
+<p class="tiny">رسائل تختاري منها وقت ما تحتاجي كلمة طيبة، واحفظي الرسائل اللي لمستك.</p>
+<div class="pill-row" id="msgCats"></div><div class="msg-card" id="msgText" aria-live="polite">اختاري تصنيف عشان تظهرلك رسالة.</div>
+<button id="nextMsg">رسالة تانية</button><button class="alt" id="saveMsg">احفظي الرسالة ♡</button><h3>رسائلي المحفوظة</h3><ul id="savedMsgs"></ul></details>
+<details class="extra-card"><summary>أذكار إضافية 🤲</summary>
+<p class="tiny">اختاري الذكر وعلّمي عليه بعد ما تقوليه. الأعداد للتنظيم فقط، ومش اختبار ولا لازم تكمليها كلها.</p>
+<div id="adhkar"></div><p class="tiny">المراجع: حصن المسلم، وأذكار الصباح والمساء الواردة في الصحيحين. راجعي النصوص والأعداد مع نسخة موثوقة من حصن المسلم قبل اعتمادها.</p>
+</details>
+<details class="extra-card"><summary>تقويمي 🌷</summary><div class="pill-row"><button class="alt" id="prevMonth">السابق</button><strong id="monthName"></strong><button class="alt" id="nextMonthCal">التالي</button></div><div class="calendar" id="calendar"></div><p class="tiny" id="calInfo">الأيام المعلّمة فيها نشاط أو تقييم محفوظ.</p></details>
+<details class="extra-card"><summary>إعداداتي 🎀</summary>
+<div style="display:flex;gap:14px;align-items:center"><img id="avatar" class="avatar" alt="صورتك الشخصية" src="icon.svg"><div><label>اختاري صورة<input type="file" id="avatarFile" accept="image/*"></label><button class="alt" id="removeAvatar">إزالة الصورة</button></div></div>
+<label>اسم العرض<input id="displayName" maxlength="24" placeholder="ملوكة"></label>
+<label>لون الواجهة<select id="themeColor"><option value="rose">وردي وموف</option><option value="lavender">لافندر</option><option value="peach">خوخي</option><option value="mint">نعناعي</option></select></label>
+<label><input type="checkbox" id="darkMode" style="width:auto"> الوضع الليلي</label>
+<hr><h3>تذكير يومي (وقت فتح التطبيق)</h3><label>الوقت<input type="time" id="reminderTime" value="20:00"></label><label><input type="checkbox" id="reminderOn" style="width:auto"> فعّلي التذكير</label><button id="saveSettings">حفظ الإعدادات</button><p class="tiny" id="settingsMsg" role="status">التذكير يظهر أثناء فتح التطبيق أو عند الرجوع إليه؛ لا يضمن المتصفح تنبيهًا في الخلفية بعد إغلاقه.</p>
+</details>
+
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id), read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}, write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+// Saved message library
+const library={
+'الحنية مع نفسي':['مش لازم أكون قوية طول الوقت. ينفع أرتاح وأبدأ تاني.','أنا أستحق أتعامل مع نفسي برحمة، حتى في الأيام الصعبة.','خطوة صغيرة النهارده كفاية كبداية.','مش مطلوب مني أصلح كل حاجة مرة واحدة.'],
+'وقت القلق':['وجود الفكرة مش معناه إنها حقيقة أو إن لازم أتصرف بسببها.','أقدر ألاحظ القلق وأرجع للحاجة اللي تهمني دلوقتي.','مش لازم أوصل لليقين الكامل عشان أكمل يومي.','طلب الدعم وقت الحاجة تصرف شجاع.'],
+'المذاكرة':['افتحي الكتاب وابدئي بخمس دقايق؛ البداية أهم من انتظار المزاج.','كل جزء بتفهميه هو تقدم، حتى لو بسيط.','الراحة جزء من التعلم، مش عكسه.'],
+'الأمل':['الأيام بتختلف، ومش لازم يوم صعب يحدد اللي جاي.','مسموح أبدأ من جديد من غير لوم.','في حياتي حاجات كتير تستحق إني أكون حاضرة ليها.']};
+let cat=Object.keys(library)[0],current=library[cat][0],saved=read('moloka-saved-messages',[]);
+Object.keys(library).forEach(c=>{const b=document.createElement('button');b.className='alt';b.textContent=c;b.onclick=()=>{cat=c;current=library[c][0];$('msgText').textContent=current};$('msgCats').append(b)});
+$('nextMsg').onclick=()=>{const a=library[cat];current=a[(a.indexOf(current)+1)%a.length];$('msgText').textContent=current};
+function renderSaved(){$('savedMsgs').replaceChildren(...saved.map((m,i)=>{const li=document.createElement('li');li.textContent=m;const b=document.createElement('button');b.className='alt';b.textContent='حذف';b.onclick=()=>{saved.splice(i,1);write('moloka-saved-messages',saved);renderSaved()};li.append(b);return li}))}
+$('saveMsg').onclick=()=>{if(!saved.includes(current)){saved.push(current);write('moloka-saved-messages',saved);renderSaved()}};renderSaved();
+// Adhkar counters; short reminders, verify exact wording/counts with Hisn al-Muslim.
+const dhikr=[['الصباح','أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.','1'],['الصباح','اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور.','1'],['المساء','أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.','1'],['المساء','اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك المصير.','1'],['عام','سبحان الله وبحمده.','100'],['عام','أستغفر الله وأتوب إليه.','100']];
+const dhState=read('moloka-dhikr-state',{});const droot=$('adhkar');['الصباح','المساء','عام'].forEach(group=>{const sec=document.createElement('section');const h=document.createElement('h3');h.textContent=group;sec.append(h);dhikr.forEach((d,i)=>{if(d[0]!==group)return;const row=document.createElement('div');row.className='msg-card';const p=document.createElement('p');p.textContent=d[1];const lab=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.style.width='auto';cb.checked=!!dhState[i];cb.onchange=()=>{dhState[i]=cb.checked;write('moloka-dhikr-state',dhState)};lab.append(cb,` تم (${d[2]})`);row.append(p,lab);sec.append(row)});droot.append(sec)});
+// Calendar marks saved day-level activity without judging the user.
+let cursor=new Date();cursor.setDate(1);const fmt=d=>d.toLocaleDateString('ar-EG',{month:'long',year:'numeric'});
+function renderCal(){const y=cursor.getFullYear(),m=cursor.getMonth();$('monthName').textContent=fmt(cursor);const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();const root=$('calendar');root.replaceChildren();['ح','ن','ث','ر','خ','ج','س'].forEach(x=>{const e=document.createElement('span');e.textContent=x;root.append(e)});for(let i=0;i<first;i++)root.append(document.createElement('span'));for(let d=1;d<=days;d++){const b=document.createElement('button');b.textContent=d;const k=[y,String(m+1).padStart(2,'0'),String(d).padStart(2,'0')].join('-');if(k===new Date().toLocaleDateString('en-CA'))b.classList.add('today');const has=Object.keys(localStorage).some(key=>key.startsWith('moloka-')&&key!=='moloka-timer'&&localStorage.getItem(key)?.includes(k));if(has)b.classList.add('marked');b.onclick=()=>{$('calInfo').textContent=new Date(y,m,d).toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'})+(has?' — فيه بيانات محفوظة لليوم.':' — مفيش نشاط محفوظ ظاهر لليوم.')};root.append(b)}}
+$('prevMonth').onclick=()=>{cursor.setMonth(cursor.getMonth()-1);renderCal()};$('nextMonthCal').onclick=()=>{cursor.setMonth(cursor.getMonth()+1);renderCal()};renderCal();
+// Profile/theme settings
+const settings=read('moloka-settings',{});$('displayName').value=settings.name||'ملوكة';$('themeColor').value=settings.color||'rose';$('darkMode').checked=!!settings.dark;$('reminderTime').value=settings.time||'20:00';$('reminderOn').checked=!!settings.reminder;
+$('welcomeTitle').textContent='أهلًا يا '+(settings.name||'ملوكة')+' 🌷';if(settings.avatar){$('avatar').src=settings.avatar}if(settings.dark)document.documentElement.dataset.theme='dark';
+const palettes={rose:['#fff7f3','#4a2f4f','#b83f70','#ece3fb'],lavender:['#f7f3ff','#392d54','#8060b2','#e9ddff'],peach:['#fff6ef','#593b35','#c87858','#ffe6d7'],mint:['#f1fbf6','#29483d','#478b70','#d9f1e5']};
+function applyTheme(){const c=palettes[$('themeColor').value]||palettes.rose;const r=document.documentElement;r.style.setProperty('--bg',c[0]);r.style.setProperty('--ink',c[1]);r.style.setProperty('--rose',c[2]);r.style.setProperty('--lav',c[3]);r.style.setProperty('--card','#ffffff')}
+applyTheme();$('themeColor').onchange=applyTheme;$('darkMode').onchange=()=>{if($('darkMode').checked)document.documentElement.dataset.theme='dark';else delete document.documentElement.dataset.theme};
+$('avatarFile').onchange=e=>{const f=e.target.files?.[0];if(!f)return;if(!f.type.startsWith('image/'))return;const rd=new FileReader();rd.onload=()=>{$('avatar').src=rd.result;settings.avatar=rd.result;write('moloka-settings',settings)};rd.readAsDataURL(f)};
+$('removeAvatar').onclick=()=>{$('avatar').src='icon.svg';delete settings.avatar;write('moloka-settings',settings)};
+$('saveSettings').onclick=()=>{settings.name=$('displayName').value.trim()||'ملوكة';settings.color=$('themeColor').value;settings.dark=$('darkMode').checked;settings.time=$('reminderTime').value;settings.reminder=$('reminderOn').checked;write('moloka-settings',settings);$('welcomeTitle').textContent='أهلًا يا '+settings.name+' 🌷';$('settingsMsg').textContent='اتحفظت إعداداتك على الجهاز.';if(settings.reminder&&'Notification'in window&&Notification.permission==='default')Notification.requestPermission()};
+// Best-effort reminder while the app is open/visible.
+function readSettings(){return read('moloka-settings',{})}
+function reminder(){const s=readSettings();if(!s.reminder||!s.time||!('Notification'in window)||Notification.permission!=='granted')return;const now=new Date(),stamp=now.toLocaleDateString('en-CA');if(now.getHours()===+s.time.slice(0,2)&&now.getMinutes()===+s.time.slice(3)&&read('moloka-reminder-last','')!==stamp){new Notification('رسالة لطيفة لملوكة 🌸',{body:'خدي دقيقة لنفسك، وارجعي للي يهمك.'});write('moloka-reminder-last',stamp)}}setInterval(reminder,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)reminder()});
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+})();
+</script>
+
+</main>
+<dialog id="pop" aria-labelledby="hi">
+<div aria-hidden="true">🌸 ✨ 🌷 ✨ 🌸</div>
+<h2 id="hi"></h2>
+<p class="soft" id="meta"></p>
+<p class="msg" id="text"></p>
+<button id="start">ابدئي يومك 🌸</button>
+</dialog>
+<script>
+const G=[
+// ثقة
+`صوتك يستاهل يتسمع، حتى وهو هادي.|مش لازم تبقي واثقة عشان تاخدي أول خطوة.|اللي بتعمليه وإنتِ قلقانة محتاج شجاعة حقيقية.|قيمتك مش بتتقاس بإنجاز يوم واحد.|كلمي نفسك النهارده زي ما بتكلمي صاحبتك.|الغلط معناه إنك بتجربي.|مسموح تتعلمي على مهلك.|إنتِ أكبر من أي فكرة بتعدي في دماغك.|خطوة صغيرة منك تتحسب.|قارني نفسك بنفسك، مش بحد تاني.|ممكن ترتعشي وتكملي برضه.|اديلِك فرصة قبل ما تحكمي إنك مش هتعرفي.|في حاجة حلوة فيكي مش محتاجة إثبات.`,
+// مشاعر
+`الإحساس مش أمر لازم تنفذيه.|مسموح تحسي بالقلق من غير ما تلومي نفسك.|سمّي اللي حاساه: ده خوف، ده تعب، ده زعل.|مش كل شعور تقيل محتاج يتحل حالًا.|سيبي للإحساس مكان، وكملي اللي في إيدك.|الدموع مش ضعف.|ممكن يبقى جواكي خوف وفرحة في نفس اليوم.|خدي نفس بالراحة، مش عشان تطردي القلق، عشان تكوني هنا.|يوم تقيل مش معناه إنك رجعتي لورا.|كوني لطيفة مع نفسك وقت الزحمة اللي جواكي.|مشاعرك تستاهل تتسمع، ومش لازم تقودك.|التعب إشارة إنك محتاجة راحة، مش عتاب.|مش مطلوب تبقي كويسة طول الوقت.`,
+// مواجهة
+`دي فكرة، مش خبر وصلك.|قولي: أنا ملاحظة فكرة خوف، وارجعي لشغلك.|مش كل سؤال من القلق محتاج إجابة.|عدم اليقين جزء من الحياة، وتقدري تعيشي معاه.|بدل ما تناقشي الفكرة، اعملي حاجة بإيدك.|الفكرة ممكن تقعد في الخلفية وإنتِ مكملة.|كتر التكرار مش دليل إن الفكرة صح.|لو نفسك تتطمني تاني، استني شوية وشوفي تقدري تعملي إيه.|مش لازم تكسبي الخناقة مع دماغك.|لاحظي "ماذا لو"، وارجعي لـ"دلوقتي".|الهروب مش اختيارك الوحيد.|سيبي الفكرة تعدي من غير ما تجري وراها.|إنتِ اللي بتختاري الفعل الجاي.`,
+// استقلال
+`جربي مهارة لوحدك الأول، وشوفي هتتعلمي إيه.|اقفلي الموبايل وارجعي ليومك، إنتِ عارفة خطوتك.|اسألي نفسك: كنت بعمل إيه قبل الفكرة؟|خدي قرار صغير النهارده بنفسك.|مش محتاجة رسالة عشان تبدأي.|طلب الدعم وقت الحاجة شجاعة، والاستقلال مش عزلة.|المهارة بتقوى بالاستعمال.|افتكري مرة اتصرفتي فيها كويس لوحدك.|إنتِ مش محتاجة تبقي متأكدة عشان تتحركي.|اختاري نشاط واحد واعمليه للآخر.|دليلك الحقيقي هو تجربتك إنتِ.|ينفع تقعدي مع نفسك شوية وإنتِ بتعملي حاجة بتحبيها.|كل مرة بتجربي فيها، بتعرفي نفسك أكتر.`,
+// دينية
+`قولي يا رب، حتى لو مش لاقية باقي الكلام.|ربنا عالم باللي مش عارفة تشرحيه.|العبادة قرب، مش امتحان.|ادعي بقلبك، وبعدين قومي كملي يومك.|مش لازم خشوع كامل عشان تقربي.|قولي الحمد لله على حاجة صغيرة شايفاها.|اسألي ربنا القوة على اللي قدامك النهارده.|التوكل إنك تسعي وتسيبي اللي مش في إيدك لربنا.|لو فاتك الورد، ارجعي بمحبة مش بذنب.|استغفري بهدوء، من غير عدّاد للخوف.|يا رب علمني أعيش يومي بقلب حاضر.|رحمة ربنا أوسع من قسوتك على نفسك.|ذكرك لربنا مش محتاج يكون مثالي.`,
+// أمل
+`النهارده صفحة جديدة، اكتبي فيها سطر واحد.|البداية ممكن تبقى الساعة خمسة العصر كمان.|مش لازم تعرفي الطريق كله عشان تمشي خطوة.|التغيير الهادي تغيير برضه.|جربي حاجة جديدة صغيرة النهارده.|لو امبارح كان صعب، النهارده تقدري تحاولي من جديد.|الإعادة مش فشل.|البذرة بتشتغل قبل ما تبان.|افتحي الشباك وابدأي من هنا.|في حاجات لسه ما جربتيهاش ممكن تحبيها.|امشي على مهلك، بس اختاري اتجاهك.|مش متأخرة على حياتك.|كل رجوع بعد وقفة ليه قيمة.`,
+// مذاكرة
+`افتحي الكتاب لعشر دقايق بس.|صفحة مفهومة أحسن من فصل بتجري فيه.|ابدأي بأسهل مهمة وسخني.|مش لازم مزاج مثالي عشان تذاكري.|خلصي حاجة واحدة وعلّمي عليها.|الراحة جزء من المذاكرة.|اشرحي اللي فهمتيه بصوتك.|لو سرحتي، ارجعي للسطر من غير خناق.|مذاكرتك مش مقياس قيمتك.|حطي الموبايل بعيد شوية وشوفي الفرق.|اكتبي المطلوب بدل ما تشيليه في دماغك.|السؤال اللي مش فاهماه بداية مش نهاية.|خمسة وعشرين دقيقة، وبعدها كوباية حاجة بتحبيها.`,
+// لحظات
+`خدي بالك من طعم أول شفطة في مشروبك.|دوري النهارده على لون يعجبك.|اسمعي حد من أهلك وإنتِ مركزة معاه.|ضحكة صغيرة تستاهل تتسجل.|اقعدي دقيقتين في الشمس أو جنب الشباك.|شمي حاجة ريحتها حلوة وخليكي معاها.|قولي لحد "شكرًا" على حاجة بسيطة.|رتبي ركن صغير يريح عينك.|بصي للسما شوية.|اعملي حاجة للمتعة بس، من غير هدف.|استمتعي باللحظة حتى لو القلق قاعد جنبها.|افتكري موقف حلو حصل النهارده.|كلي أكلة بتحبيها على مهلك.`].map(s=>s.split('|'));
+const M=[];for(let i=0;i<13;i++)G.forEach(g=>M.push(g[i]));
+const $=id=>document.getElementById(id),KEY='moloka-daily';
+let data={history:[],lastShown:''};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.history))data=s}catch(e){fail()}
+function fail(){$('warn').textContent='المتصفح مش سامح بالحفظ، فالأرشيف ممكن ما يفضلش محفوظ.'}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){fail()}}
+const key=()=>{const d=new Date;return[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-')};
+const nice=k=>new Date(k+'T12:00').toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function todays(){const k=key();let e=data.history.find(x=>x.date===k);if(!e){e={date:k,i:data.history.length%M.length};data.history.push(e);save()}return e}
+function open(){const e=todays();$('hi').textContent=(new Date().getHours()<12?'صباح':'مساء')+' الخير يا '+(readSettings().name||'ملوكة')+' 💗';$('meta').textContent=nice(e.date)+'، رسالة رقم '+(e.i+1);$('text').textContent=M[e.i];if(!$('pop').open)$('pop').showModal()}
+function archive(){$('list').replaceChildren(...[...data.history].reverse().map(e=>{const li=document.createElement('li'),s=document.createElement('div'),p=document.createElement('div');s.className='soft';s.textContent=nice(e.date)+'، رسالة '+(e.i+1);p.textContent=M[e.i];li.append(s,p);return li}))}
+function check(){const k=key();$('today').textContent=nice(k);if(data.lastShown!==k){open();data.lastShown=k;save();archive()}}
+$('show').onclick=open;
+$('start').onclick=()=>{$('pop').close();scrollTo(0,0)};
+$('arch').onclick=()=>{const a=$('archive');a.hidden=!a.hidden;$('arch').setAttribute('aria-expanded',!a.hidden);archive()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
+setInterval(check,60000);
+check();
+</script>
+</body>
+</html>
