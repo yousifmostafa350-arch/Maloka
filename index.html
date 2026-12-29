@@ -505,7 +505,10 @@ main{background:transparent!important}
  const daySection=all.find(d=>/أذكار الصباح والمساء/.test(d.querySelector(':scope>summary')?.textContent||''));
  const sleepSection=all.find(d=>/أذكار النوم/.test(d.querySelector(':scope>summary')?.textContent||''));
  if(!daySection||!sleepSection)return;
- const dailyItems=window.MALOKA_DAILY_ADHKAR;\n let morningItems=dailyItems.morning;\n const eveningItems=dailyItems.evening;\n const sleepItems=dailyItems.sleep;
+ const dailyItems=window.MALOKA_DAILY_ADHKAR;
+ let morningItems=dailyItems.morning;
+ const eveningItems=dailyItems.evening;
+ const sleepItems=dailyItems.sleep;
  const storeKey='maloka-adhkar-done-v3-'+new Date().toLocaleDateString('en-CA');
  let done={},progress={};try{done=JSON.parse(localStorage.getItem(storeKey)||'{}');progress=JSON.parse(localStorage.getItem(storeKey+'-progress')||'{}')}catch(e){}
  function renderItems(section,items,prefix){
@@ -541,9 +544,13 @@ main{background:transparent!important}
  const oldShow=window.showAdhkar;
  const navScript=[...document.scripts].find(s=>s.textContent.includes('function showAdhkar(kind)'));
  if(navScript){
-  navScript.textContent=navScript.textContent.replace("function showAdhkar(kind){","function showAdhkar(kind){\n   if(kind==='الصباح'||kind==='المساء'){window.malokaChooseAdhkar(kind);}");
+  navScript.textContent=navScript.textContent.replace("function showAdhkar(kind){","function showAdhkar(kind){
+   if(kind==='الصباح'||kind==='المساء'){window.malokaChooseAdhkar(kind);}");
  }
- fetch('./morning.json').then(response=>{if(!response.ok)throw new Error('تعذر تحميل morning.json');return response.json()}).then(rows=>{\n  morningItems=rows.map(item=>['الذكر '+item.order,item.content,String(item.count),item.source]);\n  choose('الصباح');\n }).catch(error=>{console.error('Maloka morning adhkar:',error);choose('الصباح')});
+ fetch('./morning.json').then(response=>{if(!response.ok)throw new Error('تعذر تحميل morning.json');return response.json()}).then(rows=>{
+  morningItems=rows.map(item=>['الذكر '+item.order,item.content,String(item.count),item.source]);
+  choose('الصباح');
+ }).catch(error=>{console.error('Maloka morning adhkar:',error);choose('الصباح')});
 })();
 </script>
 <style id="maloka-complete-adhkar-style">
