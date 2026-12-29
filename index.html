@@ -501,7 +501,7 @@ main{background:transparent!important}
 <script id="maloka-complete-adhkar">
 (()=>{
  const morning=document.querySelector('details > summary')?.parentElement;
- const all=[...document.querySelectorAll('main > details')];
+ const all=[...document.querySelectorAll('details')];
  const daySection=all.find(d=>/أذكار الصباح والمساء/.test(d.querySelector(':scope>summary')?.textContent||''));
  const sleepSection=all.find(d=>/أذكار النوم/.test(d.querySelector(':scope>summary')?.textContent||''));
  if(!daySection||!sleepSection)return;
