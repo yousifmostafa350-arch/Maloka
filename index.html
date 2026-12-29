@@ -608,6 +608,8 @@ const streak=()=>{const ds=[...new Set(game.dates)].sort().reverse();let n=0,d=n
 const el=(tag,txt,cls)=>{const x=document.createElement(tag);if(txt!==undefined)x.textContent=txt;if(cls)x.className=cls;return x};
 const dashboard=document.createElement('section');dashboard.id='malokaGameDashboard';dashboard.setAttribute('aria-label','لوحة مغامرتي');
 main.insertBefore(dashboard,grid);
+grid.addEventListener('click',e=>{if(e.target.closest('button'))dashboard.hidden=true},true);
+const pageBack=view.querySelector('.page-top button');if(pageBack)pageBack.addEventListener('click',()=>{dashboard.hidden=false});
 const style=document.createElement('style');style.id='maloka-dashboard-style';style.textContent=`
 #malokaGameDashboard{margin:12px 0 20px;padding:16px;border:1px solid rgba(201,154,67,.7);border-radius:24px;background:radial-gradient(circle at 90% 0%,rgba(220,173,82,.18),transparent 42%),linear-gradient(145deg,#302212,#100c07);box-shadow:0 12px 30px rgba(0,0,0,.35);color:#fff0d5}
 #malokaGameDashboard .dash-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
