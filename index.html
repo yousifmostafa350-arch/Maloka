@@ -656,7 +656,7 @@ function render(){
  const rewardForm=el('div');const name=document.createElement('input');name.placeholder='اكتبي مكافأتك';name.setAttribute('aria-label','اسم المكافأة');const cost=document.createElement('select');[[50,'50 نقطة'],[100,'100 نقطة'],[200,'200 نقطة']].forEach(([v,t])=>{const o=el('option',t);o.value=String(v);cost.append(o)});const add=el('button','إضافة مكافأة');add.type='button';add.onclick=()=>{if(!name.value.trim())return;game.rewards.push({name:name.value.trim(),cost:+cost.value,claimed:false});save();render()};rewardForm.append(name,cost,add);dashboard.append(rewardForm);
 }
 document.addEventListener('maloka-adhkar-completed',e=>{award('adhkar-'+today()+'-'+String(e.detail?.id||'item'),5)});
-document.addEventListener('change',e=>{const c=e.target;if(!(c instanceof HTMLInputElement)||c.type!=='checkbox'||!c.closest('#tasks')||!c.checked)return;const li=c.closest('li'),id=li?.dataset.taskId;if(!id)return;const taskText=li.textContent;let pts=10;if(taskText.includes('مهم'))pts=20;else if(taskText.includes('لو في وقت'))pts=5;award(id,pts)});
+document.addEventListener('change',e=>{const c=e.target;if(!(c instanceof HTMLInputElement)||c.type!=='checkbox'||!c.closest('#tasks')||!c.checked)return;const li=c.closest('li'),id=li?.dataset.taskId;if(!id)return;const taskText=li.textContent;let pts=10;if(taskText.includes('مهم'))pts=20;else if(taskText.includes('لو في وقت'))pts=5;award(id,pts)},{capture:true});
 const taskList=document.getElementById('tasks');if(taskList)new MutationObserver(()=>render()).observe(taskList,{childList:true,subtree:true});
 render();
 })();
