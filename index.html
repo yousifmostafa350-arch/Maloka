@@ -383,7 +383,7 @@ check();
  const quote=main.querySelector('blockquote'); if(quote)intro.insertBefore(quote,intro.children[2]||null);
  const grid=document.createElement('div');grid.id='homeGrid';grid.setAttribute('aria-label','أقسام ملوكة');
  const view=document.createElement('section');view.id='pageView';view.hidden=true;view.setAttribute('aria-live','polite');
- const details=[...main.querySelectorAll(':scope > details')];
+ const details=Array.from(main.children).filter(node=>node.tagName==='DETAILS');
  const archive=document.getElementById('archive');
  function openPage(title,content){
    view.replaceChildren();
