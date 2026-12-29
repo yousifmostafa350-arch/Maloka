@@ -576,7 +576,7 @@ main{background:transparent!important}
  ['سورة السجدة وسورة الملك','يقرأ سورة السجدة كاملة (الم تنزيل) وسورة الملك كاملة (تبارك الذي بيده الملك).','1','الترمذي والنسائي']
  ];
  const storeKey='maloka-adhkar-done-'+new Date().toLocaleDateString('en-CA');
- let done={};try{done=JSON.parse(localStorage.getItem(storeKey)||'{}')}catch(e){}
+ let done={},progress={};try{done=JSON.parse(localStorage.getItem(storeKey)||'{}');progress=JSON.parse(localStorage.getItem(storeKey+'-progress')||'{}')}catch(e){}
  function renderItems(section,items,prefix){
   let root=section.querySelector('.complete-adhkar-list');
   if(!root){root=document.createElement('div');root.className='complete-adhkar-list';section.appendChild(root)}
@@ -587,9 +587,9 @@ main{background:transparent!important}
    const h=document.createElement('h3');h.textContent=item[0];
    const p=document.createElement('p');p.textContent=item[1];
    const source=document.createElement('small');source.textContent='التكرار: '+item[2]+' — المرجع: '+item[3];
-   const count=document.createElement('p');count.className='adhkar-count';let n=0;
+   const count=document.createElement('p');count.className='adhkar-count';let n=Math.min(Number(item[2]),Number(progress[key]||0));
    const b=document.createElement('button');b.type='button';b.textContent='تم الذكر 0 / '+item[2];
-   b.onclick=()=>{n++;count.textContent='العدد: '+n+' من '+item[2];b.textContent='تم الذكر '+n+' / '+item[2];if(n>=Number(item[2])){done[key]=true;try{localStorage.setItem(storeKey,JSON.stringify(done))}catch(e){}card.remove()}};
+   count.textContent='العدد: '+n+' من '+item[2];b.textContent='تم الذكر '+n+' / '+item[2];\n   b.onclick=()=>{if(n<Number(item[2]))n++;count.textContent='العدد: '+n+' من '+item[2];b.textContent='تم الذكر '+n+' / '+item[2];try{progress[key]=n;localStorage.setItem(storeKey+'-progress',JSON.stringify(progress))}catch(e){}if(n>=Number(item[2])){done[key]=true;try{localStorage.setItem(storeKey,JSON.stringify(done));delete progress[key];localStorage.setItem(storeKey+'-progress',JSON.stringify(progress))}catch(e){}card.remove()}};
    card.append(h,p,source,count,b);root.append(card);
   });
  }
@@ -601,7 +601,7 @@ main{background:transparent!important}
   const title=daySection.querySelector(':scope>p');if(title)title.textContent=kind==='الصباح'?'أذكار الصباح — من القرآن والسنة.':'أذكار المساء — من القرآن والسنة.';
   renderItems(daySection,kind==='الصباح'?morningItems:eveningItems,'day-'+kind);
  }
- const sleepRoot=sleepSection.querySelector('.complete-adhkar-list')||document.createElement('div');
+ sleepSection.querySelectorAll('[data-z]').forEach(x=>x.hidden=true);\n const sleepRoot=sleepSection.querySelector('.complete-adhkar-list')||document.createElement('div');
  sleepRoot.className='complete-adhkar-list';sleepSection.appendChild(sleepRoot);
  renderItems(sleepSection,sleepItems,'sleep');
  window.malokaChooseAdhkar=choose;
