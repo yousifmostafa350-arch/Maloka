@@ -1,1 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="120" fill="#fff0f5"/><path d="M256 400c-20-65-100-105-100-190 0-45 34-78 76-78 28 0 48 17 59 42 13-25 34-42 62-42 42 0 76 33 76 78 0 85-80 125-100 190z" fill="#d85c91"/><path d="M256 400c-20-65-100-105-100-190 0-45 34-78 76-78 28 0 48 17 59 42" fill="none" stroke="#a83f70" stroke-width="12" stroke-linecap="round"/><circle cx="120" cy="140" r="14" fill="#c7a7ef"/><circle cx="390" cy="355" r="12" fill="#c7a7ef"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f8c4e1"/><stop offset="1" stop-color="#a77bd4"/></linearGradient><linearGradient id="veil" x2=".9" y2="1"><stop stop-color="#d98cbb"/><stop offset="1" stop-color="#784b9d"/></linearGradient></defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<g fill="#fff1fb" opacity=".95"><path d="M85 105c22-30 40-30 58 0-18 30-36 30-58 0z"/><path d="M390 105l9 20 20 9-20 9-9 20-9-20-20-9 20-9z"/><path d="M415 300l7 15 15 7-15 7-7 15-7-15-15-7 15-7z"/></g>
+<path d="M115 430c7-95 30-153 87-183-22-33-24-83-4-119 22-40 59-61 108-61 63 0 109 44 116 103 5 44-11 76-32 99 58 32 80 91 86 161z" fill="url(#veil)" stroke="#6d438b" stroke-width="9" stroke-linejoin="round"/>
+<path d="M186 202c-4-64 39-112 103-112 63 0 103 46 101 111-1 67-38 124-101 124-61 0-99-56-103-123z" fill="#f8c5a9"/>
+<path d="M174 203c-6-85 43-139 119-139 77 0 123 56 111 139-20-20-34-51-40-77-37 31-91 43-156 41-8 12-20 25-34 36z" fill="#a66fc0" stroke="#6d438b" stroke-width="8"/>
+<path d="M180 234c-17-16-39-8-43 12-6 31 15 61 48 61M399 233c17-16 39-8 43 12 6 31-15 61-48 61" fill="#c982b5" stroke="#6d438b" stroke-width="8"/>
+<g fill="#4b315b"><ellipse cx="239" cy="218" rx="11" ry="15"/><ellipse cx="340" cy="218" rx="11" ry="15"/></g><g fill="#fff"><circle cx="242" cy="213" r="3"/><circle cx="343" cy="213" r="3"/></g>
+<path d="M267 269q23 19 47 0" fill="none" stroke="#a94f76" stroke-width="8" stroke-linecap="round"/>
+<g fill="#ee9bb5" opacity=".75"><ellipse cx="216" cy="250" rx="17" ry="9"/><ellipse cx="362" cy="250" rx="17" ry="9"/></g>
+<path d="M135 430c19-78 54-111 121-111 72 0 112 36 128 111z" fill="#fff0f4"/>
+<path d="M256 360c-24-25-54-5-44 20 8 20 44 42 44 42s36-22 44-42c10-25-20-45-44-20z" fill="#d85c91"/>
+<text x="256" y="485" text-anchor="middle" font-family="Arial,sans-serif" font-size="37" font-weight="700" fill="#fff8ff" stroke="#75468c" stroke-width="2" paint-order="stroke">Maloka</text>
+</svg>
