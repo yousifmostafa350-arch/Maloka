@@ -506,7 +506,7 @@ main{background:transparent!important}
  const sleepSection=all.find(d=>/أذكار النوم/.test(d.querySelector(':scope>summary')?.textContent||''));
  if(!daySection||!sleepSection)return;
  const {morning:morningItems,evening:eveningItems,sleep:sleepItems}=window.MALOKA_DAILY_ADHKAR;
- const storeKey='maloka-adhkar-done-'+new Date().toLocaleDateString('en-CA');
+ const storeKey='maloka-adhkar-done-v2-'+new Date().toLocaleDateString('en-CA');
  let done={},progress={};try{done=JSON.parse(localStorage.getItem(storeKey)||'{}');progress=JSON.parse(localStorage.getItem(storeKey+'-progress')||'{}')}catch(e){}
  function renderItems(section,items,prefix){
   let root=section.querySelector('.complete-adhkar-list');
