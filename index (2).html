@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maloka</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#fff0f5">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="claude:search" content="صفحة عربية بألوان وردية ولافندر فيها رسالة يومية قصيرة باللهجة المصرية وأرشيف للرسائل السابقة. Daily message journal page.">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff7f3;--card:#fff;--ink:#4a2f4f;--soft:#80627f;--rose:#b83f70;--on:#fff;--lav:#ece3fb;--pink:#ffe0ea;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#211827;--card:#2e2236;--ink:#f8e9f2;--soft:#c7adc6;--rose:#f39abb;--on:#32101f;--lav:#3b2e52;--pink:#4a2a3b}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#211827;--card:#2e2236;--ink:#f8e9f2;--soft:#c7adc6;--rose:#f39abb;--on:#32101f;--lav:#3b2e52;--pink:#4a2a3b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.8 Tajawal,sans-serif}
+main{max-width:34rem;margin:auto;padding:24px 18px}
+h1,h2,.msg{font-family:'El Messiri',serif;line-height:1.6;margin:0}
+.soft{color:var(--soft);margin:4px 0}
+blockquote{margin:24px 0;padding:22px;background:var(--lav);border-radius:80px 80px 20px 20px;text-align:center}
+button{font:700 1rem Tajawal,sans-serif;border:0;border-radius:99px;padding:11px 22px;background:var(--rose);color:var(--on);cursor:pointer;margin:4px}
+button.alt{background:var(--pink);color:var(--ink)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+dialog{width:min(92vw,28rem);max-height:85vh;border:6px double var(--rose);border-radius:160px 160px 28px 28px;background:var(--pink);color:var(--ink);text-align:center;padding:36px 22px 22px}
+dialog::backdrop{background:rgba(50,20,50,.55)}
+dialog[open]{animation:in .7s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(18px)}}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+.msg{font-size:1.45rem;margin:16px 0}
+li{background:var(--card);border-radius:18px;padding:14px 16px;margin:10px 0;list-style:none}
+ul{padding:0}
+</style>
+
+<style id="maloka-futuristic-theme">
+:root{color-scheme:dark!important;--bg:#090705;--card:rgba(24,19,14,.94);--ink:#fff6e7;--soft:#c5b59a;--rose:#d5a342;--on:#160f05;--lav:rgba(210,160,70,.15);--pink:rgba(210,160,70,.12)}
+*{box-sizing:border-box}
+html{background:#090705;scroll-behavior:smooth}
+body{min-height:100vh;margin:0;background:radial-gradient(ellipse at 50% 0%,rgba(151,103,34,.19),transparent 42%),radial-gradient(ellipse at 85% 80%,rgba(98,57,20,.13),transparent 35%),#090705;color:#fff6e7;font-family:Tajawal,sans-serif}
+main{width:100%;max-width:43rem;margin:auto;padding:16px 16px 42px}
+h1,h2,.msg{font-family:'El Messiri',serif;color:#fff5df}
+.soft,#today{color:#c5b59a}
+#homeIntro{display:grid;gap:10px;position:relative;text-align:center;padding:0 0 8px;isolation:isolate}
+#homeIntro:before{content:"";display:block;width:100%;height:clamp(245px,68vw,340px);border-radius:27px;background-image:linear-gradient(180deg,rgba(7,5,3,.04) 35%,rgba(7,5,3,.88) 100%),url('./android/app/src/main/res/drawable-nodpi/maloka_icon.png');background-size:cover;background-position:center 38%;box-shadow:0 0 0 1px rgba(221,176,91,.38),0 16px 48px rgba(0,0,0,.5);grid-row:1}
+#homeIntro #today{position:relative;z-index:1}
+button{font:700 1rem Tajawal,sans-serif;border-radius:999px;padding:11px 20px;background:linear-gradient(135deg,#f0c56b,#b9822b 58%,#8c5a18);color:#1b1206;border:1px solid rgba(255,226,157,.65);box-shadow:0 5px 22px rgba(190,133,42,.2);cursor:pointer;transition:transform .16s,filter .16s}
+button:active{transform:scale(.97);filter:brightness(1.12)}
+button.alt{background:rgba(255,255,255,.045);color:#f7e8c9;border:1px solid rgba(218,174,88,.34);box-shadow:none;backdrop-filter:blur(14px)}
+#homeGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 28px}
+.home-tile{min-height:116px;width:100%;margin:0;padding:15px 10px;border:1px solid rgba(218,174,88,.43);border-radius:22px;background:linear-gradient(145deg,rgba(40,30,18,.96),rgba(13,10,7,.98));color:#fff3d9;box-shadow:0 8px 25px rgba(0,0,0,.35),inset 0 1px rgba(255,236,192,.07);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;font:700 1rem/1.5 Tajawal,sans-serif;backdrop-filter:blur(14px)}
+.home-tile:active{box-shadow:0 0 24px rgba(221,169,73,.27)}
+.home-tile .tile-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:16px;background:linear-gradient(145deg,rgba(230,181,91,.22),rgba(126,79,25,.13));color:#f3c66e;font-size:1.65rem;filter:drop-shadow(0 0 8px rgba(224,174,80,.3))}
+.home-tile .tile-name{font-family:'El Messiri',serif;font-size:1.05rem;color:#fff1d5}
+#pageView{margin:14px 0 30px}
+.page-top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.page-top button{flex:0 0 auto}
+.page-top h2{font-size:1.4rem;flex:1}
+.page-content{background:linear-gradient(145deg,rgba(32,24,15,.97),rgba(14,11,8,.98));border:1px solid rgba(218,174,88,.38);border-radius:24px;padding:16px 14px;box-shadow:0 14px 38px rgba(0,0,0,.4)}
+.page-content>details{display:block!important;background:transparent!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important}
+details{background:rgba(31,23,14,.9);border:1px solid rgba(218,174,88,.28);border-radius:19px;color:#fff3df;padding:13px 15px;margin:12px 0}
+summary{color:#f6d58e;font-family:'El Messiri',serif;font-weight:700;cursor:pointer}
+li{background:rgba(45,33,19,.92);border:1px solid rgba(218,174,88,.2);border-radius:16px;color:#fff1d8}
+input,textarea,select{width:100%;background:rgba(8,7,5,.9);color:#fff4df;border:1px solid rgba(218,174,88,.36);border-radius:13px;padding:9px 11px;font:inherit}
+input::placeholder,textarea::placeholder{color:#a99a7f}
+blockquote{background:rgba(126,87,31,.16);border:1px solid rgba(218,174,88,.25)}
+dialog{background:linear-gradient(145deg,#2b1d0e,#100c08);color:#fff3df;border:1px solid #d7a64d;box-shadow:0 0 48px rgba(196,140,49,.23)}
+dialog::backdrop{background:rgba(0,0,0,.8);backdrop-filter:blur(8px)}
+#clock{color:#f2c96e;text-shadow:0 0 18px rgba(226,177,82,.5)}
+a{color:#f1cb7c}
+:focus-visible{outline:2px solid #f4d48f!important;outline-offset:3px}
+@media(max-width:360px){main{padding-inline:11px}#homeGrid{gap:9px}.home-tile{min-height:104px;padding:11px 7px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+
+<style id="maloka-gold-sections">
+[hidden]{display:none!important}
+#homeGrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 28px}
+.home-tile{min-height:112px;width:100%;margin:0;padding:14px 9px;border:1px solid rgba(224,180,91,.62);border-radius:21px;background:linear-gradient(145deg,#302314 0%,#17110a 65%,#0d0a07 100%);color:#fff2d5;box-shadow:0 7px 22px rgba(0,0,0,.42),inset 0 1px rgba(255,229,171,.13);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;font:700 1rem/1.5 Tajawal,sans-serif;cursor:pointer;touch-action:manipulation}
+.home-tile:active{transform:scale(.97);box-shadow:0 0 20px rgba(225,174,76,.32)}
+.home-tile .tile-icon{display:grid;place-items:center;width:43px;height:43px;border-radius:15px;background:linear-gradient(145deg,rgba(236,190,103,.25),rgba(132,82,26,.13));font-size:1.55rem;color:#f4cc79}
+.home-tile .tile-name{font-family:'El Messiri',serif;color:#fff0d0;font-size:1rem}
+#pageView{display:block;margin:14px 0 30px}
+#pageView[hidden]{display:none!important}
+.page-top{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.page-top button{flex:0 0 auto;margin:0;padding:10px 16px}
+.page-top h2{flex:1;color:#f4cf82;font-size:1.3rem}
+.page-content{display:block;width:100%;padding:17px 14px;border:1px solid rgba(222,174,83,.55);border-radius:23px;background:linear-gradient(145deg,rgba(43,31,17,.98),rgba(15,11,7,.99));box-shadow:0 14px 35px rgba(0,0,0,.4)}
+.page-content details.maloka-section{display:block!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#fff3dc}
+.page-content details.maloka-section>summary{display:none!important}
+.page-content details.maloka-section p,.page-content details.maloka-section label{color:#f8e9ce}
+.page-content details.maloka-section button{margin:6px 3px}
+.page-content details.maloka-section input,.page-content details.maloka-section textarea,.page-content details.maloka-section select{background:#100c08!important;color:#fff1d6!important;border:1px solid rgba(224,180,91,.5)!important}
+.page-content details.maloka-section li{background:#241a10!important;color:#fff0d3!important;border:1px solid rgba(224,180,91,.25)!important}
+@media(max-width:360px){#homeGrid{gap:9px}.home-tile{min-height:102px;padding:11px 6px}}
+
+</style>
+</head>
+<body>
+<main>
+<p class="soft" id="today"></p>
+<button id="show">رسالة اليوم 💌</button>
+<button class="alt" id="arch" aria-expanded="false">أرشيف الرسائل</button>
+<details class="extra-card" open><summary>وقت ما القلق يعلى 🌷</summary>
+<p>مش مطلوب منك تحلي كل الأفكار دلوقتي. خدي المساعدة خطوة خطوة، وممكن كمان تكلمي شخص موثوق جنبك.</p>
+<div class="msg-card"><strong>1. وقفة صغيرة</strong><p>حطي رجلك على الأرض، وبصي حواليكي وسمّي 3 حاجات شايفاها. خدي نفس طبيعي وهادئ من غير إجبار.</p></div>
+<div class="msg-card"><strong>2. سمّي اللي بيحصل</strong><p>«دي فكرة خوف، مش معلومة مؤكدة. مش لازم أجاوب عليها حالًا».</p></div>
+<div class="msg-card"><strong>3. اختاري خطوة دلوقتي</strong><p>ارجعي لنشاط بسيط، أو اقعدي مع حد بتثقي فيه. طلب الدعم مش فشل.</p></div>
+<label>إيه اللي محتاجاه دلوقتي؟<select id="helpNeed"><option>عاوزة أهدى وأرجع للحظة الحالية</option><option>عاوزة أتكلم مع حد موثوق</option><option>عاوزة أكتب اللي شاغلني</option><option>عاوزة أرجع لنشاط بسيط</option></select></label>
+<button id="helpStart">ابدئي خطوة المساعدة</button><p id="helpResult" role="status"></p>
+<p class="tiny">لو حاسة إنك مش آمنة أو مش قادرة تتعاملي مع الموقف، روحي فورًا لشخص بالغ موثوق واطلبي منه يبقى معاكي ويتواصل مع المختص أو الطوارئ عند الضرورة. التطبيق مش بديل عن العلاج أو المساعدة المباشرة.</p>
+</details>
+<p class="soft" id="warn" role="status"></p>
+<section id="archive" hidden><h2>رسائلك السابقة</h2><ul id="list"></ul></section>
+<style>
+details{background:var(--card);border-radius:24px;padding:14px 16px;margin:14px 0}
+summary{font:700 1.3rem 'El Messiri',serif;cursor:pointer}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--lav);border-radius:14px;padding:8px 12px;margin:4px 0}
+#study{text-align:center}#clock{font:700 3rem 'El Messiri',serif}svg{width:100%;max-width:240px}
+[aria-pressed=true]{outline:3px solid var(--rose)}
+</style>
+<details id="study" open><summary>Study with me 🌳</summary>
+<label>وقت المذاكرة (دقايق)<input id="mins" type="number" min="1" max="180" value="25"></label>
+<label>وقت الراحة (دقايق)<input id="brk" type="number" min="1" max="60" value="5"></label>
+<svg viewBox="0 0 200 200" role="img" aria-label="شجرة بتكبر مع الوقت"><ellipse cx="100" cy="185" rx="70" ry="10" fill="#c99a7a"/>
+<g id="tree"><path d="M93 185Q98 140 96 95h8Q102 140 107 185z" fill="#9a6b4f"/><g id="crown"><g fill="#8fcf9b"><circle cx="100" cy="70" r="42"/><circle cx="68" cy="95" r="28"/><circle cx="132" cy="95" r="28"/></g><g id="bloom" font-size="18"><text x="72" y="70">🌸</text><text x="112" y="60">🌸</text><text x="95" y="100">🌷</text><text x="125" y="102">🌸</text></g></g></g></svg>
+<div id="clock" role="timer">25:00</div><p id="say" role="status">ازرعي شجرتك وابدئي.</p>
+<button id="go">ابدئي المذاكرة</button><button class="alt" id="stop">إيقاف</button>
+<p>أصوات للتركيز 🎧</p>
+<button class="alt" data-s="rain" aria-pressed="false">مطر 🌧️</button><button class="alt" data-s="fire" aria-pressed="false">نار وخشب 🔥</button><button class="alt" data-s="nature" aria-pressed="false">زرع وعصافير 🌿</button>
+<label>علو الصوت<input id="vol" type="range" min="0" max="100" value="40"></label>
+</details>
+<details><summary>رحلتي نحو الاستقلال 🌷</summary>
+<p class="soft">تقدري تعيدي أي يوم. النجاح إنك تكملي يومك، مش إن القلق يختفي. ولو القلق مأثر على حياتك، كلمي أخصائي وحد كبير بتثقي فيه.</p>
+<p id="prog"></p><select id="day" aria-label="اختاري اليوم"></select><div id="info"></div>
+<textarea id="exp" placeholder="كتبتي إيه عن التجربة؟"></textarea><textarea id="learned" placeholder="اتعلمت إيه؟"></textarea>
+<label>تقييمك لليوم<select id="rate"><option value="">من غير تقييم</option><option>هادي</option><option>عادي</option><option>تقيل</option></select></label>
+<button id="done">خلصت تدريب اليوم</button><p id="jmsg" role="status"></p></details>
+<details><summary>كلام بيني وبين نفسي 📝</summary>
+<textarea id="note" rows="4" placeholder="يومك كان عامل إزاي؟ إيه الحلو اللي حصل؟"></textarea><button id="add">احفظي</button><p id="nmsg" role="status"></p>
+<input id="find" placeholder="دوري في يومياتك"><ul id="notes"></ul></details>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+// timer
+let T=load('moloka-timer',null),ac,master;
+const audio=()=>{if(!ac){ac=new(window.AudioContext||webkitAudioContext);master=ac.createGain();master.gain.value=$('vol').value/100;master.connect(ac.destination)}ac.resume()};
+function tree(p){$('tree').style.cssText=`transform-origin:100px 185px;transform:scale(${.18+.82*p})`;$('bloom').style.opacity=p>.85?1:0}
+function chime(){if(!ac)return;[523,659,784].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.25;o.frequency.value=f;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.8);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.8)})}
+function notify(t){chime();navigator.vibrate?.(300);try{if(Notification.permission==='granted')new Notification(t)}catch(e){}}
+const start=(mode,m)=>{T={mode,total:m*60000,end:Date.now()+m*60000};put('moloka-timer',T);tick()};
+const clock=ms=>{const s=Math.ceil(ms/1000);$('clock').textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const val=(id,d,max)=>Math.min(max,Math.max(1,+$(id).value||d));
+function tick(){if(!T)return;const left=T.end-Date.now(),study=T.mode==='study';
+if(left>0){clock(left);tree(study?1-left/T.total:1);$('say').textContent=study?'شجرتك بتكبر 🌱':'وقت الراحة، قومي اشربي مية وحركي جسمك ☕';return}
+if(study){const msg='عاش عليكي، قدرتي تاخدي خطوة 🌸';notify(msg+' خدي راحة');tree(1);start('rest',val('brk',5,60));$('say').textContent=msg+' دلوقتي خدي راحتك.'}
+else{T=null;put('moloka-timer',T);clock(0);$('say').textContent='الراحة خلصت. تقدري تزرعي شجرة جديدة.';notify('الراحة خلصت')}}
+$('go').onclick=()=>{audio();try{Notification.requestPermission()}catch(e){}start('study',val('mins',25,180))};
+$('stop').onclick=()=>{T=null;put('moloka-timer',T);tree(0);clock(val('mins',25,180)*60000);$('say').textContent='وقفنا. ارجعي وقت ما تحبي.'};
+$('mins').oninput=()=>{if(!T)clock(val('mins',25,180)*60000)};
+tree(0);tick();setInterval(tick,500);
+// sounds (generated in the browser, no files)
+const on={};
+function noise(type,freq,level){const b=ac.createBuffer(1,ac.sampleRate*4,ac.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;l=(l+.02*w)/1.02;d[i]=type==='brown'?l*3.5:w}
+const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;s.loop=true;f.type='lowpass';f.frequency.value=freq;g.gain.value=level;s.connect(f).connect(g).connect(master);s.start();return s}
+function blip(f1,f2,dur,level){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(level,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(master);o.start(t);o.stop(t+dur)}
+function play(n){if(n==='rain'){const s=noise('white',2500,.25);return()=>s.stop()}
+const s=noise('brown',n==='fire'?600:900,.5);
+const i=setInterval(()=>{if(n==='fire'){if(Math.random()<.45)blip(800+Math.random()*2500,100,.025,.2)}else if(Math.random()<.08){const f=2200+Math.random()*1500;blip(f,f*1.35,.12,.07);setTimeout(()=>blip(f*1.1,f*.9,.15,.06),170)}},100);
+return()=>{s.stop();clearInterval(i)}}
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{audio();const n=b.dataset.s;if(on[n]){on[n]();delete on[n]}else on[n]=play(n);b.setAttribute('aria-pressed',!!on[n])});
+$('vol').oninput=()=>{if(master)master.gain.value=$('vol').value/100};
+// journey: title|idea|training|activity|study
+const D=`سمّي الفكرة|الفكرة حاجة عقلك بيقولها، مش لازم تكون حقيقة.|لما تيجي فكرة قولي: دي فكرة خوف.|رتبي مكتبك.|اقري صفحة.
+فكرة ولا حقيقة|الحقيقة ليها دليل قدامك دلوقتي.|اكتبي فكرة، وتحتها اللي حاصل فعلًا.|امشي عشر دقايق في مكان آمن.|لخصي فقرة.
+جسمي وقت القلق|القلق ممكن يظهر في الجسم، ولو عرض جديد أو مقلق قولي لأهلك.|لاحظي تلات إحساسات من غير ما تفسريهم.|اشربي مية واتمطي.|ذاكري 15 دقيقة.
+من غير خناقة|مش لازم تردي على كل فكرة.|سيبي الفكرة وارجعي للي في إيدك.|ساعدي في حاجة في البيت.|حلي تلات أسئلة.
+عدم اليقين|محدش معاه ضمان للمستقبل، ونقدر نعيش برضه.|قولي: ممكن ما أعرفش، وهكمل يومي.|اختاري حاجة صغيرة من غير ما تسألي حد.|ابدأي موضوع جديد.
+الطمأنة|الطمأنة المتكررة بتريح شوية وترجع السؤال.|أجلي سؤال طمأنة واحد عشر دقايق.|اعملي هواية ربع ساعة.|راجعي درس.
+ارجعي لنشاطك|تقدري تكملي والقلق موجود.|اختاري نشاط اتأجل وابدئيه خمس دقايق.|كملي النشاط ده.|خلصي مهمة صغيرة.
+وقت لوحدك|الوقت لوحدك مهارة بتتبني.|اقعدي وقت قصير مريح ليكي لوحدك بتعملي حاجة.|ارسمي أو رتبي.|ذاكري جلسة من غير مرافقة.
+ناس بتحبيهم|الحب مش محتاج مراقبة مستمرة.|اقعدي مع حد من أهلك من غير أسئلة قلق.|اعملوا حاجة سوا.|اشرحي له معلومة.
+وقت التفكير الزايد|مش كل مشكلة محلها دلوقتي.|اكتبي: في إيدي، ومش في إيدي.|نفذي خطوة من اللي في إيدك.|خططي لبكرة.
+النوم الهادي|السرير للنوم، مش لحل الأفكار.|قللي الموبايل قبل النوم.|جهزي روتين مسا بسيط.|حضري شنطتك أو ورقك.
+اختاري بنفسك|المهارة تبقى بتاعتك لما تستدعيها لوحدك.|افتكري الخطوات من غير ما تبصي.|اختاري نشاط اليوم كله.|اعملي خطة مذاكرتك.
+يوم صعب|الرجوع مش فشل.|اختاري مهارة واحدة بس لليوم الصعب.|اطلبي صحبة أو دعم لو محتاجة.|عشر دقايق كفاية.
+أنا أقدر أكمل|التقدم إنك بتعيشي، مش إن الخوف اختفى.|اكتبي حاجتين بقيتي تعمليهم.|احتفلي بحاجة بتحبيها.|رتبي أهداف الأسبوع الجاي.`.split('\n').map(x=>x.split('|'));
+const J=load('moloka-journey',{}),sel=$('day');
+function list(){const k=+sel.value||0;sel.replaceChildren(...D.map((d,i)=>new Option((J[i]?.done?'✓ ':'')+'اليوم '+(i+1)+': '+d[0],i)));sel.value=k;$('prog').textContent='خلصتي '+Object.values(J).filter(x=>x.done).length+' من 14 يوم'}
+function show(){const d=D[sel.value],v=J[sel.value]||{};$('info').replaceChildren(...['💡 الفكرة','🌱 التدريب','🚶‍♀️ النشاط','📚 المذاكرة'].map((t,i)=>{const p=document.createElement('p');p.textContent=t+': '+d[i+1];return p}));$('exp').value=v.exp||'';$('learned').value=v.learned||'';$('rate').value=v.rate||'';$('jmsg').textContent=''}
+function keep(done){const k=sel.value;J[k]={exp:$('exp').value,learned:$('learned').value,rate:$('rate').value,done:done||J[k]?.done};$('jmsg').textContent=put('moloka-journey',J)?'اتحفظ 💗':'مقدرناش نحفظ على الجهاز ده.';list()}
+list();sel.value=Math.max(0,D.findIndex((d,i)=>!J[i]?.done));show();
+sel.onchange=show;$('done').onclick=()=>keep(true);['exp','learned','rate'].forEach(i=>$(i).onchange=()=>keep());
+// journal
+let N=load('moloka-notes',[]),edit=null;
+const btn=(t,f)=>{const b=document.createElement('button');b.className='alt';b.textContent=t;b.onclick=()=>f(b);return b};
+function notes(){$('notes').replaceChildren(...N.filter(n=>n.text.includes($('find').value)).sort((a,b)=>b.id-a.id).map(n=>{const li=document.createElement('li'),p=document.createElement('p');p.textContent=new Date(n.id).toLocaleDateString('ar-EG')+': '+n.text;
+li.append(p,btn('تعديل',()=>{edit=n.id;$('note').value=n.text;$('note').focus()}),btn('حذف',b=>{if(b.dataset.sure){N=N.filter(x=>x!==n);put('moloka-notes',N);notes()}else{b.dataset.sure=1;b.textContent='متأكدة؟ دوسي تاني'}}));return li}))}
+$('add').onclick=()=>{const text=$('note').value.trim();if(!text){$('nmsg').textContent='اكتبي حاجة الأول.';return}const o=N.find(n=>n.id===edit);if(o)o.text=text;else N.push({id:Date.now(),text});edit=null;$('nmsg').textContent=put('moloka-notes',N)?'اتحفظ 💗':'مقدرناش نحفظ على الجهاز ده.';$('note').value='';notes()};
+document.addEventListener('addnote',e=>{N.push({id:Date.now(),text:e.detail});put('moloka-notes',N);notes()});
+$('find').oninput=notes;notes();
+})();
+
+</script>
+<style>.q{font-size:1.35rem;line-height:2.4;text-align:center}input[type=checkbox]{width:auto;margin-inline-end:8px}</style>
+<details><summary>أذكار النوم 🌙</summary>
+<p>آية الكرسي والمعوذات (البخاري)، وسورة الملك (روى الترمذي أن النبي ﷺ كان لا ينام حتى يقرأ السجدة والملك).</p>
+<button id="quran">اعرضي الآيات وسورة الملك كاملة</button><div id="ayat" class="q" lang="ar"></div>
+<p>التسبيح قبل النوم (البخاري ومسلم):</p><div data-z="سبحان الله|33"></div><div data-z="الحمد لله|33"></div><div data-z="الله أكبر|34"></div>
+<button id="slept">خلصت، عاوزة أفضفض قبل النوم</button>
+<div id="sleep" hidden><h3>أسئلة التدوين قبل النوم</h3><p>اكتبي اللي تحبيه بس، ومش لازم تحلي حاجة دلوقتي.</p>
+<textarea placeholder="إيه أكتر حاجة شاغلة دماغك؟"></textarea><textarea placeholder="إيه اللي حصل النهارده وعاوزة تحكيه؟"></textarea><textarea placeholder="إيه حاجة حلوة حصلت؟"></textarea><textarea placeholder="إيه اللي ممكن يستنى لبكرة؟"></textarea>
+<button id="dump">احفظي في يومياتي</button><p id="smsg" role="status"></p></div></details>
+<details><summary>أذكار الصباح والمساء 🤲</summary>
+<p>من صحيح البخاري ومسلم. لو فاتك حاجة، عادي.</p>
+<div data-z="سبحان الله وبحمده|100"></div><div data-z="لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير|100"></div>
+<div data-z="اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي، وأبوء لك بذنبي فاغفر لي، فإنه لا يغفر الذنوب إلا أنت|1"></div></details>
+<details><summary>أنا أقدر أواجه 🌱</summary>
+<p>سمّي الفكرة، افرقيها عن الحقيقة، من غير نقاش طويل، اقبلي إنك مش متأكدة، وارجعي لفعل مفيد.</p>
+<select id="sit" aria-label="الموقف"><option>جاتلي فكرة إن حد من أهلي ممكن يموت</option><option>خفت وأنا لوحدي</option><option>لاحظت تغير في جسمي وقلقت</option><option>مش عارفة أستمتع من التفكير</option><option>عاوزة أطلب طمأنة تاني</option><option>موقف تاني</option></select>
+<p class="soft">لو تغير الجسم جديد أو شديد، قولي لحد كبير أو لدكتور.</p>
+<textarea id="f1" placeholder="إيه الفكرة اللي ظهرت؟"></textarea><textarea id="f2" placeholder="هتستخدمي أنهي مهارة؟"></textarea><textarea id="f3" placeholder="رجعتي لإيه؟ واتعلمتي إيه؟"></textarea>
+<button id="face">سجلي المواجهة</button><p id="fmsg" role="status"></p><ul id="faces"></ul></details>
+<details><summary>مهام المذاكرة 📚</summary>
+<input id="task" placeholder="المادة والمهمة"><input id="due" type="date" aria-label="الموعد"><select id="pri" aria-label="الأولوية"><option>مهم</option><option>عادي</option><option>لو في وقت</option></select><input id="est" type="number" placeholder="الوقت التقريبي بالدقايق">
+<button id="addt">ضيفي المهمة</button><ul id="tasks"></ul></details>
+<details><summary>تقييم يومي 🌼</summary><div id="checks"></div>
+<label>القلق من 1 لـ 10 (اختياري)<input id="anx" type="number" min="1" max="10"></label><button id="day1">احفظي تقييم النهارده</button><p id="week" role="status"></p></details>
+<details><summary>بياناتي ⚙️</summary><button id="exp1">نزلي نسخة من بياناتي</button><button class="alt" id="wipe">امسحي كل البيانات</button></details>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+const el=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e};
+const ok=r=>r?'اتحفظ 💗':'مقدرناش نحفظ على الجهاز ده.';
+const today=()=>new Date().toLocaleDateString('en-CA');
+document.querySelectorAll('[data-z]').forEach(d=>{const[t,n]=d.dataset.z.split('|');let c=0;const b=el('button',''),r=el('button','من الأول');r.className='alt';const paint=()=>b.textContent=c+' من '+n;b.onclick=()=>{if(c<+n)c++;paint()};r.onclick=()=>{c=0;paint()};paint();d.append(el('p',t),b,r)});
+// Quran text is fetched, never typed by hand, then kept on the device
+$('quran').onclick=async()=>{const box=$('ayat'),s=window.MALOKA_SURAH_MULK;if(!s){box.textContent='نص السورة غير متاح في هذه النسخة.';return}let q=load('moloka-quran',null);if(!q){try{q=await Promise.all(['ayah/2:255','surah/112','surah/113','surah/114'].map(async p=>{const r=await fetch('https://api.alquran.cloud/v1/'+p+'/quran-uthmani');if(!r.ok)throw 0;const d=(await r.json()).data;return{name:d.ayahs?d.name:'آية الكرسي',text:d.ayahs?d.ayahs.map(a=>a.text+' ﴿'+a.numberInSurah+'﴾').join(' '):d.text}}));put('moloka-quran',q)}catch(e){q=[]}}const extras=q.filter(x=>x.name!=='سورة الملك');box.replaceChildren(...extras.flatMap(x=>[el('h2',x.name),el('p',x.text)]),el('h2',s.name),el('p',s.text),el('small',s.source))};
+$('slept').onclick=()=>$('sleep').hidden=false;
+$('dump').onclick=()=>{const a=[...$('sleep').querySelectorAll('textarea')],text=a.filter(x=>x.value.trim()).map(x=>x.placeholder+' '+x.value.trim()).join(' | ');if(!text){$('smsg').textContent='اكتبي حاجة الأول.';return}document.dispatchEvent(new CustomEvent('addnote',{detail:text}));a.forEach(x=>x.value='');$('smsg').textContent='اتحفظ في يومياتك. تصبحي على خير 🌙'};
+let F=load('moloka-faces',[]);
+const faces=()=>$('faces').replaceChildren(...[...F].reverse().map(x=>el('li',x)));
+$('face').onclick=()=>{if(!$('f1').value.trim()){$('fmsg').textContent='اكتبي الفكرة الأول.';return}F.push([today(),$('sit').value,$('f1').value,$('f2').value,$('f3').value].filter(Boolean).join(' | '));$('fmsg').textContent=ok(put('moloka-faces',F));['f1','f2','f3'].forEach(i=>$(i).value='');faces()};faces();
+let K=load('moloka-tasks',[]);
+function tasks(){$('tasks').replaceChildren(...[...K].sort((a,b)=>a.done-b.done||(a.due||'9').localeCompare(b.due||'9')).map(t=>{if(!t.id)t.id='task-'+Date.now()+'-'+Math.random().toString(36).slice(2);const li=el('li','');li.dataset.taskId=t.id;const c=document.createElement('input'),x=el('button','حذف');c.type='checkbox';c.checked=t.done;c.onchange=()=>{t.done=c.checked;put('moloka-tasks',K);tasks()};x.className='alt';x.onclick=()=>{if(x.dataset.s){K=K.filter(y=>y!==t);put('moloka-tasks',K);tasks()}else{x.dataset.s=1;x.textContent='متأكدة؟'}};li.append(c,[t.name,t.due,t.pri,t.est&&t.est+' دقيقة'].filter(Boolean).join('، '),x);return li}))}
+$('addt').onclick=()=>{const name=$('task').value.trim();if(!name){$('task').focus();return}K.push({id:'task-'+Date.now()+'-'+Math.random().toString(36).slice(2),name,due:$('due').value,pri:$('pri').value,est:$('est').value,done:false});put('moloka-tasks',K);$('task').value='';tasks()};tasks();
+const Q=['عملت نشاط مهم رغم القلق','رجعت للي كنت بعمله','استخدمت مهارة','عملت حاجة بحبها','ذاكرت جزء','عملت العبادة اللي نويتها'];
+let E=load('moloka-eval',{});
+$('checks').append(...Q.map((q,i)=>{const l=el('label',''),c=document.createElement('input');c.type='checkbox';c.checked=!!E[today()]?.a[i];l.style.display='block';l.append(c,q);return l}));
+function week(msg=''){const from=new Date(Date.now()-6*864e5).toLocaleDateString('en-CA'),d=Object.entries(E).filter(([k])=>k>=from);$('week').textContent=msg+(d.length?' في آخر 7 أيام: '+Q.map((q,i)=>q+' ('+d.filter(([,v])=>v.a[i]).length+')').join('، '):'')}
+$('day1').onclick=()=>{E[today()]={a:[...$('checks').querySelectorAll('input')].map(c=>c.checked),anx:$('anx').value};week(ok(put('moloka-eval',E)))};week();
+const keys=()=>Object.keys(localStorage).filter(k=>k.startsWith('moloka-'));
+$('exp1').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(Object.fromEntries(keys().map(k=>[k,load(k)])),null,2)],{type:'application/json'}));a.download='moloka-backup.json';a.click()};
+$('wipe').onclick=e=>{const b=e.target;if(b.dataset.s){keys().forEach(k=>localStorage.removeItem(k));location.reload()}else{b.dataset.s=1;b.textContent='متأكدة؟ مش هترجع. دوسي تاني'}};
+$('helpStart').onclick=()=>{const v=$('helpNeed').value;$('helpResult').textContent=v+' — خدي خطوة واحدة بس دلوقتي، ومش لازم تكملي كل حاجة مرة واحدة.';};
+})();
+</script>
+
+<style>
+.extra-card{background:var(--card);border:1px solid var(--lav);border-radius:24px;padding:16px;margin:14px 0}
+.extra-card h2{font-size:1.35rem}.tiny{font-size:.9rem;color:var(--soft)}
+.pill-row{display:flex;gap:7px;flex-wrap:wrap}.pill-row button{margin:2px;padding:8px 13px}
+.msg-card{background:var(--lav);border-radius:18px;padding:12px;margin:9px 0}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.calendar button{padding:7px 0;margin:0;border-radius:12px;background:var(--bg);color:var(--ink);font-size:.9rem}
+.calendar button.today{outline:2px solid var(--rose)}.calendar button.marked{background:var(--pink)}
+.avatar{width:76px;height:76px;border-radius:50%;object-fit:cover;background:var(--pink);border:3px solid var(--rose)}
+</style>
+<details class="extra-card"><summary>رسائل لنفسي 💌</summary>
+<p class="tiny">رسائل تختاري منها وقت ما تحتاجي كلمة طيبة، واحفظي الرسائل اللي لمستك.</p>
+<div class="pill-row" id="msgCats"></div><div class="msg-card" id="msgText" aria-live="polite">اختاري تصنيف عشان تظهرلك رسالة.</div>
+<button id="nextMsg">رسالة تانية</button><button class="alt" id="saveMsg">احفظي الرسالة ♡</button><h3>رسائلي المحفوظة</h3><ul id="savedMsgs"></ul></details>
+<details class="extra-card"><summary>أذكار إضافية 🤲</summary>
+<p class="tiny">اختاري الذكر وعلّمي عليه بعد ما تقوليه. الأعداد للتنظيم فقط، ومش اختبار ولا لازم تكمليها كلها.</p>
+<div id="adhkar"></div><p class="tiny">المراجع: حصن المسلم، وأذكار الصباح والمساء الواردة في الصحيحين. راجعي النصوص والأعداد مع نسخة موثوقة من حصن المسلم قبل اعتمادها.</p>
+</details>
+<details class="extra-card"><summary>تقويمي 🌷</summary><div class="pill-row"><button class="alt" id="prevMonth">السابق</button><strong id="monthName"></strong><button class="alt" id="nextMonthCal">التالي</button></div><div class="calendar" id="calendar"></div><p class="tiny" id="calInfo">الأيام المعلّمة فيها نشاط أو تقييم محفوظ.</p></details>
+<details class="extra-card"><summary>إعداداتي 🎀</summary>
+<div style="display:flex;gap:14px;align-items:center"><img id="avatar" class="avatar" alt="صورتك الشخصية" src="icon.svg"><div><label>اختاري صورة<input type="file" id="avatarFile" accept="image/*"></label><button class="alt" id="removeAvatar">إزالة الصورة</button></div></div>
+<label>اسم العرض<input id="displayName" maxlength="24" placeholder="ملوكة"></label>
+<label>لون الواجهة<select id="themeColor"><option value="rose">وردي وموف</option><option value="lavender">لافندر</option><option value="peach">خوخي</option><option value="mint">نعناعي</option></select></label>
+<label><input type="checkbox" id="darkMode" style="width:auto"> الوضع الليلي</label>
+<hr><h3>تذكير يومي (وقت فتح التطبيق)</h3><label>الوقت<input type="time" id="reminderTime" value="20:00"></label><label><input type="checkbox" id="reminderOn" style="width:auto"> فعّلي التذكير</label><button id="saveSettings">حفظ الإعدادات</button><p class="tiny" id="settingsMsg" role="status">التذكير يظهر أثناء فتح التطبيق أو عند الرجوع إليه؛ لا يضمن المتصفح تنبيهًا في الخلفية بعد إغلاقه.</p>
+</details>
+
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id), read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}, write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+// Saved message library
+const library={
+'الحنية مع نفسي':['مش لازم أكون قوية طول الوقت. ينفع أرتاح وأبدأ تاني.','أنا أستحق أتعامل مع نفسي برحمة، حتى في الأيام الصعبة.','خطوة صغيرة النهارده كفاية كبداية.','مش مطلوب مني أصلح كل حاجة مرة واحدة.'],
+'وقت القلق':['وجود الفكرة مش معناه إنها حقيقة أو إن لازم أتصرف بسببها.','أقدر ألاحظ القلق وأرجع للحاجة اللي تهمني دلوقتي.','مش لازم أوصل لليقين الكامل عشان أكمل يومي.','طلب الدعم وقت الحاجة تصرف شجاع.'],
+'المذاكرة':['افتحي الكتاب وابدئي بخمس دقايق؛ البداية أهم من انتظار المزاج.','كل جزء بتفهميه هو تقدم، حتى لو بسيط.','الراحة جزء من التعلم، مش عكسه.'],
+'الأمل':['الأيام بتختلف، ومش لازم يوم صعب يحدد اللي جاي.','مسموح أبدأ من جديد من غير لوم.','في حياتي حاجات كتير تستحق إني أكون حاضرة ليها.']};
+let cat=Object.keys(library)[0],current=library[cat][0],saved=read('moloka-saved-messages',[]);
+Object.keys(library).forEach(c=>{const b=document.createElement('button');b.className='alt';b.textContent=c;b.onclick=()=>{cat=c;current=library[c][0];$('msgText').textContent=current};$('msgCats').append(b)});
+$('nextMsg').onclick=()=>{const a=library[cat];current=a[(a.indexOf(current)+1)%a.length];$('msgText').textContent=current};
+function renderSaved(){$('savedMsgs').replaceChildren(...saved.map((m,i)=>{const li=document.createElement('li');li.textContent=m;const b=document.createElement('button');b.className='alt';b.textContent='حذف';b.onclick=()=>{saved.splice(i,1);write('moloka-saved-messages',saved);renderSaved()};li.append(b);return li}))}
+$('saveMsg').onclick=()=>{if(!saved.includes(current)){saved.push(current);write('moloka-saved-messages',saved);renderSaved()}};renderSaved();
+// Adhkar counters; short reminders, verify exact wording/counts with Hisn al-Muslim.
+const dhikr=[['الصباح','أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.','1'],['الصباح','اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور.','1'],['المساء','أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.','1'],['المساء','اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك المصير.','1'],['عام','سبحان الله وبحمده.','100'],['عام','أستغفر الله وأتوب إليه.','100']];
+const dhState=read('moloka-dhikr-state',{});const droot=$('adhkar');['الصباح','المساء','عام'].forEach(group=>{const sec=document.createElement('section');const h=document.createElement('h3');h.textContent=group;sec.append(h);dhikr.forEach((d,i)=>{if(d[0]!==group)return;const row=document.createElement('div');row.className='msg-card';const p=document.createElement('p');p.textContent=d[1];const lab=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.style.width='auto';cb.checked=!!dhState[i];cb.onchange=()=>{dhState[i]=cb.checked;write('moloka-dhikr-state',dhState)};lab.append(cb,` تم (${d[2]})`);row.append(p,lab);sec.append(row)});droot.append(sec)});
+// Calendar marks saved day-level activity without judging the user.
+let cursor=new Date();cursor.setDate(1);const fmt=d=>d.toLocaleDateString('ar-EG',{month:'long',year:'numeric'});
+function renderCal(){const y=cursor.getFullYear(),m=cursor.getMonth();$('monthName').textContent=fmt(cursor);const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();const root=$('calendar');root.replaceChildren();['ح','ن','ث','ر','خ','ج','س'].forEach(x=>{const e=document.createElement('span');e.textContent=x;root.append(e)});for(let i=0;i<first;i++)root.append(document.createElement('span'));for(let d=1;d<=days;d++){const b=document.createElement('button');b.textContent=d;const k=[y,String(m+1).padStart(2,'0'),String(d).padStart(2,'0')].join('-');if(k===new Date().toLocaleDateString('en-CA'))b.classList.add('today');const has=Object.keys(localStorage).some(key=>key.startsWith('moloka-')&&key!=='moloka-timer'&&localStorage.getItem(key)?.includes(k));if(has)b.classList.add('marked');b.onclick=()=>{$('calInfo').textContent=new Date(y,m,d).toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'})+(has?' — فيه بيانات محفوظة لليوم.':' — مفيش نشاط محفوظ ظاهر لليوم.')};root.append(b)}}
+$('prevMonth').onclick=()=>{cursor.setMonth(cursor.getMonth()-1);renderCal()};$('nextMonthCal').onclick=()=>{cursor.setMonth(cursor.getMonth()+1);renderCal()};renderCal();
+// Profile/theme settings
+const settings=read('moloka-settings',{});$('displayName').value=settings.name||'ملوكة';$('themeColor').value=settings.color||'rose';$('darkMode').checked=!!settings.dark;$('reminderTime').value=settings.time||'20:00';$('reminderOn').checked=!!settings.reminder;
+if(settings.avatar){$('avatar').src=settings.avatar}if(settings.dark)document.documentElement.dataset.theme='dark';
+const palettes={rose:['#fff7f3','#4a2f4f','#b83f70','#ece3fb'],lavender:['#f7f3ff','#392d54','#8060b2','#e9ddff'],peach:['#fff6ef','#593b35','#c87858','#ffe6d7'],mint:['#f1fbf6','#29483d','#478b70','#d9f1e5']};
+function applyTheme(){const c=palettes[$('themeColor').value]||palettes.rose;const r=document.documentElement;r.style.setProperty('--bg',c[0]);r.style.setProperty('--ink',c[1]);r.style.setProperty('--rose',c[2]);r.style.setProperty('--lav',c[3]);r.style.setProperty('--card','#ffffff')}
+applyTheme();$('themeColor').onchange=applyTheme;$('darkMode').onchange=()=>{if($('darkMode').checked)document.documentElement.dataset.theme='dark';else delete document.documentElement.dataset.theme};
+$('avatarFile').onchange=e=>{const f=e.target.files?.[0];if(!f)return;if(!f.type.startsWith('image/'))return;const rd=new FileReader();rd.onload=()=>{$('avatar').src=rd.result;settings.avatar=rd.result;write('moloka-settings',settings)};rd.readAsDataURL(f)};
+$('removeAvatar').onclick=()=>{$('avatar').src='icon.svg';delete settings.avatar;write('moloka-settings',settings)};
+$('saveSettings').onclick=()=>{settings.name=$('displayName').value.trim()||'ملوكة';settings.color=$('themeColor').value;settings.dark=$('darkMode').checked;settings.time=$('reminderTime').value;settings.reminder=$('reminderOn').checked;write('moloka-settings',settings);$('settingsMsg').textContent='اتحفظت إعداداتك على الجهاز.';if(settings.reminder&&'Notification'in window&&Notification.permission==='default')Notification.requestPermission()};
+// Best-effort reminder while the app is open/visible.
+function readSettings(){return read('moloka-settings',{})}
+function reminder(){const s=readSettings();if(!s.reminder||!s.time||!('Notification'in window)||Notification.permission!=='granted')return;const now=new Date(),stamp=now.toLocaleDateString('en-CA');if(now.getHours()===+s.time.slice(0,2)&&now.getMinutes()===+s.time.slice(3)&&read('moloka-reminder-last','')!==stamp){new Notification('رسالة لطيفة لملوكة 🌸',{body:'خدي دقيقة لنفسك، وارجعي للي يهمك.'});write('moloka-reminder-last',stamp)}}setInterval(reminder,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)reminder()});
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+})();
+</script>
+
+</main>
+<dialog id="pop" aria-labelledby="hi">
+<h2 id="hi">رسالة اليوم</h2>
+<p class="soft" id="meta"></p>
+<p class="msg" id="text"></p>
+<button id="start">إغلاق</button>
+</dialog>
+<script>
+const G=[
+// ثقة
+`صوتك يستاهل يتسمع، حتى وهو هادي.|مش لازم تبقي واثقة عشان تاخدي أول خطوة.|اللي بتعمليه وإنتِ قلقانة محتاج شجاعة حقيقية.|قيمتك مش بتتقاس بإنجاز يوم واحد.|كلمي نفسك النهارده زي ما بتكلمي صاحبتك.|الغلط معناه إنك بتجربي.|مسموح تتعلمي على مهلك.|إنتِ أكبر من أي فكرة بتعدي في دماغك.|خطوة صغيرة منك تتحسب.|قارني نفسك بنفسك، مش بحد تاني.|ممكن ترتعشي وتكملي برضه.|اديلِك فرصة قبل ما تحكمي إنك مش هتعرفي.|في حاجة حلوة فيكي مش محتاجة إثبات.`,
+// مشاعر
+`الإحساس مش أمر لازم تنفذيه.|مسموح تحسي بالقلق من غير ما تلومي نفسك.|سمّي اللي حاساه: ده خوف، ده تعب، ده زعل.|مش كل شعور تقيل محتاج يتحل حالًا.|سيبي للإحساس مكان، وكملي اللي في إيدك.|الدموع مش ضعف.|ممكن يبقى جواكي خوف وفرحة في نفس اليوم.|خدي نفس بالراحة، مش عشان تطردي القلق، عشان تكوني هنا.|يوم تقيل مش معناه إنك رجعتي لورا.|كوني لطيفة مع نفسك وقت الزحمة اللي جواكي.|مشاعرك تستاهل تتسمع، ومش لازم تقودك.|التعب إشارة إنك محتاجة راحة، مش عتاب.|مش مطلوب تبقي كويسة طول الوقت.`,
+// مواجهة
+`دي فكرة، مش خبر وصلك.|قولي: أنا ملاحظة فكرة خوف، وارجعي لشغلك.|مش كل سؤال من القلق محتاج إجابة.|عدم اليقين جزء من الحياة، وتقدري تعيشي معاه.|بدل ما تناقشي الفكرة، اعملي حاجة بإيدك.|الفكرة ممكن تقعد في الخلفية وإنتِ مكملة.|كتر التكرار مش دليل إن الفكرة صح.|لو نفسك تتطمني تاني، استني شوية وشوفي تقدري تعملي إيه.|مش لازم تكسبي الخناقة مع دماغك.|لاحظي "ماذا لو"، وارجعي لـ"دلوقتي".|الهروب مش اختيارك الوحيد.|سيبي الفكرة تعدي من غير ما تجري وراها.|إنتِ اللي بتختاري الفعل الجاي.`,
+// استقلال
+`جربي مهارة لوحدك الأول، وشوفي هتتعلمي إيه.|اقفلي الموبايل وارجعي ليومك، إنتِ عارفة خطوتك.|اسألي نفسك: كنت بعمل إيه قبل الفكرة؟|خدي قرار صغير النهارده بنفسك.|مش محتاجة رسالة عشان تبدأي.|طلب الدعم وقت الحاجة شجاعة، والاستقلال مش عزلة.|المهارة بتقوى بالاستعمال.|افتكري مرة اتصرفتي فيها كويس لوحدك.|إنتِ مش محتاجة تبقي متأكدة عشان تتحركي.|اختاري نشاط واحد واعمليه للآخر.|دليلك الحقيقي هو تجربتك إنتِ.|ينفع تقعدي مع نفسك شوية وإنتِ بتعملي حاجة بتحبيها.|كل مرة بتجربي فيها، بتعرفي نفسك أكتر.`,
+// دينية
+`قولي يا رب، حتى لو مش لاقية باقي الكلام.|ربنا عالم باللي مش عارفة تشرحيه.|العبادة قرب، مش امتحان.|ادعي بقلبك، وبعدين قومي كملي يومك.|مش لازم خشوع كامل عشان تقربي.|قولي الحمد لله على حاجة صغيرة شايفاها.|اسألي ربنا القوة على اللي قدامك النهارده.|التوكل إنك تسعي وتسيبي اللي مش في إيدك لربنا.|لو فاتك الورد، ارجعي بمحبة مش بذنب.|استغفري بهدوء، من غير عدّاد للخوف.|يا رب علمني أعيش يومي بقلب حاضر.|رحمة ربنا أوسع من قسوتك على نفسك.|ذكرك لربنا مش محتاج يكون مثالي.`,
+// أمل
+`النهارده صفحة جديدة، اكتبي فيها سطر واحد.|البداية ممكن تبقى الساعة خمسة العصر كمان.|مش لازم تعرفي الطريق كله عشان تمشي خطوة.|التغيير الهادي تغيير برضه.|جربي حاجة جديدة صغيرة النهارده.|لو امبارح كان صعب، النهارده تقدري تحاولي من جديد.|الإعادة مش فشل.|البذرة بتشتغل قبل ما تبان.|افتحي الشباك وابدأي من هنا.|في حاجات لسه ما جربتيهاش ممكن تحبيها.|امشي على مهلك، بس اختاري اتجاهك.|مش متأخرة على حياتك.|كل رجوع بعد وقفة ليه قيمة.`,
+// مذاكرة
+`افتحي الكتاب لعشر دقايق بس.|صفحة مفهومة أحسن من فصل بتجري فيه.|ابدأي بأسهل مهمة وسخني.|مش لازم مزاج مثالي عشان تذاكري.|خلصي حاجة واحدة وعلّمي عليها.|الراحة جزء من المذاكرة.|اشرحي اللي فهمتيه بصوتك.|لو سرحتي، ارجعي للسطر من غير خناق.|مذاكرتك مش مقياس قيمتك.|حطي الموبايل بعيد شوية وشوفي الفرق.|اكتبي المطلوب بدل ما تشيليه في دماغك.|السؤال اللي مش فاهماه بداية مش نهاية.|خمسة وعشرين دقيقة، وبعدها كوباية حاجة بتحبيها.`,
+// لحظات
+`خدي بالك من طعم أول شفطة في مشروبك.|دوري النهارده على لون يعجبك.|اسمعي حد من أهلك وإنتِ مركزة معاه.|ضحكة صغيرة تستاهل تتسجل.|اقعدي دقيقتين في الشمس أو جنب الشباك.|شمي حاجة ريحتها حلوة وخليكي معاها.|قولي لحد "شكرًا" على حاجة بسيطة.|رتبي ركن صغير يريح عينك.|بصي للسما شوية.|اعملي حاجة للمتعة بس، من غير هدف.|استمتعي باللحظة حتى لو القلق قاعد جنبها.|افتكري موقف حلو حصل النهارده.|كلي أكلة بتحبيها على مهلك.`].map(s=>s.split('|'));
+const M=[];for(let i=0;i<13;i++)G.forEach(g=>M.push(g[i]));
+const $=id=>document.getElementById(id),KEY='moloka-daily';
+let data={history:[],lastShown:''};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.history))data=s}catch(e){fail()}
+function fail(){$('warn').textContent='المتصفح مش سامح بالحفظ، فالأرشيف ممكن ما يفضلش محفوظ.'}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){fail()}}
+const key=()=>{const d=new Date;return[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-')};
+const nice=k=>new Date(k+'T12:00').toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function todays(){const k=key();let e=data.history.find(x=>x.date===k);if(!e){e={date:k,i:data.history.length%M.length};data.history.push(e);save()}return e}
+function open(){const e=todays();$('hi').textContent='رسالة اليوم';$('meta').textContent=nice(e.date)+'، رسالة رقم '+(e.i+1);$('text').textContent=M[e.i];if(!$('pop').open)$('pop').showModal()}
+function archive(){$('list').replaceChildren(...[...data.history].reverse().map(e=>{const li=document.createElement('li'),s=document.createElement('div'),p=document.createElement('div');s.className='soft';s.textContent=nice(e.date)+'، رسالة '+(e.i+1);p.textContent=M[e.i];li.append(s,p);return li}))}
+function check(){const k=key();$('today').textContent=nice(k);archive()}
+$('show').onclick=open;
+$('start').onclick=()=>{$('pop').close();scrollTo(0,0)};
+$('arch').onclick=()=>{const a=$('archive');a.hidden=!a.hidden;$('arch').setAttribute('aria-expanded',!a.hidden);archive()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
+setInterval(check,60000);
+check();
+</script>
+
+<style>
+/* Maloka two-column home and independent section pages */
+#homeIntro{display:grid;gap:8px}
+#homeIntro blockquote{margin:12px 0 8px}
+#homeGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:18px 0 28px}
+.home-tile{min-height:112px;width:100%;margin:0;padding:17px 10px;border:1px solid color-mix(in srgb,var(--rose) 18%,transparent);border-radius:23px;background:var(--card);color:var(--ink);box-shadow:0 5px 16px rgba(110,55,90,.07);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;font:700 1rem/1.5 Tajawal,sans-serif;transition:transform .16s ease,box-shadow .16s ease}
+.home-tile:active{transform:scale(.97)}
+.home-tile .tile-icon{font-size:1.8rem;line-height:1.2}
+.home-tile .tile-name{font-family:'El Messiri',serif;font-size:1.08rem}
+#pageView{margin:16px 0 30px}
+.page-top{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+.page-top button{flex:0 0 auto;margin:0;padding:9px 17px}
+.page-top h2{font-size:1.35rem;flex:1}
+.page-content{background:var(--card);border:1px solid color-mix(in srgb,var(--rose) 18%,transparent);border-radius:24px;padding:15px 14px;box-shadow:0 5px 18px rgba(110,55,90,.05)}
+.page-content>details{display:block!important;background:transparent!important;padding:0!important;margin:0!important;border-radius:0!important}
+.page-content>details>summary{display:none}
+.page-content>details[open]>*:not(summary){animation:pageIn .2s ease}
+@keyframes pageIn{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:none}}
+#homeIntro #arch{justify-self:start}
+@media(max-width:340px){#homeGrid{gap:9px}.home-tile{min-height:100px;padding:12px 7px}}
+</style>
+<script>
+(()=>{
+ const main=document.querySelector('main'); if(!main)return;
+ const oldGrid=document.getElementById('homeGrid'); if(oldGrid)oldGrid.remove();
+ const oldView=document.getElementById('pageView'); if(oldView)oldView.remove();
+ const intro=document.createElement('div');intro.id='homeIntro';
+ ['today','show','arch','warn'].forEach(id=>{const el=document.getElementById(id);if(el)intro.appendChild(el)});
+ const allDetails=Array.from(main.querySelectorAll(':scope > details'));
+ const oldSleep=allDetails.find(d=>/أذكار النوم/.test(d.querySelector(':scope > summary')?.textContent||''));
+ const oldMorning=allDetails.find(d=>/أذكار الصباح والمساء/.test(d.querySelector(':scope > summary')?.textContent||''));
+ const sections=allDetails.filter(d=>d!==oldSleep&&d!==oldMorning);
+ const journal=sections.find(d=>/كلام بيني وبين نفسي|يومياتي|journaling/i.test(d.querySelector(':scope > summary')?.textContent||''));
+ const grid=document.createElement('div');grid.id='homeGrid';
+ const view=document.createElement('section');view.id='pageView';view.hidden=true;
+ const top=document.createElement('div');top.className='page-top';
+ const back=document.createElement('button');back.type='button';back.className='alt';back.textContent='← رجوع';
+ const heading=document.createElement('h2');top.append(back,heading);
+ const panel=document.createElement('div');panel.className='page-content';view.append(top,panel);
+ function showPage(title,content,backAction){
+   panel.replaceChildren(content);heading.textContent=title;
+   intro.hidden=true;grid.hidden=true;view.hidden=false;
+   back.onclick=backAction||showHome;window.scrollTo(0,0);
+ }
+ function showHome(){
+   intro.hidden=false;grid.hidden=false;view.hidden=true;
+   sections.forEach(d=>{d.hidden=true;});
+   window.scrollTo(0,0);
+ }
+ function showDetail(d,title){
+   panel.replaceChildren(d);d.hidden=false;d.open=true;heading.textContent=title;
+   intro.hidden=true;grid.hidden=true;view.hidden=false;
+   back.onclick=showHome;window.scrollTo(0,0);
+ }
+ const subPage=document.createElement('div');subPage.className='adhkar-menu';
+ function menuButton(label,emoji,fn){
+   const button=document.createElement('button');button.type='button';button.className='home-tile';
+   button.innerHTML='<span class="tile-icon">'+emoji+'</span><span class="tile-name"></span>';
+   button.querySelector('.tile-name').textContent=label;button.addEventListener('click',fn);return button;
+ }
+ function showAdhkar(kind){
+   if((kind==='الصباح'||kind==='المساء')&&window.malokaChooseAdhkar)window.malokaChooseAdhkar(kind);
+   const section=kind==='النوم'?oldSleep:kind==='الاستيقاظ'?document.getElementById('wakeAdhkar'):kind==='بعد الصلاة'?document.getElementById('prayerAdhkar'):oldMorning;
+   if(!section){showPage('أذكار '+kind,document.createTextNode('محتوى الأذكار غير متاح حاليًا.'),showAdhkarMenu);return}
+   section.hidden=false;section.removeAttribute('aria-hidden');section.open=true;
+   const title=kind==='النوم'?'أذكار النوم':kind==='الاستيقاظ'?'أذكار الاستيقاظ':kind==='بعد الصلاة'?'أذكار بعد الصلاة':'أذكار الصباح والمساء';
+   showPage(title,section,showAdhkarMenu);
+ }
+ function showAdhkarMenu(){
+   subPage.replaceChildren();
+   subPage.append(menuButton('أذكار الصباح','🌅',()=>showAdhkar('الصباح')),menuButton('أذكار المساء','🌇',()=>showAdhkar('المساء')),menuButton('أذكار النوم','🌙',()=>showAdhkar('النوم')),menuButton('أذكار الاستيقاظ','☀️',()=>showAdhkar('الاستيقاظ')),menuButton('بعد الصلاة','🕌',()=>showAdhkar('بعد الصلاة')));
+   showPage('الأذكار',subPage,showHome);
+ }
+ grid.append(menuButton('الأذكار','🤲',showAdhkarMenu));
+ const todo=sections.find(d=>/مهام المذاكرة|to\s*do\s*list/i.test(d.querySelector(':scope > summary')?.textContent||''));
+ const studyWithMe=sections.find(d=>d.id==='study'||/study with me/i.test(d.querySelector(':scope > summary')?.textContent||''));
+ function moveSectionToPanel(d){
+   const summary=d.querySelector(':scope > summary');if(summary)summary.remove();
+   d.hidden=true;d.open=true;d.classList.add('maloka-section');panel.appendChild(d);
+ }
+ sections.forEach(d=>{
+   moveSectionToPanel(d);
+   if(d===todo)grid.append(menuButton('To do list','📝',()=>showDetail(d,'To do list')));
+   if(d===studyWithMe)grid.append(menuButton('Study with me','🌳',()=>showDetail(d,'Study with me')));
+ });
+ const archive=document.getElementById('archive');
+ if(archive){archive.hidden=true;const h=archive.querySelector('h2');if(h)h.remove();panel.appendChild(archive);}
+ // Keep the old feature nodes and their handlers intact but out of the primary navigation.
+ [oldSleep,oldMorning].filter(Boolean).forEach(d=>{d.hidden=true;d.setAttribute('aria-hidden','true');d.dataset.legacyAdhkar='true';panel.appendChild(d)});
+ back.onclick=showHome;
+ history.replaceState({malokaHome:true},'');
+ main.insertBefore(intro,main.firstChild);main.insertBefore(grid,intro.nextSibling);main.appendChild(view);
+ const archButton=document.getElementById('arch');if(archButton)archButton.hidden=true;
+})();
+</script>
+
+
+<style id="maloka-gold-final-override">
+html,body{background:#090705!important;color:#fff3dc!important}
+main{background:transparent!important}
+#homeGrid .home-tile{background:linear-gradient(145deg,#342514 0%,#1d150b 58%,#0c0906 100%)!important;color:#fff0d0!important;border:1px solid #c99a43!important;box-shadow:0 8px 24px rgba(0,0,0,.48),inset 0 1px rgba(255,226,166,.12)!important}
+#homeGrid .home-tile .tile-name{color:#fff0d0!important;text-shadow:0 1px 8px rgba(226,178,86,.2)!important}
+#homeGrid .home-tile .tile-icon{background:linear-gradient(145deg,rgba(222,174,83,.25),rgba(115,73,25,.18))!important;color:#f0c66f!important}
+#pageView .page-content{background:linear-gradient(145deg,#2c2012,#100c08)!important;border:1px solid #b98736!important;color:#fff0d5!important}
+#pageView .page-content details,#pageView .page-content .extra-card{background:transparent!important;color:#fff0d5!important}
+#pageView .page-content p,#pageView .page-content label,#pageView .page-content strong,#pageView .page-content li,#pageView .page-content span{color:#fff0d5!important}
+#pageView .page-content li{background:#281d11!important;border:1px solid rgba(211,164,76,.28)!important}
+#pageView .page-content button{background:linear-gradient(135deg,#efc66e,#a87527)!important;color:#1a1106!important;border:1px solid #f2d58e!important}
+#pageView .page-content button.alt{background:#21180e!important;color:#f6dfad!important}
+#pageView .page-content input,#pageView .page-content textarea,#pageView .page-content select{background:#0b0805!important;color:#fff1d7!important;border:1px solid #a77b37!important}
+#pageView .page-top h2{color:#f0c66f!important}
+#pageView .page-top button{background:#2a1d0e!important;color:#f6dfad!important;border:1px solid #c99a43!important}
+#homeGrid[hidden],#homeIntro[hidden],#pageView .page-content>[hidden]{display:none!important}
+#homeGrid .home-tile:focus-visible{outline:3px solid #f5d58d!important;outline-offset:3px}
+</style>
+
+<style id="maloka-adhkar-navigation">
+#homeGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#homeGrid .home-tile{min-height:104px;border-radius:20px}
+.adhkar-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.adhkar-item{padding:14px;margin:12px 0;border:1px solid rgba(201,154,67,.55);border-radius:16px;background:rgba(35,25,13,.72)}
+.adhkar-item>p:first-child{font-size:1.08rem;line-height:2.15;white-space:normal}
+.adhkar-count,.adhkar-progress{color:#efc66e;font-weight:700}
+.adhkar-item button{margin:4px}
+.quran-verse{font-size:1.35rem;line-height:2.25;text-align:center;padding:12px;border-bottom:1px solid rgba(201,154,67,.25)}
+.quran-verses{max-height:62vh;overflow:auto;padding:8px;border:1px solid rgba(201,154,67,.45);border-radius:16px}
+@media(max-width:420px){#homeGrid,.adhkar-menu{gap:8px}.adhkar-item{padding:10px}}
+</style>
+<script src="./adhkar-data.js?v=20261230-adhkar2"></script>
+<script id="maloka-complete-adhkar">
+(()=>{
+ const morning=document.querySelector('details > summary')?.parentElement;
+ const all=[...document.querySelectorAll('details')];
+ const daySection=all.find(d=>/أذكار الصباح والمساء/.test(d.querySelector(':scope>summary')?.textContent||''));
+ const sleepSection=all.find(d=>/أذكار النوم/.test(d.querySelector(':scope>summary')?.textContent||''));
+ if(!daySection||!sleepSection)return;
+ const dailyItems=window.MALOKA_DAILY_ADHKAR;
+ let morningItems=dailyItems.morning;
+ const eveningItems=dailyItems.evening;
+ const sleepItems=dailyItems.sleep;
+ const storeKey='maloka-adhkar-done-v3-'+new Date().toLocaleDateString('en-CA');
+ let done={},progress={};try{done=JSON.parse(localStorage.getItem(storeKey)||'{}');progress=JSON.parse(localStorage.getItem(storeKey+'-progress')||'{}')}catch(e){}
+ function renderItems(section,items,prefix){
+  let root=section.querySelector('.complete-adhkar-list');
+  if(!root){root=document.createElement('div');root.className='complete-adhkar-list';section.appendChild(root)}
+  root.replaceChildren();
+  items.forEach((item,i)=>{
+   const key=prefix+'-'+i;if(done[key])return;
+   const card=document.createElement('article');card.className='adhkar-item';
+   const h=document.createElement('h3');h.textContent=item[0];
+   const p=document.createElement('p');p.textContent=item[1];
+   const source=document.createElement('small');source.textContent='التكرار: '+item[2]+' — المرجع: '+item[3];
+   const count=document.createElement('p');count.className='adhkar-count';let n=Math.min(Number(item[2]),Number(progress[key]||0));
+   const b=document.createElement('button');b.type='button';b.textContent='تم الذكر 0 / '+item[2];
+   count.textContent='العدد: '+n+' من '+item[2];b.textContent='تم الذكر '+n+' / '+item[2];
+   b.onclick=()=>{if(n<Number(item[2]))n++;count.textContent='العدد: '+n+' من '+item[2];b.textContent='تم الذكر '+n+' / '+item[2];try{progress[key]=n;localStorage.setItem(storeKey+'-progress',JSON.stringify(progress))}catch(e){}if(n>=Number(item[2])){document.dispatchEvent(new CustomEvent('maloka-adhkar-completed',{detail:{id:key}}));done[key]=true;try{localStorage.setItem(storeKey,JSON.stringify(done));delete progress[key];localStorage.setItem(storeKey+'-progress',JSON.stringify(progress))}catch(e){}card.remove()}};
+   card.append(h,p,source,count,b);root.append(card);
+  });
+ }
+ function choose(kind){
+  daySection.querySelectorAll('.complete-adhkar-list,.adhkar-period-tabs').forEach(x=>x.remove());
+  const tabs=document.createElement('div');tabs.className='adhkar-period-tabs';
+  ['الصباح','المساء'].forEach(label=>{const b=document.createElement('button');b.className='alt';b.textContent=label;b.onclick=()=>choose(label);tabs.append(b)});
+  daySection.append(tabs);
+  const title=daySection.querySelector(':scope>p');if(title)title.textContent=kind==='الصباح'?'أذكار الصباح — من القرآن والسنة.':'أذكار المساء — من القرآن والسنة.';
+  renderItems(daySection,kind==='الصباح'?morningItems:eveningItems,'day-'+kind);
+ }
+ sleepSection.querySelectorAll('[data-z]').forEach(x=>x.hidden=true);
+ const sleepRoot=sleepSection.querySelector('.complete-adhkar-list')||document.createElement('div');
+ sleepRoot.className='complete-adhkar-list';sleepSection.appendChild(sleepRoot);
+ renderItems(sleepSection,sleepItems,'sleep');
+ window.malokaChooseAdhkar=choose;
+ fetch('./morning.json').then(response=>{if(!response.ok)throw new Error('تعذر تحميل morning.json');return response.json()}).then(rows=>{
+  morningItems=rows.map(item=>['الذكر '+item.order,item.content,String(item.count),item.source]);
+  choose('الصباح');
+ }).catch(error=>{console.error('Maloka morning adhkar:',error);choose('الصباح')});
+})();
+</script>
+<style id="maloka-complete-adhkar-style">
+.complete-adhkar-list{display:grid;gap:12px;margin-top:14px}
+.adhkar-item{padding:14px;border:1px solid rgba(201,154,67,.55);border-radius:16px;background:rgba(35,25,13,.72)}
+.adhkar-item h3{color:#efc66e;margin:0 0 8px}
+.adhkar-item p{line-height:2.2}
+.adhkar-item small{display:block;color:#d8bd88;margin:8px 0}
+.adhkar-period-tabs{display:flex;gap:8px;justify-content:center;margin:12px 0}
+</style>
+
+
+<script id="maloka-extra-adhkar-ui">
+(()=> {
+ const data=window.MALOKA_EXTRA_ADHKAR;if(!data)return;
+ const main=document.querySelector('main'),today=new Date().toLocaleDateString('en-CA');
+ const key='maloka-extra-adhkar-'+today;let done={},progress={};try{done=JSON.parse(localStorage.getItem(key)||'{}');progress=JSON.parse(localStorage.getItem(key+'-progress')||'{}')}catch(e){}
+ function section(id,title,items){
+  const d=document.createElement('details');d.id=id;d.hidden=true;d.open=true;
+  const summary=document.createElement('summary');summary.textContent=title;d.append(summary);
+  const root=document.createElement('div');root.className='complete-adhkar-list';d.append(root);
+  items.forEach((item,i)=>{const k=id+'-'+i;if(done[k])return;
+   const card=document.createElement('article');card.className='adhkar-item';
+   const h=document.createElement('h3');h.textContent=item.title;
+   const p=document.createElement('p');p.textContent=item.text;
+   const ref=document.createElement('small');ref.textContent='التكرار: '+item.count+' — المرجع: '+item.source;
+   const status=document.createElement('p');status.className='adhkar-count';let n=Math.min(Number(item.count),Number(progress[k]||0));status.textContent='العدد: '+n+' من '+item.count;
+   const b=document.createElement('button');b.type='button';b.textContent='تم الذكر '+n+' / '+item.count;
+   b.onclick=()=>{if(n<Number(item.count))n++;status.textContent='العدد: '+n+' من '+item.count;b.textContent='تم الذكر '+n+' / '+item.count;
+    try{progress[k]=n;localStorage.setItem(key+'-progress',JSON.stringify(progress))}catch(e){}
+    if(n>=Number(item.count)){done[k]=true;delete progress[k];try{localStorage.setItem(key,JSON.stringify(done));localStorage.setItem(key+'-progress',JSON.stringify(progress))}catch(e){}card.remove();}
+   };
+   card.append(h,p,ref,status,b);root.append(card);
+  });main.append(d);
+ }
+ section('wakeAdhkar','أذكار الاستيقاظ',data.wake);
+ section('prayerAdhkar','أذكار بعد الصلاة',data.prayer);
+})();
+</script>
+
+<style id="maloka-game-style">
+.game-hero{padding:18px;border:1px solid rgba(218,174,88,.55);border-radius:22px;background:radial-gradient(circle at 85% 10%,rgba(219,171,79,.2),transparent 45%),linear-gradient(145deg,#332411,#120d07);text-align:center;margin-bottom:14px}
+.game-xp{font:700 2.5rem 'El Messiri',serif;color:#f3ca78}.game-track{height:12px;border-radius:20px;background:#4a3923;overflow:hidden;margin:8px 0}.game-track span{display:block;height:100%;background:linear-gradient(90deg,#b77d2d,#f3d68c);width:0}
+.game-stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}.game-stat{padding:12px;border:1px solid rgba(218,174,88,.3);border-radius:16px;background:#21180e;text-align:center}.game-stat b{display:block;color:#f2cc7b;font-size:1.3rem}
+.game-list{padding:0}.game-list li{margin:8px 0}.game-badge{display:inline-block;padding:5px 10px;border:1px solid #bb8b3c;border-radius:99px;color:#f2d18a;margin:4px;font-size:.9rem}
+.game-muted{color:#c8b58e;font-size:.9rem}
+</style>
+<script id="maloka-game-system">
+(()=>{
+const main=document.querySelector('main'),intro=document.getElementById('homeIntro'),grid=document.getElementById('homeGrid');
+const view=document.getElementById('pageView'),panel=view?.querySelector('.page-content');
+if(!main||!intro||!grid||!view||!panel)return;
+const KEY='maloka-game-v1';
+const empty=()=>({xp:0,awarded:{},dates:[],rewards:[]});
+const load=()=>{try{return {...empty(),...(JSON.parse(localStorage.getItem(KEY))||{})}}catch(e){return empty()}};
+let game=load();game.awarded=game.awarded||{};game.dates=game.dates||[];game.rewards=game.rewards||[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(game))}catch(e){}};
+const today=()=>new Date().toLocaleDateString('en-CA');
+const levels=[{name:'المبتدئ',min:0},{name:'المستكشف',min:100},{name:'الملتزم',min:300},{name:'المنضبط',min:650},{name:'البطل',min:1100},{name:'الأسطورة',min:1800}];
+const level=()=>{let n=0;levels.forEach((x,i)=>{if(game.xp>=x.min)n=i});return n};
+const streak=()=>{const ds=[...new Set(game.dates)].sort().reverse();let n=0,d=new Date();const y=new Date();y.setDate(y.getDate()-1);if(ds[0]!==today()&&ds[0]!==y.toLocaleDateString('en-CA'))return 0;if(ds[0]!==today())d.setDate(d.getDate()-1);while(ds.includes(d.toLocaleDateString('en-CA'))){n++;d.setDate(d.getDate()-1)}return n};
+const el=(tag,txt,cls)=>{const x=document.createElement(tag);if(txt!==undefined)x.textContent=txt;if(cls)x.className=cls;return x};
+const dashboard=document.createElement('section');dashboard.id='malokaGameDashboard';dashboard.setAttribute('aria-label','لوحة مغامرتي');
+main.insertBefore(dashboard,grid);
+grid.addEventListener('click',e=>{if(e.target.closest('button'))dashboard.hidden=true},true);
+const pageBack=view.querySelector('.page-top button');if(pageBack)pageBack.addEventListener('click',()=>{dashboard.hidden=false});
+const style=document.createElement('style');style.id='maloka-dashboard-style';style.textContent=`
+#malokaGameDashboard{margin:12px 0 20px;padding:16px;border:1px solid rgba(201,154,67,.7);border-radius:24px;background:radial-gradient(circle at 90% 0%,rgba(220,173,82,.18),transparent 42%),linear-gradient(145deg,#302212,#100c07);box-shadow:0 12px 30px rgba(0,0,0,.35);color:#fff0d5}
+#malokaGameDashboard .dash-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+#malokaGameDashboard h2,#malokaGameDashboard h3{color:#f2cc7b;margin:5px 0 10px}
+#malokaGameDashboard .dash-xp{font:700 1.8rem 'El Messiri',serif;color:#f3ca78;white-space:nowrap}
+#malokaGameDashboard .dash-track{height:11px;border-radius:20px;background:#493820;overflow:hidden;margin:9px 0}
+#malokaGameDashboard .dash-track span{display:block;height:100%;background:linear-gradient(90deg,#b77d2d,#f3d68c);border-radius:20px}
+#malokaGameDashboard .dash-muted{color:#c8b58e;font-size:.9rem}
+#malokaGameDashboard .dash-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+#malokaGameDashboard .dash-stat{padding:10px 5px;border:1px solid rgba(218,174,88,.28);border-radius:15px;background:#21180e;text-align:center}
+#malokaGameDashboard .dash-stat b{display:block;color:#f2cc7b;font-size:1.2rem}
+#malokaGameDashboard .dash-task{padding:9px 11px;margin:7px 0;border-radius:12px;background:rgba(255,255,255,.045);border:1px solid rgba(218,174,88,.18);font-size:.92rem}
+#malokaGameDashboard .dash-badges{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#malokaGameDashboard .dash-badge{padding:5px 9px;border:1px solid #bb8b3c;border-radius:99px;color:#f2d18a;font-size:.82rem}
+#malokaGameDashboard .dash-reward{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid rgba(218,174,88,.16)}
+#malokaGameDashboard button{margin:5px 3px}
+@media(max-width:360px){#malokaGameDashboard{padding:12px}#malokaGameDashboard .dash-stats{gap:5px}}
+`;document.head.append(style);
+function award(id,points){if(!id||game.awarded[id])return;game.awarded[id]=points;game.xp+=points;game.dates.push(today());save();render()}
+function openTasks(){const b=[...grid.querySelectorAll('button')].find(x=>/To do list/i.test(x.textContent));if(b)b.click()}
+function render(){
+ dashboard.replaceChildren();
+ const lv=level(),current=levels[lv],up=levels[Math.min(lv+1,levels.length-1)];
+ const progress=lv===levels.length-1?100:Math.max(0,Math.min(100,(game.xp-current.min)/(up.min-current.min)*100));
+ const tasks=[...document.querySelectorAll('#tasks li')];
+ const completed=tasks.filter(li=>li.querySelector('input[type="checkbox"]')?.checked).length;
+ const pending=tasks.filter(li=>!li.querySelector('input[type="checkbox"]')?.checked);
+ const head=el('div',undefined,'dash-head');
+ const heading=el('div');heading.append(el('h2','🎮 مغامرتي'),el('div','مستواكي: '+current.name,'dash-muted'));
+ head.append(heading,el('div',game.xp+' XP','dash-xp'));dashboard.append(head);
+ const track=el('div',undefined,'dash-track'),fill=el('span');fill.style.width=progress+'%';track.append(fill);dashboard.append(track);
+ dashboard.append(el('p',lv===levels.length-1?'وصلتي لأعلى مستوى! 🌟':'فاضل '+(up.min-game.xp)+' نقطة للمستوى التالي: '+up.name,'dash-muted'));
+ const stats=el('div',undefined,'dash-stats');
+ for(const [emoji,value,label] of [['🔥',streak(),'أيام الاستمرار'],['✅',completed,'مهام منجزة'],['🏅',Object.keys(game.awarded).length,'إنجازات']]){const c=el('div',undefined,'dash-stat');c.append(el('div',emoji),el('b',String(value)),el('small',label));stats.append(c)}
+ dashboard.append(stats);
+ const taskTitle=el('h3','📌 مهامك القادمة');dashboard.append(taskTitle);
+ if(pending.length){pending.slice(0,3).forEach(li=>{const text=li.textContent.replace('حذف','').trim();dashboard.append(el('div','◦ '+text,'dash-task'))})}
+ else dashboard.append(el('p',tasks.length?'خلصتي كل المهام الموجودة! 👏':'ضيفي أول مهمة وابدأي المغامرة.','dash-muted'));
+ const taskButton=el('button','افتحي قائمة المهام');taskButton.type='button';taskButton.addEventListener('click',openTasks);dashboard.append(taskButton);
+ dashboard.append(el('h3','🏆 إنجازاتك'));
+ const count=Object.keys(game.awarded).length,badges=[['أول إنجاز',1],['5 إنجازات',5],['10 إنجازات',10],['50 إنجاز',50]],wrap=el('div',undefined,'dash-badges');
+ badges.forEach(([name,n])=>wrap.append(el('span',(count>=n?'🏅 ':'🔒 ')+name,'dash-badge')));dashboard.append(wrap);
+ dashboard.append(el('h3','🎁 مكافآتي'));
+ if(game.rewards.length){game.rewards.forEach(reward=>{const row=el('div',undefined,'dash-reward');row.append(el('span',reward.name+' — '+reward.cost+' نقطة'),el('span',reward.claimed?'تم الاستبدال':'غير مستبدلة','dash-muted'));dashboard.append(row)})}
+ else dashboard.append(el('p','حددي مكافأة تحبي توصليلها بالنقاط.','dash-muted'));
+ const rewardForm=el('div');const name=document.createElement('input');name.placeholder='اكتبي مكافأتك';name.setAttribute('aria-label','اسم المكافأة');const cost=document.createElement('select');[[50,'50 نقطة'],[100,'100 نقطة'],[200,'200 نقطة']].forEach(([v,t])=>{const o=el('option',t);o.value=String(v);cost.append(o)});const add=el('button','إضافة مكافأة');add.type='button';add.onclick=()=>{if(!name.value.trim())return;game.rewards.push({name:name.value.trim(),cost:+cost.value,claimed:false});save();render()};rewardForm.append(name,cost,add);dashboard.append(rewardForm);
+}
+document.addEventListener('maloka-adhkar-completed',e=>{award('adhkar-'+today()+'-'+String(e.detail?.id||'item'),5)});
+document.addEventListener('change',e=>{const c=e.target;if(!(c instanceof HTMLInputElement)||c.type!=='checkbox'||!c.closest('#tasks')||!c.checked)return;const li=c.closest('li'),id=li?.dataset.taskId;if(!id)return;const taskText=li.textContent;let pts=10;if(taskText.includes('مهم'))pts=20;else if(taskText.includes('لو في وقت'))pts=5;award(id,pts)},{capture:true});
+const taskList=document.getElementById('tasks');if(taskList)new MutationObserver(()=>render()).observe(taskList,{childList:true,subtree:true});
+render();
+})();
+</script>
+
+<style id="maloka-brain-style">
+#homeGrid.brain-hub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 22px}
+#homeGrid.brain-hub[hidden]{display:none}
+.brain-stage{grid-column:1/-1;position:relative}
+.brain-stage svg{display:block;width:100%;max-width:420px;margin:auto;overflow:visible}
+.brain-half{fill:url(#brainFill);stroke:#f3ca78;stroke-width:2.5;filter:drop-shadow(0 0 14px rgba(243,202,120,.45))}
+.brain-fold{fill:none;stroke:#7a5520;stroke-width:3.5;stroke-linecap:round}
+.brain-wire{fill:none;stroke:#f3ca78;stroke-width:2;stroke-dasharray:5 9;opacity:.8;animation:wire 1.6s linear infinite}
+.brain-core{transform-origin:180px 100px;animation:breathe 4s ease-in-out infinite}
+#homeGrid.brain-hub .home-tile{border-radius:50% 50% 22px 22px;border:1px solid #c99a43;background:radial-gradient(circle at 50% 20%,#4a3416,#1b1309 72%);box-shadow:0 8px 24px rgba(201,154,67,.2);min-height:124px;transition:transform .15s}
+#homeGrid.brain-hub .home-tile:active{transform:scale(.94)}
+#homeGrid.brain-hub .home-tile:focus-visible{outline:3px solid #ffe2a3;outline-offset:3px}
+@keyframes wire{to{stroke-dashoffset:-28}}
+@keyframes breathe{50%{transform:scale(1.045)}}
+@media (prefers-reduced-motion:reduce){.brain-wire,.brain-core{animation:none}}
+</style>
+<script id="maloka-brain-hub">
+(()=>{
+ const grid=document.getElementById('homeGrid');if(!grid)return;
+ const stage=document.createElement('div');stage.className='brain-stage';
+ const half='M177 30C160 14 132 18 122 34C100 30 80 46 84 68C64 76 62 108 80 120C74 142 94 164 118 160C128 178 160 180 177 164Z';
+ const folds='<path class="brain-fold" d="M122 36q-4 22 18 26M86 70q26-6 34 16t30 10M82 120q22-16 42 0t4 30M160 38q-14 16 4 34t-6 40M118 160q14-14 36-6"/>';
+ const side='<path class="brain-half" d="'+half+'"/>'+folds;
+ stage.innerHTML='<svg viewBox="0 0 360 250" aria-hidden="true"><defs><radialGradient id="brainFill" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#f8dc9a"/><stop offset="1" stop-color="#b57d2c"/></radialGradient></defs><path class="brain-wire" d="M180 170V248M150 165C140 215 60 200 60 248M210 165C220 215 300 200 300 248"/><g class="brain-core">'+side+'<g transform="translate(360 0) scale(-1 1)">'+side+'</g></g></svg>';
+ grid.prepend(stage);grid.classList.add('brain-hub');
+ const place=()=>{const g=document.getElementById('malokaGameDashboard');if(g&&!g.contains(grid))g.before(grid)};
+ place();addEventListener('load',()=>setTimeout(place,0));
+})();
+</script>
+</body>
+</html>
