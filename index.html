@@ -391,6 +391,7 @@ check();
 #homeIntro #arch{justify-self:start}
 @media(max-width:340px){#homeGrid{gap:9px}.home-tile{min-height:100px;padding:12px 7px}}
 </style>
+<script src="./adhkar-data.js"></script>
 <script>
 (()=>{
  const main=document.querySelector('main'); if(!main)return;
@@ -432,15 +433,15 @@ check();
  }
  function showAdhkar(kind){
    if((kind==='الصباح'||kind==='المساء')&&window.malokaChooseAdhkar)window.malokaChooseAdhkar(kind);
-   const section=kind==='النوم'?oldSleep:oldMorning;
+   const section=kind==='النوم'?oldSleep:kind==='الاستيقاظ'?document.getElementById('wakeAdhkar'):kind==='بعد الصلاة'?document.getElementById('prayerAdhkar'):oldMorning;
    if(!section){showPage('أذكار '+kind,document.createTextNode('محتوى الأذكار غير متاح حاليًا.'),showAdhkarMenu);return}
    section.hidden=false;section.removeAttribute('aria-hidden');section.open=true;
-   const title=kind==='النوم'?'أذكار النوم':'أذكار الصباح والمساء';
+   const title=kind==='النوم'?'أذكار النوم':kind==='الاستيقاظ'?'أذكار الاستيقاظ':kind==='بعد الصلاة'?'أذكار بعد الصلاة':'أذكار الصباح والمساء';
    showPage(title,section,showAdhkarMenu);
  }
  function showAdhkarMenu(){
    subPage.replaceChildren();
-   subPage.append(menuButton('أذكار الصباح','🌅',()=>showAdhkar('الصباح')),menuButton('أذكار المساء','🌇',()=>showAdhkar('المساء')),menuButton('أذكار النوم','🌙',()=>showAdhkar('النوم')));
+   subPage.append(menuButton('أذكار الصباح','🌅',()=>showAdhkar('الصباح')),menuButton('أذكار المساء','🌇',()=>showAdhkar('المساء')),menuButton('أذكار النوم','🌙',()=>showAdhkar('النوم')),menuButton('أذكار الاستيقاظ','☀️',()=>showAdhkar('الاستيقاظ')),menuButton('بعد الصلاة','🕌',()=>showAdhkar('بعد الصلاة')));
    showPage('الأذكار',subPage,showHome);
  }
  grid.append(menuButton('الأذكار','🤲',showAdhkarMenu));
@@ -621,5 +622,32 @@ main{background:transparent!important}
 .adhkar-period-tabs{display:flex;gap:8px;justify-content:center;margin:12px 0}
 </style>
 
+
+<script id="maloka-extra-adhkar-ui">
+(()=> {
+ const data=window.MALOKA_EXTRA_ADHKAR;if(!data)return;
+ const main=document.querySelector('main'),today=new Date().toLocaleDateString('en-CA');
+ const key='maloka-extra-adhkar-'+today;let done={};try{done=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+ function section(id,title,items){
+  const d=document.createElement('details');d.id=id;d.hidden=true;d.open=true;
+  const summary=document.createElement('summary');summary.textContent=title;d.append(summary);
+  const root=document.createElement('div');root.className='complete-adhkar-list';d.append(root);
+  items.forEach((item,i)=>{const k=id+'-'+i;if(done[k])return;
+   const card=document.createElement('article');card.className='adhkar-item';
+   const h=document.createElement('h3');h.textContent=item.title;
+   const p=document.createElement('p');p.textContent=item.text;
+   const ref=document.createElement('small');ref.textContent='التكرار: '+item.count+' — المرجع: '+item.source;
+   const status=document.createElement('p');status.className='adhkar-count';status.textContent='العدد: 0 من '+item.count;
+   const b=document.createElement('button');b.type='button';let n=0;b.textContent='تم الذكر 0 / '+item.count;
+   b.onclick=()=>{if(n<item.count)n++;status.textContent='العدد: '+n+' من '+item.count;b.textContent='تم الذكر '+n+' / '+item.count;
+    if(n>=item.count){done[k]=true;try{localStorage.setItem(key,JSON.stringify(done))}catch(e){}card.remove();}
+   };
+   card.append(h,p,ref,status,b);root.append(card);
+  });main.append(d);
+ }
+ section('wakeAdhkar','أذكار الاستيقاظ',data.wake);
+ section('prayerAdhkar','أذكار بعد الصلاة',data.prayer);
+})();
+</script>
 </body>
 </html>
