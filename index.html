@@ -245,8 +245,8 @@ let F=load('moloka-faces',[]);
 const faces=()=>$('faces').replaceChildren(...[...F].reverse().map(x=>el('li',x)));
 $('face').onclick=()=>{if(!$('f1').value.trim()){$('fmsg').textContent='اكتبي الفكرة الأول.';return}F.push([today(),$('sit').value,$('f1').value,$('f2').value,$('f3').value].filter(Boolean).join(' | '));$('fmsg').textContent=ok(put('moloka-faces',F));['f1','f2','f3'].forEach(i=>$(i).value='');faces()};faces();
 let K=load('moloka-tasks',[]);
-function tasks(){$('tasks').replaceChildren(...[...K].sort((a,b)=>a.done-b.done||(a.due||'9').localeCompare(b.due||'9')).map(t=>{const li=el('li',''),c=document.createElement('input'),x=el('button','حذف');c.type='checkbox';c.checked=t.done;c.onchange=()=>{t.done=c.checked;put('moloka-tasks',K);tasks()};x.className='alt';x.onclick=()=>{if(x.dataset.s){K=K.filter(y=>y!==t);put('moloka-tasks',K);tasks()}else{x.dataset.s=1;x.textContent='متأكدة؟'}};li.append(c,[t.name,t.due,t.pri,t.est&&t.est+' دقيقة'].filter(Boolean).join('، '),x);return li}))}
-$('addt').onclick=()=>{const name=$('task').value.trim();if(!name){$('task').focus();return}K.push({name,due:$('due').value,pri:$('pri').value,est:$('est').value,done:false});put('moloka-tasks',K);$('task').value='';tasks()};tasks();
+function tasks(){$('tasks').replaceChildren(...[...K].sort((a,b)=>a.done-b.done||(a.due||'9').localeCompare(b.due||'9')).map(t=>{if(!t.id)t.id='task-'+Date.now()+'-'+Math.random().toString(36).slice(2);const li=el('li','');li.dataset.taskId=t.id;const c=document.createElement('input'),x=el('button','حذف');c.type='checkbox';c.checked=t.done;c.onchange=()=>{t.done=c.checked;put('moloka-tasks',K);tasks()};x.className='alt';x.onclick=()=>{if(x.dataset.s){K=K.filter(y=>y!==t);put('moloka-tasks',K);tasks()}else{x.dataset.s=1;x.textContent='متأكدة؟'}};li.append(c,[t.name,t.due,t.pri,t.est&&t.est+' دقيقة'].filter(Boolean).join('، '),x);return li}))}
+$('addt').onclick=()=>{const name=$('task').value.trim();if(!name){$('task').focus();return}K.push({id:'task-'+Date.now()+'-'+Math.random().toString(36).slice(2),name,due:$('due').value,pri:$('pri').value,est:$('est').value,done:false});put('moloka-tasks',K);$('task').value='';tasks()};tasks();
 const Q=['عملت نشاط مهم رغم القلق','رجعت للي كنت بعمله','استخدمت مهارة','عملت حاجة بحبها','ذاكرت جزء','عملت العبادة اللي نويتها'];
 let E=load('moloka-eval',{});
 $('checks').append(...Q.map((q,i)=>{const l=el('label',''),c=document.createElement('input');c.type='checkbox';c.checked=!!E[today()]?.a[i];l.style.display='block';l.append(c,q);return l}));
@@ -583,5 +583,56 @@ main{background:transparent!important}
  section('prayerAdhkar','أذكار بعد الصلاة',data.prayer);
 })();
 </script>
+
+<style id="maloka-game-style">
+.game-hero{padding:18px;border:1px solid rgba(218,174,88,.55);border-radius:22px;background:radial-gradient(circle at 85% 10%,rgba(219,171,79,.2),transparent 45%),linear-gradient(145deg,#332411,#120d07);text-align:center;margin-bottom:14px}
+.game-xp{font:700 2.5rem 'El Messiri',serif;color:#f3ca78}.game-track{height:12px;border-radius:20px;background:#4a3923;overflow:hidden;margin:8px 0}.game-track span{display:block;height:100%;background:linear-gradient(90deg,#b77d2d,#f3d68c);width:0}
+.game-stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}.game-stat{padding:12px;border:1px solid rgba(218,174,88,.3);border-radius:16px;background:#21180e;text-align:center}.game-stat b{display:block;color:#f2cc7b;font-size:1.3rem}
+.game-list{padding:0}.game-list li{margin:8px 0}.game-badge{display:inline-block;padding:5px 10px;border:1px solid #bb8b3c;border-radius:99px;color:#f2d18a;margin:4px;font-size:.9rem}
+.game-muted{color:#c8b58e;font-size:.9rem}
+</style>
+<script id="maloka-game-system">
+(()=>{
+const grid=document.getElementById('homeGrid'),view=document.getElementById('pageView'),panel=view?.querySelector('.page-content'),heading=view?.querySelector('.page-top h2'),back=view?.querySelector('.page-top button');
+if(!grid||!view||!panel||!heading||!back)return;
+const KEY='maloka-game-v1';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{xp:0,awarded:{},dates:[],rewards:[]}}catch(e){return {xp:0,awarded:{},dates:[],rewards:[]}}};
+let game=load();game.awarded=game.awarded||{};game.dates=game.dates||[];game.rewards=game.rewards||[];
+const save=()=>localStorage.setItem(KEY,JSON.stringify(game));
+const today=()=>new Date().toLocaleDateString('en-CA');
+const levels=[{name:'المبتدئ',min:0},{name:'المستكشف',min:100},{name:'الملتزم',min:300},{name:'المنضبط',min:650},{name:'البطل',min:1100},{name:'الأسطورة',min:1800}];
+const level=()=>{let n=0;levels.forEach((x,i)=>{if(game.xp>=x.min)n=i});return n};
+const next=()=>levels[Math.min(level()+1,levels.length-1)];
+const streak=()=>{const ds=[...new Set(game.dates)].sort().reverse();let n=0,d=new Date();if(ds[0]!==today()&&ds[0]!==new Date(Date.now()-86400000).toLocaleDateString('en-CA'))return 0;if(ds[0]!==today())d.setDate(d.getDate()-1);while(ds.includes(d.toLocaleDateString('en-CA'))){n++;d.setDate(d.getDate()-1)}return n};
+const tile=document.createElement('button');tile.type='button';tile.className='home-tile';tile.innerHTML='<span class="tile-icon">🎮</span><span class="tile-name">مغامرتي</span>';grid.append(tile);
+const el=(tag,txt,cls)=>{const x=document.createElement(tag);if(txt!==undefined)x.textContent=txt;if(cls)x.className=cls;return x};
+function open(){render();document.getElementById('homeIntro').hidden=true;grid.hidden=true;view.hidden=false;heading.textContent='مغامرتي 🎮';back.onclick=()=>{view.hidden=true;grid.hidden=false;document.getElementById('homeIntro').hidden=false;window.scrollTo(0,0)};window.scrollTo(0,0)}
+tile.addEventListener('click',open);
+function award(id,points){if(game.awarded[id])return;game.awarded[id]=points;game.xp+=points;game.dates.push(today());save();render()}
+function render(){
+panel.replaceChildren();
+const lv=level(),current=levels[lv],up=next(),floor=current.min,ceil=up.min,progress=lv===levels.length-1?100:Math.max(0,Math.min(100,(game.xp-floor)/(ceil-floor)*100));
+const hero=el('div',undefined,'game-hero');hero.append(el('div','مستواكي الحالي','game-muted'),el('h2',current.name),el('div',game.xp+' XP','game-xp'));
+const track=el('div',undefined,'game-track'),fill=el('span');fill.style.width=progress+'%';track.append(fill);hero.append(track,el('p',lv===levels.length-1?'وصلتي لأعلى مستوى!': 'فاضل '+(ceil-game.xp)+' نقطة للمستوى التالي: '+up.name,'game-muted'));
+panel.append(hero);
+const stats=el('div',undefined,'game-stat-grid');
+[['🔥',streak(),'يوم استمرار'],['🏅',Object.keys(game.awarded).length,'مهمة مكتملة'],['✨',game.xp,'إجمالي النقاط'],['🎯',Object.keys(game.awarded).length?Math.round(game.xp/Object.keys(game.awarded).length):0,'متوسط النقاط']];
+stats.className='game-stat-grid';stats.append(...stats.children); // keep layout class
+for(const [emoji,num,label] of [['🔥',streak(),'يوم استمرار'],['🏅',Object.keys(game.awarded).length,'مهمة مكتملة'],['✨',game.xp,'إجمالي النقاط']]){const c=el('div',undefined,'game-stat');c.append(el('div',emoji),el('b',String(num)),el('small',label));stats.append(c)}
+panel.append(stats,el('h3','🎯 مهامك بتكسبك نقاط'));
+const guide=el('p','ضيفي مهامك من To do list، وكل ما تعلّمي المهمة كمكتملة هتكسبك نقاط مرة واحدة.','game-muted');panel.append(guide);
+const list=el('ul',undefined,'game-list');const tasks=[...document.querySelectorAll('#tasks li')];
+if(!tasks.length)list.append(el('li','لسه مفيش مهام. افتحي To do list وضيفي أول مهمة.'));
+tasks.forEach(li=>{const name=li.textContent.replace('حذف','').trim();const row=el('li',name);const id=li.dataset.taskId;const pts=game.awarded[id];row.append(el('span',pts?' ✓ '+pts+' XP':' • لسه مستنية الإنجاز','game-muted'));list.append(row)});
+panel.append(list,el('h3','🏆 إنجازاتك'));
+const badges=[['أول خطوة',1],['خمس مهام',5],['عشر مهام',10],['خمسون مهمة',50]];
+const count=Object.keys(game.awarded).length;const badgeWrap=el('div');badges.forEach(([name,n])=>badgeWrap.append(el('span',(count>=n?'🏅 ':'🔒 ')+name,'game-badge')));panel.append(badgeWrap,el('h3','🎁 مكافآتي'));
+const rewardForm=el('div');const name=document.createElement('input');name.placeholder='اكتبي مكافأة نفسك';const cost=document.createElement('select');[[50,'50 نقطة'],[100,'100 نقطة'],[200,'200 نقطة']].forEach(([v,t])=>{const o=el('option',t);o.value=v;cost.append(o)});const add=el('button','أضيفي المكافأة');add.onclick=()=>{if(!name.value.trim())return;game.rewards.push({name:name.value.trim(),cost:+cost.value,claimed:false});save();render()};rewardForm.append(name,cost,add);panel.append(rewardForm);
+const rewards=el('ul',undefined,'game-list');game.rewards.forEach((r,i)=>{const li=el('li',r.name+' — '+r.cost+' نقطة');const b=el('button',r.claimed?'تم استبدالها': 'استبدلي المكافأة');b.disabled=r.claimed||game.xp<r.cost;b.onclick=()=>{if(game.xp<r.cost)return;game.xp-=r.cost;r.claimed=true;save();render()};li.append(b);rewards.append(li)});if(!game.rewards.length)rewards.append(el('li','ضيفي مكافأة بسيطة تحبيها، زي وقت لهواية أو نشاط ممتع.'));panel.append(rewards);
+}
+document.addEventListener('change',e=>{const c=e.target;if(!(c instanceof HTMLInputElement)||c.type!=='checkbox'||!c.closest('#tasks')||!c.checked)return;const li=c.closest('li'),id=li?.dataset.taskId;if(!id)return;const taskText=li.textContent;let pts=10;if(taskText.includes('مهم'))pts=20;else if(taskText.includes('لو في وقت'))pts=5;award(id,pts)});
+})();
+</script>
+
 </body>
 </html>
