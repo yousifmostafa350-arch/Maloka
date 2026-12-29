@@ -444,7 +444,7 @@ check();
    showPage('الأذكار',subPage,showHome);
  }
  grid.append(menuButton('الأذكار','🤲',showAdhkarMenu));
- const todo=sections.find(d=>/مهام المذاكرة|to\\s*do\\s*list/i.test(d.querySelector(':scope > summary')?.textContent||''));
+ const todo=sections.find(d=>/مهام المذاكرة|to\s*do\s*list/i.test(d.querySelector(':scope > summary')?.textContent||''));
  const studyWithMe=sections.find(d=>d.id==='study'||/study with me/i.test(d.querySelector(':scope > summary')?.textContent||''));
  function moveSectionToPanel(d){
    const summary=d.querySelector(':scope > summary');if(summary)summary.remove();
