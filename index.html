@@ -33,41 +33,46 @@ ul{padding:0}
 </style>
 
 <style id="maloka-futuristic-theme">
-:root{color-scheme:dark!important;--bg:#050509;--card:rgba(20,17,29,.88);--ink:#f8f4ff;--soft:#aaa1bb;--rose:#c13cff;--on:#fff;--lav:rgba(154,70,255,.16);--pink:rgba(226,55,180,.14)}
-body{min-height:100vh;background:radial-gradient(ellipse at 50% 7%,rgba(99,28,160,.22),transparent 35%),radial-gradient(ellipse at 90% 85%,rgba(192,26,142,.12),transparent 32%),#050509;color:var(--ink);font-family:Tajawal,sans-serif}
-main{max-width:42rem;padding:26px 18px 44px}
-#homeIntro{position:relative;isolation:isolate;gap:12px;text-align:center;padding-top:10px}
-#homeIntro:before{content:"";display:block;width:clamp(120px,38vw,190px);height:clamp(120px,38vw,190px);margin:12px auto 2px;border-radius:46% 54% 53% 47%;background:radial-gradient(circle at 35% 28%,#ff9d70 0 5%,#c83cff 18%,#6421c9 42%,#180d35 68%,#08060e 75%);box-shadow:0 0 22px #b42cff,0 0 65px rgba(182,41,255,.45),inset -14px -18px 35px #08050e;animation:malokaFloat 5s ease-in-out infinite}
-@keyframes malokaFloat{0%,100%{transform:translateY(0) rotate(-4deg);filter:hue-rotate(0)}50%{transform:translateY(-8px) rotate(4deg);filter:hue-rotate(16deg)}}
-h1,h2,.msg{font-family:'El Messiri',serif;color:#fff}
-#homeIntro h1{font-size:1.9rem;letter-spacing:.2px}
-.soft,#today{color:#a99dbb}
-#homeIntro blockquote{background:linear-gradient(130deg,rgba(126,42,190,.2),rgba(30,20,45,.82));border:1px solid rgba(212,126,255,.24);border-radius:22px;padding:17px 18px;margin:10px 0 8px;box-shadow:0 10px 38px rgba(113,35,172,.12)}
-button{background:linear-gradient(135deg,#a82df0,#e13cae);color:white;border:1px solid rgba(255,255,255,.12);border-radius:999px;box-shadow:0 5px 22px rgba(173,45,240,.2);transition:transform .18s,filter .18s}
-button:active{transform:scale(.96);filter:brightness(1.15)}
-button.alt{background:rgba(255,255,255,.07);color:#f5eaff;border:1px solid rgba(220,190,255,.16);box-shadow:none;backdrop-filter:blur(14px)}
-#homeGrid{gap:12px;margin:20px 0 30px}
-.home-tile{min-height:122px;background:linear-gradient(145deg,rgba(31,25,43,.94),rgba(13,12,20,.96));border:1px solid rgba(190,111,255,.2);border-radius:23px;color:#f8f4ff;box-shadow:0 8px 26px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.04);backdrop-filter:blur(18px)}
-.home-tile:active{box-shadow:0 0 25px rgba(187,55,255,.25)}
-.home-tile .tile-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:17px;background:linear-gradient(145deg,rgba(194,61,255,.2),rgba(236,55,166,.12));font-size:1.55rem}
-.home-tile .tile-name{font-size:1rem;color:#f6edff}
-#pageView{margin-top:18px}
-.page-top{gap:10px}
-.page-top h2{font-size:1.35rem}
-.page-content{background:rgba(17,15,25,.94);border:1px solid rgba(194,115,255,.2);border-radius:24px;padding:18px 15px;box-shadow:0 14px 40px rgba(0,0,0,.32)}
-details{background:rgba(25,21,35,.9);border:1px solid rgba(192,112,255,.16);border-radius:20px;color:var(--ink)}
-summary{color:#f4eaff}
-li{background:rgba(35,29,47,.95);border:1px solid rgba(192,112,255,.13);color:var(--ink)}
-input,textarea,select{background:rgba(8,7,13,.9);color:#f8f4ff;border:1px solid rgba(197,121,255,.28);border-radius:14px}
-input::placeholder,textarea::placeholder{color:#92869f}
-blockquote{background:rgba(121,54,171,.17);border:1px solid rgba(193,91,255,.18)}
-dialog{background:#171020;color:#fff;border:1px solid #bd52ff;box-shadow:0 0 55px rgba(182,49,255,.25)}
-dialog::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(8px)}
-#clock{color:#f5caff;text-shadow:0 0 20px rgba(204,70,255,.65)}
-svg{filter:drop-shadow(0 0 10px rgba(190,80,255,.18))}
-a{color:#df9bff}
-:focus-visible{outline:2px solid #e28aff!important;outline-offset:3px}
-@media(prefers-reduced-motion:reduce){#homeIntro:before{animation:none}}
+:root{color-scheme:dark!important;--bg:#090705;--card:rgba(24,19,14,.94);--ink:#fff6e7;--soft:#c5b59a;--rose:#d5a342;--on:#160f05;--lav:rgba(210,160,70,.15);--pink:rgba(210,160,70,.12)}
+*{box-sizing:border-box}
+html{background:#090705;scroll-behavior:smooth}
+body{min-height:100vh;margin:0;background:radial-gradient(ellipse at 50% 0%,rgba(151,103,34,.19),transparent 42%),radial-gradient(ellipse at 85% 80%,rgba(98,57,20,.13),transparent 35%),#090705;color:#fff6e7;font-family:Tajawal,sans-serif}
+main{width:100%;max-width:43rem;margin:auto;padding:16px 16px 42px}
+h1,h2,.msg{font-family:'El Messiri',serif;color:#fff5df}
+.soft,#today{color:#c5b59a}
+#homeIntro{display:grid;gap:10px;position:relative;text-align:center;padding:0 0 8px;isolation:isolate}
+#homeIntro:before{content:"";display:block;width:100%;height:clamp(245px,68vw,340px);border-radius:27px;background-image:linear-gradient(180deg,rgba(7,5,3,.04) 35%,rgba(7,5,3,.88) 100%),url('./android/app/src/main/res/drawable-nodpi/maloka_icon.png');background-size:cover;background-position:center 38%;box-shadow:0 0 0 1px rgba(221,176,91,.38),0 16px 48px rgba(0,0,0,.5);grid-row:1}
+#homeIntro h1{font-size:clamp(2rem,8vw,2.8rem);font-style:italic;letter-spacing:.4px;text-shadow:0 2px 18px #000;margin-top:-86px;position:relative;z-index:1}
+#homeIntro #today{position:relative;z-index:1}
+#homeIntro blockquote{margin:8px 0 5px;padding:16px 18px;border-radius:22px;background:linear-gradient(135deg,rgba(62,42,18,.88),rgba(20,15,10,.94));border:1px solid rgba(218,174,88,.52);box-shadow:0 8px 28px rgba(0,0,0,.3)}
+#homeIntro blockquote h2{font-size:1.15rem}
+button{font:700 1rem Tajawal,sans-serif;border-radius:999px;padding:11px 20px;background:linear-gradient(135deg,#f0c56b,#b9822b 58%,#8c5a18);color:#1b1206;border:1px solid rgba(255,226,157,.65);box-shadow:0 5px 22px rgba(190,133,42,.2);cursor:pointer;transition:transform .16s,filter .16s}
+button:active{transform:scale(.97);filter:brightness(1.12)}
+button.alt{background:rgba(255,255,255,.045);color:#f7e8c9;border:1px solid rgba(218,174,88,.34);box-shadow:none;backdrop-filter:blur(14px)}
+#homeGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 28px}
+.home-tile{min-height:116px;width:100%;margin:0;padding:15px 10px;border:1px solid rgba(218,174,88,.43);border-radius:22px;background:linear-gradient(145deg,rgba(40,30,18,.96),rgba(13,10,7,.98));color:#fff3d9;box-shadow:0 8px 25px rgba(0,0,0,.35),inset 0 1px rgba(255,236,192,.07);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;font:700 1rem/1.5 Tajawal,sans-serif;backdrop-filter:blur(14px)}
+.home-tile:active{box-shadow:0 0 24px rgba(221,169,73,.27)}
+.home-tile .tile-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:16px;background:linear-gradient(145deg,rgba(230,181,91,.22),rgba(126,79,25,.13));color:#f3c66e;font-size:1.65rem;filter:drop-shadow(0 0 8px rgba(224,174,80,.3))}
+.home-tile .tile-name{font-family:'El Messiri',serif;font-size:1.05rem;color:#fff1d5}
+#pageView{margin:14px 0 30px}
+.page-top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.page-top button{flex:0 0 auto}
+.page-top h2{font-size:1.4rem;flex:1}
+.page-content{background:linear-gradient(145deg,rgba(32,24,15,.97),rgba(14,11,8,.98));border:1px solid rgba(218,174,88,.38);border-radius:24px;padding:16px 14px;box-shadow:0 14px 38px rgba(0,0,0,.4)}
+.page-content>details{display:block!important;background:transparent!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important}
+details{background:rgba(31,23,14,.9);border:1px solid rgba(218,174,88,.28);border-radius:19px;color:#fff3df;padding:13px 15px;margin:12px 0}
+summary{color:#f6d58e;font-family:'El Messiri',serif;font-weight:700;cursor:pointer}
+li{background:rgba(45,33,19,.92);border:1px solid rgba(218,174,88,.2);border-radius:16px;color:#fff1d8}
+input,textarea,select{width:100%;background:rgba(8,7,5,.9);color:#fff4df;border:1px solid rgba(218,174,88,.36);border-radius:13px;padding:9px 11px;font:inherit}
+input::placeholder,textarea::placeholder{color:#a99a7f}
+blockquote{background:rgba(126,87,31,.16);border:1px solid rgba(218,174,88,.25)}
+dialog{background:linear-gradient(145deg,#2b1d0e,#100c08);color:#fff3df;border:1px solid #d7a64d;box-shadow:0 0 48px rgba(196,140,49,.23)}
+dialog::backdrop{background:rgba(0,0,0,.8);backdrop-filter:blur(8px)}
+#clock{color:#f2c96e;text-shadow:0 0 18px rgba(226,177,82,.5)}
+a{color:#f1cb7c}
+:focus-visible{outline:2px solid #f4d48f!important;outline-offset:3px}
+@media(max-width:360px){main{padding-inline:11px}#homeGrid{gap:9px}.home-tile{min-height:104px;padding:11px 7px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
