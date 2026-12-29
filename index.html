@@ -671,5 +671,34 @@ render();
 })();
 </script>
 
+<style id="maloka-brain-style">
+#homeGrid.brain-hub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 22px}
+#homeGrid.brain-hub[hidden]{display:none}
+.brain-stage{grid-column:1/-1;position:relative}
+.brain-stage svg{display:block;width:100%;max-width:420px;margin:auto;overflow:visible}
+.brain-half{fill:url(#brainFill);stroke:#f3ca78;stroke-width:2.5;filter:drop-shadow(0 0 14px rgba(243,202,120,.45))}
+.brain-fold{fill:none;stroke:#7a5520;stroke-width:3.5;stroke-linecap:round}
+.brain-wire{fill:none;stroke:#f3ca78;stroke-width:2;stroke-dasharray:5 9;opacity:.8;animation:wire 1.6s linear infinite}
+.brain-core{transform-origin:180px 100px;animation:breathe 4s ease-in-out infinite}
+#homeGrid.brain-hub .home-tile{border-radius:50% 50% 22px 22px;border:1px solid #c99a43;background:radial-gradient(circle at 50% 20%,#4a3416,#1b1309 72%);box-shadow:0 8px 24px rgba(201,154,67,.2);min-height:124px;transition:transform .15s}
+#homeGrid.brain-hub .home-tile:active{transform:scale(.94)}
+#homeGrid.brain-hub .home-tile:focus-visible{outline:3px solid #ffe2a3;outline-offset:3px}
+@keyframes wire{to{stroke-dashoffset:-28}}
+@keyframes breathe{50%{transform:scale(1.045)}}
+@media (prefers-reduced-motion:reduce){.brain-wire,.brain-core{animation:none}}
+</style>
+<script id="maloka-brain-hub">
+(()=>{
+ const grid=document.getElementById('homeGrid');if(!grid)return;
+ const stage=document.createElement('div');stage.className='brain-stage';
+ const half='M177 30C160 14 132 18 122 34C100 30 80 46 84 68C64 76 62 108 80 120C74 142 94 164 118 160C128 178 160 180 177 164Z';
+ const folds='<path class="brain-fold" d="M122 36q-4 22 18 26M86 70q26-6 34 16t30 10M82 120q22-16 42 0t4 30M160 38q-14 16 4 34t-6 40M118 160q14-14 36-6"/>';
+ const side='<path class="brain-half" d="'+half+'"/>'+folds;
+ stage.innerHTML='<svg viewBox="0 0 360 250" aria-hidden="true"><defs><radialGradient id="brainFill" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#f8dc9a"/><stop offset="1" stop-color="#b57d2c"/></radialGradient></defs><path class="brain-wire" d="M180 170V248M150 165C140 215 60 200 60 248M210 165C220 215 300 200 300 248"/><g class="brain-core">'+side+'<g transform="translate(360 0) scale(-1 1)">'+side+'</g></g></svg>';
+ grid.prepend(stage);grid.classList.add('brain-hub');
+ const place=()=>{const g=document.getElementById('malokaGameDashboard');if(g&&!g.contains(grid))g.before(grid)};
+ place();addEventListener('load',()=>setTimeout(place,0));
+})();
+</script>
 </body>
 </html>
