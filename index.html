@@ -309,5 +309,74 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
 setInterval(check,60000);
 check();
 </script>
+
+<style>
+/* Maloka two-column home and independent section pages */
+#homeIntro{display:grid;gap:8px}
+#homeIntro blockquote{margin:12px 0 8px}
+#homeGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:18px 0 28px}
+.home-tile{min-height:112px;width:100%;margin:0;padding:17px 10px;border:1px solid color-mix(in srgb,var(--rose) 18%,transparent);border-radius:23px;background:var(--card);color:var(--ink);box-shadow:0 5px 16px rgba(110,55,90,.07);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;font:700 1rem/1.5 Tajawal,sans-serif;transition:transform .16s ease,box-shadow .16s ease}
+.home-tile:active{transform:scale(.97)}
+.home-tile .tile-icon{font-size:1.8rem;line-height:1.2}
+.home-tile .tile-name{font-family:'El Messiri',serif;font-size:1.08rem}
+#pageView{margin:16px 0 30px}
+.page-top{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+.page-top button{flex:0 0 auto;margin:0;padding:9px 17px}
+.page-top h2{font-size:1.35rem;flex:1}
+.page-content{background:var(--card);border:1px solid color-mix(in srgb,var(--rose) 18%,transparent);border-radius:24px;padding:15px 14px;box-shadow:0 5px 18px rgba(110,55,90,.05)}
+.page-content>details{display:block!important;background:transparent!important;padding:0!important;margin:0!important;border-radius:0!important}
+.page-content>details>summary{display:none}
+.page-content>details[open]>*:not(summary){animation:pageIn .2s ease}
+@keyframes pageIn{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:none}}
+#homeIntro #arch{justify-self:start}
+@media(max-width:340px){#homeGrid{gap:9px}.home-tile{min-height:100px;padding:12px 7px}}
+</style>
+<script>
+(()=>{
+ const main=document.querySelector('main');
+ if(!main || document.getElementById('homeGrid')) return;
+ const intro=document.createElement('div'); intro.id='homeIntro';
+ ['welcomeTitle','today','show','arch','warn'].forEach(id=>{const el=document.getElementById(id);if(el)intro.append(el)});
+ const quote=main.querySelector('blockquote'); if(quote)intro.insertBefore(quote,intro.children[2]||null);
+ const grid=document.createElement('div');grid.id='homeGrid';grid.setAttribute('aria-label','أقسام ملوكة');
+ const view=document.createElement('section');view.id='pageView';view.hidden=true;view.setAttribute('aria-live','polite');
+ const details=[...main.querySelectorAll(':scope > details')];
+ const archive=document.getElementById('archive');
+ function openPage(title,content){
+   view.replaceChildren();
+   const top=document.createElement('div');top.className='page-top';
+   const back=document.createElement('button');back.className='alt';back.type='button';back.textContent='رجوع';
+   back.onclick=()=>{view.hidden=true;intro.hidden=false;grid.hidden=false;window.scrollTo({top:0,behavior:'smooth'})};
+   const heading=document.createElement('h2');heading.textContent=title;
+   top.append(back,heading);
+   const panel=document.createElement('div');panel.className='page-content';panel.append(content);
+   view.append(top,panel);
+   intro.hidden=true;grid.hidden=true;view.hidden=false;window.scrollTo({top:0,behavior:'smooth'});
+ }
+ const icons=['🩷','🌳','🌷','📝','🌙','🤲','🌱','📚','🌼','💾','💌','✨','🗓️','🎀'];
+ details.forEach((detail,index)=>{
+   const summary=detail.querySelector(':scope > summary');
+   const title=summary?summary.textContent.trim():'قسم جديد';
+   if(summary)summary.remove();
+   detail.open=true;
+   const tile=document.createElement('button');tile.type='button';tile.className='home-tile';
+   const icon=document.createElement('span');icon.className='tile-icon';icon.textContent=icons[index]||'🌸';
+   const name=document.createElement('span');name.className='tile-name';name.textContent=title;
+   tile.append(icon,name);tile.onclick=()=>openPage(title,detail);grid.append(tile);
+ });
+ if(archive){
+   archive.hidden=false;
+   const tile=document.createElement('button');tile.type='button';tile.className='home-tile';
+   tile.innerHTML='<span class="tile-icon">💌</span><span class="tile-name">أرشيف الرسائل</span>';
+   tile.onclick=()=>openPage('أرشيف الرسائل',archive);grid.append(tile);
+ }
+ main.insertBefore(intro,main.firstChild);
+ main.insertBefore(grid,intro.nextSibling);
+ main.append(view);
+ const archButton=document.getElementById('arch');
+ if(archButton)archButton.onclick=()=>{if(archive)openPage('أرشيف الرسائل',archive)};
+})();
+</script>
+
 </body>
 </html>
