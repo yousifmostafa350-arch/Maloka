@@ -2,8 +2,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET" />
     <application
+        android:icon="@drawable/maloka_icon"
+        android:roundIcon="@drawable/maloka_icon"
         android:allowBackup="true"
-        android:label="ملوكة"
+        android:label="Maloka"
         android:usesCleartextTraffic="false"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
         <activity
