@@ -593,45 +593,72 @@ main{background:transparent!important}
 </style>
 <script id="maloka-game-system">
 (()=>{
-const grid=document.getElementById('homeGrid'),view=document.getElementById('pageView'),panel=view?.querySelector('.page-content'),heading=view?.querySelector('.page-top h2'),back=view?.querySelector('.page-top button');
-if(!grid||!view||!panel||!heading||!back)return;
+const main=document.querySelector('main'),intro=document.getElementById('homeIntro'),grid=document.getElementById('homeGrid');
+const view=document.getElementById('pageView'),panel=view?.querySelector('.page-content');
+if(!main||!intro||!grid||!view||!panel)return;
 const KEY='maloka-game-v1';
-const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{xp:0,awarded:{},dates:[],rewards:[]}}catch(e){return {xp:0,awarded:{},dates:[],rewards:[]}}};
+const empty=()=>({xp:0,awarded:{},dates:[],rewards:[]});
+const load=()=>{try{return {...empty(),...(JSON.parse(localStorage.getItem(KEY))||{})}}catch(e){return empty()}};
 let game=load();game.awarded=game.awarded||{};game.dates=game.dates||[];game.rewards=game.rewards||[];
-const save=()=>localStorage.setItem(KEY,JSON.stringify(game));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(game))}catch(e){}};
 const today=()=>new Date().toLocaleDateString('en-CA');
 const levels=[{name:'المبتدئ',min:0},{name:'المستكشف',min:100},{name:'الملتزم',min:300},{name:'المنضبط',min:650},{name:'البطل',min:1100},{name:'الأسطورة',min:1800}];
 const level=()=>{let n=0;levels.forEach((x,i)=>{if(game.xp>=x.min)n=i});return n};
-const next=()=>levels[Math.min(level()+1,levels.length-1)];
-const streak=()=>{const ds=[...new Set(game.dates)].sort().reverse();let n=0,d=new Date();if(ds[0]!==today()&&ds[0]!==new Date(Date.now()-86400000).toLocaleDateString('en-CA'))return 0;if(ds[0]!==today())d.setDate(d.getDate()-1);while(ds.includes(d.toLocaleDateString('en-CA'))){n++;d.setDate(d.getDate()-1)}return n};
-const tile=document.createElement('button');tile.type='button';tile.className='home-tile';tile.innerHTML='<span class="tile-icon">🎮</span><span class="tile-name">مغامرتي</span>';grid.append(tile);
+const streak=()=>{const ds=[...new Set(game.dates)].sort().reverse();let n=0,d=new Date();const y=new Date();y.setDate(y.getDate()-1);if(ds[0]!==today()&&ds[0]!==y.toLocaleDateString('en-CA'))return 0;if(ds[0]!==today())d.setDate(d.getDate()-1);while(ds.includes(d.toLocaleDateString('en-CA'))){n++;d.setDate(d.getDate()-1)}return n};
 const el=(tag,txt,cls)=>{const x=document.createElement(tag);if(txt!==undefined)x.textContent=txt;if(cls)x.className=cls;return x};
-function open(){render();document.getElementById('homeIntro').hidden=true;grid.hidden=true;view.hidden=false;heading.textContent='مغامرتي 🎮';back.onclick=()=>{view.hidden=true;grid.hidden=false;document.getElementById('homeIntro').hidden=false;window.scrollTo(0,0)};window.scrollTo(0,0)}
-tile.addEventListener('click',open);
-function award(id,points){if(game.awarded[id])return;game.awarded[id]=points;game.xp+=points;game.dates.push(today());save();render()}
+const dashboard=document.createElement('section');dashboard.id='malokaGameDashboard';dashboard.setAttribute('aria-label','لوحة مغامرتي');
+main.insertBefore(dashboard,grid);
+const style=document.createElement('style');style.id='maloka-dashboard-style';style.textContent=`
+#malokaGameDashboard{margin:12px 0 20px;padding:16px;border:1px solid rgba(201,154,67,.7);border-radius:24px;background:radial-gradient(circle at 90% 0%,rgba(220,173,82,.18),transparent 42%),linear-gradient(145deg,#302212,#100c07);box-shadow:0 12px 30px rgba(0,0,0,.35);color:#fff0d5}
+#malokaGameDashboard .dash-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+#malokaGameDashboard h2,#malokaGameDashboard h3{color:#f2cc7b;margin:5px 0 10px}
+#malokaGameDashboard .dash-xp{font:700 1.8rem 'El Messiri',serif;color:#f3ca78;white-space:nowrap}
+#malokaGameDashboard .dash-track{height:11px;border-radius:20px;background:#493820;overflow:hidden;margin:9px 0}
+#malokaGameDashboard .dash-track span{display:block;height:100%;background:linear-gradient(90deg,#b77d2d,#f3d68c);border-radius:20px}
+#malokaGameDashboard .dash-muted{color:#c8b58e;font-size:.9rem}
+#malokaGameDashboard .dash-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+#malokaGameDashboard .dash-stat{padding:10px 5px;border:1px solid rgba(218,174,88,.28);border-radius:15px;background:#21180e;text-align:center}
+#malokaGameDashboard .dash-stat b{display:block;color:#f2cc7b;font-size:1.2rem}
+#malokaGameDashboard .dash-task{padding:9px 11px;margin:7px 0;border-radius:12px;background:rgba(255,255,255,.045);border:1px solid rgba(218,174,88,.18);font-size:.92rem}
+#malokaGameDashboard .dash-badges{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#malokaGameDashboard .dash-badge{padding:5px 9px;border:1px solid #bb8b3c;border-radius:99px;color:#f2d18a;font-size:.82rem}
+#malokaGameDashboard .dash-reward{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid rgba(218,174,88,.16)}
+#malokaGameDashboard button{margin:5px 3px}
+@media(max-width:360px){#malokaGameDashboard{padding:12px}#malokaGameDashboard .dash-stats{gap:5px}}
+`;document.head.append(style);
+function award(id,points){if(!id||game.awarded[id])return;game.awarded[id]=points;game.xp+=points;game.dates.push(today());save();render()}
+function openTasks(){const b=[...grid.querySelectorAll('button')].find(x=>/To do list/i.test(x.textContent));if(b)b.click()}
 function render(){
-panel.replaceChildren();
-const lv=level(),current=levels[lv],up=next(),floor=current.min,ceil=up.min,progress=lv===levels.length-1?100:Math.max(0,Math.min(100,(game.xp-floor)/(ceil-floor)*100));
-const hero=el('div',undefined,'game-hero');hero.append(el('div','مستواكي الحالي','game-muted'),el('h2',current.name),el('div',game.xp+' XP','game-xp'));
-const track=el('div',undefined,'game-track'),fill=el('span');fill.style.width=progress+'%';track.append(fill);hero.append(track,el('p',lv===levels.length-1?'وصلتي لأعلى مستوى!': 'فاضل '+(ceil-game.xp)+' نقطة للمستوى التالي: '+up.name,'game-muted'));
-panel.append(hero);
-const stats=el('div',undefined,'game-stat-grid');
-[['🔥',streak(),'يوم استمرار'],['🏅',Object.keys(game.awarded).length,'مهمة مكتملة'],['✨',game.xp,'إجمالي النقاط'],['🎯',Object.keys(game.awarded).length?Math.round(game.xp/Object.keys(game.awarded).length):0,'متوسط النقاط']];
-stats.className='game-stat-grid';stats.append(...stats.children); // keep layout class
-for(const [emoji,num,label] of [['🔥',streak(),'يوم استمرار'],['🏅',Object.keys(game.awarded).length,'مهمة مكتملة'],['✨',game.xp,'إجمالي النقاط']]){const c=el('div',undefined,'game-stat');c.append(el('div',emoji),el('b',String(num)),el('small',label));stats.append(c)}
-panel.append(stats,el('h3','🎯 مهامك بتكسبك نقاط'));
-const guide=el('p','ضيفي مهامك من To do list، وكل ما تعلّمي المهمة كمكتملة هتكسبك نقاط مرة واحدة.','game-muted');panel.append(guide);
-const list=el('ul',undefined,'game-list');const tasks=[...document.querySelectorAll('#tasks li')];
-if(!tasks.length)list.append(el('li','لسه مفيش مهام. افتحي To do list وضيفي أول مهمة.'));
-tasks.forEach(li=>{const name=li.textContent.replace('حذف','').trim();const row=el('li',name);const id=li.dataset.taskId;const pts=game.awarded[id];row.append(el('span',pts?' ✓ '+pts+' XP':' • لسه مستنية الإنجاز','game-muted'));list.append(row)});
-panel.append(list,el('h3','🏆 إنجازاتك'));
-const badges=[['أول خطوة',1],['خمس مهام',5],['عشر مهام',10],['خمسون مهمة',50]];
-const count=Object.keys(game.awarded).length;const badgeWrap=el('div');badges.forEach(([name,n])=>badgeWrap.append(el('span',(count>=n?'🏅 ':'🔒 ')+name,'game-badge')));panel.append(badgeWrap,el('h3','🎁 مكافآتي'));
-const rewardForm=el('div');const name=document.createElement('input');name.placeholder='اكتبي مكافأة نفسك';const cost=document.createElement('select');[[50,'50 نقطة'],[100,'100 نقطة'],[200,'200 نقطة']].forEach(([v,t])=>{const o=el('option',t);o.value=v;cost.append(o)});const add=el('button','أضيفي المكافأة');add.onclick=()=>{if(!name.value.trim())return;game.rewards.push({name:name.value.trim(),cost:+cost.value,claimed:false});save();render()};rewardForm.append(name,cost,add);panel.append(rewardForm);
-const rewards=el('ul',undefined,'game-list');game.rewards.forEach((r,i)=>{const li=el('li',r.name+' — '+r.cost+' نقطة');const b=el('button',r.claimed?'تم استبدالها': 'استبدلي المكافأة');b.disabled=r.claimed||game.xp<r.cost;b.onclick=()=>{if(game.xp<r.cost)return;game.xp-=r.cost;r.claimed=true;save();render()};li.append(b);rewards.append(li)});if(!game.rewards.length)rewards.append(el('li','ضيفي مكافأة بسيطة تحبيها، زي وقت لهواية أو نشاط ممتع.'));panel.append(rewards);
+ dashboard.replaceChildren();
+ const lv=level(),current=levels[lv],up=levels[Math.min(lv+1,levels.length-1)];
+ const progress=lv===levels.length-1?100:Math.max(0,Math.min(100,(game.xp-current.min)/(up.min-current.min)*100));
+ const tasks=[...document.querySelectorAll('#tasks li')];
+ const completed=tasks.filter(li=>li.querySelector('input[type="checkbox"]')?.checked).length;
+ const pending=tasks.filter(li=>!li.querySelector('input[type="checkbox"]')?.checked);
+ const head=el('div',undefined,'dash-head');
+ const heading=el('div');heading.append(el('h2','🎮 مغامرتي'),el('div','مستواكي: '+current.name,'dash-muted'));
+ head.append(heading,el('div',game.xp+' XP','dash-xp'));dashboard.append(head);
+ const track=el('div',undefined,'dash-track'),fill=el('span');fill.style.width=progress+'%';track.append(fill);dashboard.append(track);
+ dashboard.append(el('p',lv===levels.length-1?'وصلتي لأعلى مستوى! 🌟':'فاضل '+(up.min-game.xp)+' نقطة للمستوى التالي: '+up.name,'dash-muted'));
+ const stats=el('div',undefined,'dash-stats');
+ for(const [emoji,value,label] of [['🔥',streak(),'أيام الاستمرار'],['✅',completed,'مهام منجزة'],['🏅',Object.keys(game.awarded).length,'إنجازات']]){const c=el('div',undefined,'dash-stat');c.append(el('div',emoji),el('b',String(value)),el('small',label));stats.append(c)}
+ dashboard.append(stats);
+ const taskTitle=el('h3','📌 مهامك القادمة');dashboard.append(taskTitle);
+ if(pending.length){pending.slice(0,3).forEach(li=>{const text=li.textContent.replace('حذف','').trim();dashboard.append(el('div','◦ '+text,'dash-task'))})}
+ else dashboard.append(el('p',tasks.length?'خلصتي كل المهام الموجودة! 👏':'ضيفي أول مهمة وابدأي المغامرة.','dash-muted'));
+ const taskButton=el('button','افتحي قائمة المهام');taskButton.type='button';taskButton.addEventListener('click',openTasks);dashboard.append(taskButton);
+ dashboard.append(el('h3','🏆 إنجازاتك'));
+ const count=Object.keys(game.awarded).length,badges=[['أول إنجاز',1],['5 إنجازات',5],['10 إنجازات',10],['50 إنجاز',50]],wrap=el('div',undefined,'dash-badges');
+ badges.forEach(([name,n])=>wrap.append(el('span',(count>=n?'🏅 ':'🔒 ')+name,'dash-badge')));dashboard.append(wrap);
+ dashboard.append(el('h3','🎁 مكافآتي'));
+ if(game.rewards.length){game.rewards.forEach(reward=>{const row=el('div',undefined,'dash-reward');row.append(el('span',reward.name+' — '+reward.cost+' نقطة'),el('span',reward.claimed?'تم الاستبدال':'غير مستبدلة','dash-muted'));dashboard.append(row)})}
+ else dashboard.append(el('p','حددي مكافأة تحبي توصليلها بالنقاط.','dash-muted'));
+ const rewardForm=el('div');const name=document.createElement('input');name.placeholder='اكتبي مكافأتك';name.setAttribute('aria-label','اسم المكافأة');const cost=document.createElement('select');[[50,'50 نقطة'],[100,'100 نقطة'],[200,'200 نقطة']].forEach(([v,t])=>{const o=el('option',t);o.value=String(v);cost.append(o)});const add=el('button','إضافة مكافأة');add.type='button';add.onclick=()=>{if(!name.value.trim())return;game.rewards.push({name:name.value.trim(),cost:+cost.value,claimed:false});save();render()};rewardForm.append(name,cost,add);dashboard.append(rewardForm);
 }
-document.addEventListener('maloka-adhkar-completed',e=>{const id='adhkar-'+today()+'-'+String(e.detail?.id||'item');award(id,5)});
-document.addEventListener('change',e=>{const c=e.target;if(!(c instanceof HTMLInputElement)||c.type!=='checkbox'||!c.closest('#tasks')||!c.checked)return;const li=c.closest('li'),id=li?.dataset.taskId;if(!id)return;const taskText=li.textContent;let pts=10;if(taskText.includes('مهم'))pts=20;else if(taskText.includes('لو في وقت'))pts=5;award(id,pts)},{capture:true});
+document.addEventListener('maloka-adhkar-completed',e=>{award('adhkar-'+today()+'-'+String(e.detail?.id||'item'),5)});
+document.addEventListener('change',e=>{const c=e.target;if(!(c instanceof HTMLInputElement)||c.type!=='checkbox'||!c.closest('#tasks')||!c.checked)return;const li=c.closest('li'),id=li?.dataset.taskId;if(!id)return;const taskText=li.textContent;let pts=10;if(taskText.includes('مهم'))pts=20;else if(taskText.includes('لو في وقت'))pts=5;award(id,pts)});
+const taskList=document.getElementById('tasks');if(taskList)new MutationObserver(()=>render()).observe(taskList,{childList:true,subtree:true});
+render();
 })();
 </script>
 
