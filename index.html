@@ -438,6 +438,7 @@ check();
    button.querySelector('.tile-name').textContent=label;button.addEventListener('click',fn);return button;
  }
  function showAdhkar(kind){
+   if((kind==='الصباح'||kind==='المساء')&&window.malokaChooseAdhkar)window.malokaChooseAdhkar(kind);
    const section=kind==='النوم'?oldSleep:oldMorning;
    if(!section){showPage('أذكار '+kind,document.createTextNode('محتوى الأذكار غير متاح حاليًا.'),showAdhkarMenu);return}
    section.hidden=false;section.removeAttribute('aria-hidden');section.open=true;
