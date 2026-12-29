@@ -374,7 +374,7 @@ check();
  main.insertBefore(grid,intro.nextSibling);
  main.append(view);
  const archButton=document.getElementById('arch');
- if(archButton)archButton.onclick=()=>{if(archive)openPage('أرشيف الرسائل',archive)};
+ if(archButton){archButton.hidden=true;archButton.onclick=()=>{if(archive)openPage('أرشيف الرسائل',archive)}};
 })();
 </script>
 
