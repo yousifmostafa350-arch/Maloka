@@ -42,10 +42,7 @@ h1,h2,.msg{font-family:'El Messiri',serif;color:#fff5df}
 .soft,#today{color:#c5b59a}
 #homeIntro{display:grid;gap:10px;position:relative;text-align:center;padding:0 0 8px;isolation:isolate}
 #homeIntro:before{content:"";display:block;width:100%;height:clamp(245px,68vw,340px);border-radius:27px;background-image:linear-gradient(180deg,rgba(7,5,3,.04) 35%,rgba(7,5,3,.88) 100%),url('./android/app/src/main/res/drawable-nodpi/maloka_icon.png');background-size:cover;background-position:center 38%;box-shadow:0 0 0 1px rgba(221,176,91,.38),0 16px 48px rgba(0,0,0,.5);grid-row:1}
-#homeIntro h1{font-size:clamp(2rem,8vw,2.8rem);font-style:italic;letter-spacing:.4px;text-shadow:0 2px 18px #000;margin-top:-86px;position:relative;z-index:1}
 #homeIntro #today{position:relative;z-index:1}
-#homeIntro blockquote{margin:8px 0 5px;padding:16px 18px;border-radius:22px;background:linear-gradient(135deg,rgba(62,42,18,.88),rgba(20,15,10,.94));border:1px solid rgba(218,174,88,.52);box-shadow:0 8px 28px rgba(0,0,0,.3)}
-#homeIntro blockquote h2{font-size:1.15rem}
 button{font:700 1rem Tajawal,sans-serif;border-radius:999px;padding:11px 20px;background:linear-gradient(135deg,#f0c56b,#b9822b 58%,#8c5a18);color:#1b1206;border:1px solid rgba(255,226,157,.65);box-shadow:0 5px 22px rgba(190,133,42,.2);cursor:pointer;transition:transform .16s,filter .16s}
 button:active{transform:scale(.97);filter:brightness(1.12)}
 button.alt{background:rgba(255,255,255,.045);color:#f7e8c9;border:1px solid rgba(218,174,88,.34);box-shadow:none;backdrop-filter:blur(14px)}
@@ -100,9 +97,7 @@ a{color:#f1cb7c}
 </head>
 <body>
 <main>
-<h1 id="welcomeTitle">أهلًا يا ملوكة 🌷</h1>
 <p class="soft" id="today"></p>
-<blockquote><h2>مش لازم أكون خالية من الخوف عشان أعيش يومي، أنا بتعلم أعيش حياتي حتى لو الخوف موجود.</h2></blockquote>
 <button id="show">رسالة اليوم 💌</button>
 <button class="alt" id="arch" aria-expanded="false">أرشيف الرسائل</button>
 <details class="extra-card" open><summary>وقت ما القلق يعلى 🌷</summary>
@@ -316,13 +311,13 @@ function renderCal(){const y=cursor.getFullYear(),m=cursor.getMonth();$('monthNa
 $('prevMonth').onclick=()=>{cursor.setMonth(cursor.getMonth()-1);renderCal()};$('nextMonthCal').onclick=()=>{cursor.setMonth(cursor.getMonth()+1);renderCal()};renderCal();
 // Profile/theme settings
 const settings=read('moloka-settings',{});$('displayName').value=settings.name||'ملوكة';$('themeColor').value=settings.color||'rose';$('darkMode').checked=!!settings.dark;$('reminderTime').value=settings.time||'20:00';$('reminderOn').checked=!!settings.reminder;
-$('welcomeTitle').textContent='أهلًا يا '+(settings.name||'ملوكة')+' 🌷';if(settings.avatar){$('avatar').src=settings.avatar}if(settings.dark)document.documentElement.dataset.theme='dark';
+if(settings.avatar){$('avatar').src=settings.avatar}if(settings.dark)document.documentElement.dataset.theme='dark';
 const palettes={rose:['#fff7f3','#4a2f4f','#b83f70','#ece3fb'],lavender:['#f7f3ff','#392d54','#8060b2','#e9ddff'],peach:['#fff6ef','#593b35','#c87858','#ffe6d7'],mint:['#f1fbf6','#29483d','#478b70','#d9f1e5']};
 function applyTheme(){const c=palettes[$('themeColor').value]||palettes.rose;const r=document.documentElement;r.style.setProperty('--bg',c[0]);r.style.setProperty('--ink',c[1]);r.style.setProperty('--rose',c[2]);r.style.setProperty('--lav',c[3]);r.style.setProperty('--card','#ffffff')}
 applyTheme();$('themeColor').onchange=applyTheme;$('darkMode').onchange=()=>{if($('darkMode').checked)document.documentElement.dataset.theme='dark';else delete document.documentElement.dataset.theme};
 $('avatarFile').onchange=e=>{const f=e.target.files?.[0];if(!f)return;if(!f.type.startsWith('image/'))return;const rd=new FileReader();rd.onload=()=>{$('avatar').src=rd.result;settings.avatar=rd.result;write('moloka-settings',settings)};rd.readAsDataURL(f)};
 $('removeAvatar').onclick=()=>{$('avatar').src='icon.svg';delete settings.avatar;write('moloka-settings',settings)};
-$('saveSettings').onclick=()=>{settings.name=$('displayName').value.trim()||'ملوكة';settings.color=$('themeColor').value;settings.dark=$('darkMode').checked;settings.time=$('reminderTime').value;settings.reminder=$('reminderOn').checked;write('moloka-settings',settings);$('welcomeTitle').textContent='أهلًا يا '+settings.name+' 🌷';$('settingsMsg').textContent='اتحفظت إعداداتك على الجهاز.';if(settings.reminder&&'Notification'in window&&Notification.permission==='default')Notification.requestPermission()};
+$('saveSettings').onclick=()=>{settings.name=$('displayName').value.trim()||'ملوكة';settings.color=$('themeColor').value;settings.dark=$('darkMode').checked;settings.time=$('reminderTime').value;settings.reminder=$('reminderOn').checked;write('moloka-settings',settings);$('settingsMsg').textContent='اتحفظت إعداداتك على الجهاز.';if(settings.reminder&&'Notification'in window&&Notification.permission==='default')Notification.requestPermission()};
 // Best-effort reminder while the app is open/visible.
 function readSettings(){return read('moloka-settings',{})}
 function reminder(){const s=readSettings();if(!s.reminder||!s.time||!('Notification'in window)||Notification.permission!=='granted')return;const now=new Date(),stamp=now.toLocaleDateString('en-CA');if(now.getHours()===+s.time.slice(0,2)&&now.getMinutes()===+s.time.slice(3)&&read('moloka-reminder-last','')!==stamp){new Notification('رسالة لطيفة لملوكة 🌸',{body:'خدي دقيقة لنفسك، وارجعي للي يهمك.'});write('moloka-reminder-last',stamp)}}setInterval(reminder,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)reminder()});
@@ -332,11 +327,10 @@ if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.s
 
 </main>
 <dialog id="pop" aria-labelledby="hi">
-<div aria-hidden="true">🌸 ✨ 🌷 ✨ 🌸</div>
-<h2 id="hi"></h2>
+<h2 id="hi">رسالة اليوم</h2>
 <p class="soft" id="meta"></p>
 <p class="msg" id="text"></p>
-<button id="start">ابدئي يومك 🌸</button>
+<button id="start">إغلاق</button>
 </dialog>
 <script>
 const G=[
@@ -365,9 +359,9 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){fail
 const key=()=>{const d=new Date;return[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-')};
 const nice=k=>new Date(k+'T12:00').toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 function todays(){const k=key();let e=data.history.find(x=>x.date===k);if(!e){e={date:k,i:data.history.length%M.length};data.history.push(e);save()}return e}
-function open(){const e=todays();$('hi').textContent=(new Date().getHours()<12?'صباح':'مساء')+' الخير يا '+((()=>{try{return JSON.parse(localStorage.getItem('moloka-settings')||'{}').name||'ملوكة'}catch{return 'ملوكة'}})())+' 💗';$('meta').textContent=nice(e.date)+'، رسالة رقم '+(e.i+1);$('text').textContent=M[e.i];if(!$('pop').open)$('pop').showModal()}
+function open(){const e=todays();$('hi').textContent='رسالة اليوم';$('meta').textContent=nice(e.date)+'، رسالة رقم '+(e.i+1);$('text').textContent=M[e.i];if(!$('pop').open)$('pop').showModal()}
 function archive(){$('list').replaceChildren(...[...data.history].reverse().map(e=>{const li=document.createElement('li'),s=document.createElement('div'),p=document.createElement('div');s.className='soft';s.textContent=nice(e.date)+'، رسالة '+(e.i+1);p.textContent=M[e.i];li.append(s,p);return li}))}
-function check(){const k=key();$('today').textContent=nice(k);if(data.lastShown!==k){open();data.lastShown=k;save();archive()}}
+function check(){const k=key();$('today').textContent=nice(k);archive()}
 $('show').onclick=open;
 $('start').onclick=()=>{$('pop').close();scrollTo(0,0)};
 $('arch').onclick=()=>{const a=$('archive');a.hidden=!a.hidden;$('arch').setAttribute('aria-expanded',!a.hidden);archive()};
@@ -403,8 +397,7 @@ check();
  const oldGrid=document.getElementById('homeGrid'); if(oldGrid)oldGrid.remove();
  const oldView=document.getElementById('pageView'); if(oldView)oldView.remove();
  const intro=document.createElement('div');intro.id='homeIntro';
- ['welcomeTitle','today','show','arch','warn'].forEach(id=>{const el=document.getElementById(id);if(el)intro.appendChild(el)});
- const quote=main.querySelector(':scope > blockquote');if(quote)intro.insertBefore(quote,intro.children[2]||null);
+ ['today','show','arch','warn'].forEach(id=>{const el=document.getElementById(id);if(el)intro.appendChild(el)});
  const allDetails=Array.from(main.querySelectorAll(':scope > details'));
  const oldSleep=allDetails.find(d=>/أذكار النوم/.test(d.querySelector(':scope > summary')?.textContent||''));
  const oldMorning=allDetails.find(d=>/أذكار الصباح والمساء/.test(d.querySelector(':scope > summary')?.textContent||''));
