@@ -299,7 +299,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){fail
 const key=()=>{const d=new Date;return[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-')};
 const nice=k=>new Date(k+'T12:00').toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 function todays(){const k=key();let e=data.history.find(x=>x.date===k);if(!e){e={date:k,i:data.history.length%M.length};data.history.push(e);save()}return e}
-function open(){const e=todays();$('hi').textContent=(new Date().getHours()<12?'صباح':'مساء')+' الخير يا '+(readSettings().name||'ملوكة')+' 💗';$('meta').textContent=nice(e.date)+'، رسالة رقم '+(e.i+1);$('text').textContent=M[e.i];if(!$('pop').open)$('pop').showModal()}
+function open(){const e=todays();$('hi').textContent=(new Date().getHours()<12?'صباح':'مساء')+' الخير يا '+((()=>{try{return JSON.parse(localStorage.getItem('moloka-settings')||'{}').name||'ملوكة'}catch{return 'ملوكة'}})())+' 💗';$('meta').textContent=nice(e.date)+'، رسالة رقم '+(e.i+1);$('text').textContent=M[e.i];if(!$('pop').open)$('pop').showModal()}
 function archive(){$('list').replaceChildren(...[...data.history].reverse().map(e=>{const li=document.createElement('li'),s=document.createElement('div'),p=document.createElement('div');s.className='soft';s.textContent=nice(e.date)+'، رسالة '+(e.i+1);p.textContent=M[e.i];li.append(s,p);return li}))}
 function check(){const k=key();$('today').textContent=nice(k);if(data.lastShown!==k){open();data.lastShown=k;save();archive()}}
 $('show').onclick=open;
