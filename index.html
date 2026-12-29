@@ -504,5 +504,103 @@ main{background:transparent!important}
 .quran-verses{max-height:62vh;overflow:auto;padding:8px;border:1px solid rgba(201,154,67,.45);border-radius:16px}
 @media(max-width:420px){#homeGrid,.adhkar-menu{gap:8px}.adhkar-item{padding:10px}}
 </style>
+<script id="maloka-complete-adhkar">
+(()=>{
+ const morning=document.querySelector('details > summary')?.parentElement;
+ const all=[...document.querySelectorAll('main > details')];
+ const daySection=all.find(d=>/أذكار الصباح والمساء/.test(d.querySelector(':scope>summary')?.textContent||''));
+ const sleepSection=all.find(d=>/أذكار النوم/.test(d.querySelector(':scope>summary')?.textContent||''));
+ if(!daySection||!sleepSection)return;
+ const morningItems=[
+ ['آية الكرسي','اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ... (البقرة: 255 — تُقرأ كاملة من المصحف)','1','القرآن الكريم'],
+ ['سورة الإخلاص','قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ','3','أبو داود والترمذي'],
+ ['سورة الفلق','قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ... تُقرأ السورة كاملة','3','أبو داود والترمذي'],
+ ['سورة الناس','قُلْ أَعُوذُ بِرَبِّ النَّاسِ... تُقرأ السورة كاملة','3','أبو داود والترمذي'],
+ ['سيد الاستغفار','اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي، وأبوء بذنبي فاغفر لي؛ فإنه لا يغفر الذنوب إلا أنت.','1','صحيح البخاري'],
+ ['رضيت بالله ربًا','رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا.','3','أبو داود والترمذي'],
+ ['اللهم إني أصبحت أشهدك','اللهم إني أصبحت أُشهدك، وأُشهد حملة عرشك، وملائكتك، وجميع خلقك، أنك أنت الله لا إله إلا أنت وحدك لا شريك لك، وأن محمدًا عبدك ورسولك.','4','أبو داود'],
+ ['اللهم ما أصبح بي من نعمة','اللهم ما أصبح بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر.','1','أبو داود'],
+ ['حسبي الله','حسبي الله لا إله إلا هو، عليه توكلت، وهو رب العرش العظيم.','7','أبو داود'],
+ ['بسم الله الذي لا يضر','بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.','3','أبو داود والترمذي'],
+ ['أعوذ بكلمات الله التامات','أعوذ بكلمات الله التامات من شر ما خلق.','3','صحيح مسلم'],
+ ['اللهم بك أصبحنا','اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور.','1','أبو داود والترمذي'],
+ ['أصبحنا وأصبح الملك لله','أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.','1','صحيح مسلم'],
+ ['سبحان الله وبحمده','سبحان الله وبحمده.','100','صحيح مسلم']
+ ];
+ const eveningItems=[
+ ['آية الكرسي','تُقرأ آية الكرسي كاملة من سورة البقرة، الآية 255.','1','القرآن الكريم'],
+ ['سورة الإخلاص','قُلْ هُوَ اللَّهُ أَحَدٌ... تُقرأ السورة كاملة','3','أبو داود والترمذي'],
+ ['سورة الفلق','قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ... تُقرأ السورة كاملة','3','أبو داود والترمذي'],
+ ['سورة الناس','قُلْ أَعُوذُ بِرَبِّ النَّاسِ... تُقرأ السورة كاملة','3','أبو داود والترمذي'],
+ ['أمسينا وأمسى الملك لله','أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.','1','صحيح مسلم'],
+ ['اللهم بك أمسينا','اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير.','1','أبو داود والترمذي'],
+ ['سيد الاستغفار','اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي، وأبوء بذنبي فاغفر لي؛ فإنه لا يغفر الذنوب إلا أنت.','1','صحيح البخاري'],
+ ['رضيت بالله ربًا','رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا.','3','أبو داود والترمذي'],
+ ['اللهم إني أمسيت أشهدك','اللهم إني أمسيت أُشهدك، وأُشهد حملة عرشك، وملائكتك، وجميع خلقك، أنك أنت الله لا إله إلا أنت وحدك لا شريك لك، وأن محمدًا عبدك ورسولك.','4','أبو داود'],
+ ['اللهم ما أمسى بي من نعمة','اللهم ما أمسى بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر.','1','أبو داود'],
+ ['حسبي الله','حسبي الله لا إله إلا هو، عليه توكلت، وهو رب العرش العظيم.','7','أبو داود'],
+ ['بسم الله الذي لا يضر','بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.','3','أبو داود والترمذي'],
+ ['أعوذ بكلمات الله التامات','أعوذ بكلمات الله التامات من شر ما خلق.','3','صحيح مسلم'],
+ ['أستغفر الله وأتوب إليه','أستغفر الله وأتوب إليه.','100','صحيح البخاري']
+ ];
+ const sleepItems=[
+ ['باسمك اللهم أموت وأحيا','باسمك اللهم أموت وأحيا.','1','صحيح البخاري'],
+ ['باسمك ربي وضعت جنبي','باسمك ربي وضعت جنبي، وبك أرفعه، إن أمسكت نفسي فارحمها، وإن أرسلتها فاحفظها بما تحفظ به عبادك الصالحين.','1','صحيح البخاري ومسلم'],
+ ['اللهم قني عذابك','اللهم قني عذابك يوم تبعث عبادك.','3','أبو داود والترمذي'],
+ ['اللهم أسلمت نفسي إليك','اللهم أسلمت نفسي إليك، ووجهت وجهي إليك، وفوضت أمري إليك، وألجأت ظهري إليك، رغبة ورهبة إليك، لا ملجأ ولا منجا منك إلا إليك، آمنت بكتابك الذي أنزلت، وبنبيك الذي أرسلت.','1','صحيح البخاري'],
+ ['التسبيح قبل النوم','سبحان الله.','33','صحيح البخاري ومسلم'],
+ ['التحميد قبل النوم','الحمد لله.','33','صحيح البخاري ومسلم'],
+ ['التكبير قبل النوم','الله أكبر.','34','صحيح البخاري ومسلم'],
+ ['آخر آيتين من البقرة','آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ... تُقرأ الآيتان 285 و286 كاملتين.','1','صحيح البخاري ومسلم'],
+ ['سورة الإخلاص والفلق والناس','تُقرأ السور الثلاث، مع النفث في الكفين ومسح ما استطاع من الجسد.','3','صحيح البخاري'],
+ ['سورة الملك','تُقرأ سورة الملك كاملة قبل النوم.','1','رواه الترمذي والنسائي']
+ ];
+ const storeKey='maloka-adhkar-done-'+new Date().toLocaleDateString('en-CA');
+ let done={};try{done=JSON.parse(localStorage.getItem(storeKey)||'{}')}catch(e){}
+ function renderItems(section,items,prefix){
+  let root=section.querySelector('.complete-adhkar-list');
+  if(!root){root=document.createElement('div');root.className='complete-adhkar-list';section.appendChild(root)}
+  root.replaceChildren();
+  items.forEach((item,i)=>{
+   const key=prefix+'-'+i;if(done[key])return;
+   const card=document.createElement('article');card.className='adhkar-item';
+   const h=document.createElement('h3');h.textContent=item[0];
+   const p=document.createElement('p');p.textContent=item[1];
+   const source=document.createElement('small');source.textContent='التكرار: '+item[2]+' — المرجع: '+item[3];
+   const count=document.createElement('p');count.className='adhkar-count';let n=0;
+   const b=document.createElement('button');b.type='button';b.textContent='تم الذكر 0 / '+item[2];
+   b.onclick=()=>{n++;count.textContent='العدد: '+n+' من '+item[2];b.textContent='تم الذكر '+n+' / '+item[2];if(n>=Number(item[2])){done[key]=true;try{localStorage.setItem(storeKey,JSON.stringify(done))}catch(e){}card.remove()}};
+   card.append(h,p,source,count,b);root.append(card);
+  });
+ }
+ function choose(kind){
+  daySection.querySelectorAll('.complete-adhkar-list,.adhkar-period-tabs').forEach(x=>x.remove());
+  const tabs=document.createElement('div');tabs.className='adhkar-period-tabs';
+  ['الصباح','المساء'].forEach(label=>{const b=document.createElement('button');b.className='alt';b.textContent=label;b.onclick=()=>choose(label);tabs.append(b)});
+  daySection.append(tabs);
+  const title=daySection.querySelector(':scope>p');if(title)title.textContent=kind==='الصباح'?'أذكار الصباح — من القرآن والسنة.':'أذكار المساء — من القرآن والسنة.';
+  renderItems(daySection,kind==='الصباح'?morningItems:eveningItems,'day-'+kind);
+ }
+ const sleepRoot=sleepSection.querySelector('.complete-adhkar-list')||document.createElement('div');
+ sleepRoot.className='complete-adhkar-list';sleepSection.appendChild(sleepRoot);
+ renderItems(sleepSection,sleepItems,'sleep');
+ window.malokaChooseAdhkar=choose;
+ const oldShow=window.showAdhkar;
+ const navScript=[...document.scripts].find(s=>s.textContent.includes('function showAdhkar(kind)'));
+ if(navScript){
+  navScript.textContent=navScript.textContent.replace("function showAdhkar(kind){","function showAdhkar(kind){\n   if(kind==='الصباح'||kind==='المساء'){window.malokaChooseAdhkar(kind);}");
+ }
+ choose('الصباح');
+})();
+</script>
+<style id="maloka-complete-adhkar-style">
+.complete-adhkar-list{display:grid;gap:12px;margin-top:14px}
+.adhkar-item{padding:14px;border:1px solid rgba(201,154,67,.55);border-radius:16px;background:rgba(35,25,13,.72)}
+.adhkar-item h3{color:#efc66e;margin:0 0 8px}
+.adhkar-item p{line-height:2.2}
+.adhkar-item small{display:block;color:#d8bd88;margin:8px 0}
+.adhkar-period-tabs{display:flex;gap:8px;justify-content:center;margin:12px 0}
+</style>
+
 </body>
 </html>
