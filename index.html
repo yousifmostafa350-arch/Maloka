@@ -410,15 +410,12 @@ check();
  const oldMorning=allDetails.find(d=>/أذكار الصباح والمساء/.test(d.querySelector(':scope > summary')?.textContent||''));
  const sections=allDetails.filter(d=>d!==oldSleep&&d!==oldMorning);
  const journal=sections.find(d=>/كلام بيني وبين نفسي|يومياتي|journaling/i.test(d.querySelector(':scope > summary')?.textContent||''));
- const adhkarTile=document.createElement('button');adhkarTile.type='button';adhkarTile.className='home-tile';
- adhkarTile.innerHTML='<span class="tile-icon">🤲</span><span class="tile-name">الأذكار</span>';
- const grid=document.createElement('div');grid.id='homeGrid';grid.appendChild(adhkarTile);
+ const grid=document.createElement('div');grid.id='homeGrid';
  const view=document.createElement('section');view.id='pageView';view.hidden=true;
  const top=document.createElement('div');top.className='page-top';
  const back=document.createElement('button');back.type='button';back.className='alt';back.textContent='← رجوع';
  const heading=document.createElement('h2');top.append(back,heading);
  const panel=document.createElement('div');panel.className='page-content';view.append(top,panel);
- const titles=[];
  function showPage(title,content,backAction){
    panel.replaceChildren(content);heading.textContent=title;
    intro.hidden=true;grid.hidden=true;view.hidden=false;
@@ -436,110 +433,9 @@ check();
  }
  const subPage=document.createElement('div');subPage.className='adhkar-menu';
  function menuButton(label,emoji,fn){
-   const b=document.createElement('button');b.type='button';b.className='home-tile';b.innerHTML='<span class="tile-icon">'+emoji+'</span><span class="tile-name"></span>';b.querySelector('.tile-name').textContent=label;b.addEventListener('click',fn);return b;
- }
- const morning=[
- ['آية الكرسي: الله لا إله إلا هو الحي القيوم لا تأخذه سنة ولا نوم له ما في السماوات وما في الأرض من ذا الذي يشفع عنده إلا بإذنه يعلم ما بين أيديهم وما خلفهم ولا يحيطون بشيء من علمه إلا بما شاء وسع كرسيه السماوات والأرض ولا يؤوده حفظهما وهو العلي العظيم.',1],
- ['قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَهُ كُفُوًا أَحَدٌ.',3],['قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ.',3],['قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ.',3],
- ['أصبحنا وأصبح الملك لله والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، رب أسألك خير ما في هذا اليوم وخير ما بعده، وأعوذ بك من شر ما في هذا اليوم وشر ما بعده، رب أعوذ بك من الكسل وسوء الكبر، رب أعوذ بك من عذاب في النار وعذاب في القبر.',1],
- ['اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي، وأبوء بذنبي فاغفر لي فإنه لا يغفر الذنوب إلا أنت.',1],
- ['رضيت بالله رباً وبالإسلام ديناً وبمحمد صلى الله عليه وسلم نبياً.',3],
- ['اللهم إني أصبحت أشهدك وأشهد حملة عرشك وملائكتك وجميع خلقك أنك أنت الله لا إله إلا أنت وحدك لا شريك لك وأن محمداً عبدك ورسولك.',4],
- ['اللهم ما أصبح بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك فلك الحمد ولك الشكر.',1],
- ['حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم.',7],
- ['بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.',3],
- ['اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور.',1],
- ['أصبحنا على فطرة الإسلام وعلى كلمة الإخلاص وعلى دين نبينا محمد صلى الله عليه وسلم وعلى ملة أبينا إبراهيم حنيفاً مسلماً وما كان من المشركين.',1],
- ['سبحان الله وبحمده عدد خلقه ورضا نفسه وزنة عرشه ومداد كلماته.',3],
- ['اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت.',3],
- ['اللهم إني أعوذ بك من الكفر والفقر وأعوذ بك من عذاب القبر لا إله إلا أنت.',3],
- ['اللهم إني أسألك العفو والعافية في الدنيا والآخرة، اللهم إني أسألك العفو والعافية في ديني ودنياي وأهلي ومالي، اللهم استر عوراتي وآمن روعاتي، اللهم احفظني من بين يدي ومن خلفي وعن يميني وعن شمالي ومن فوقي وأعوذ بعظمتك أن أغتال من تحتي.',1],
- ['يا حي يا قيوم برحمتك أستغيث أصلح لي شأني كله ولا تكلني إلى نفسي طرفة عين.',3],
- ['أصبحنا وأصبح الملك لله رب العالمين، اللهم إني أسألك خير هذا اليوم فتحه ونصره ونوره وبركته وهداه، وأعوذ بك من شر ما فيه وشر ما بعده.',1],
- ['اللهم عالم الغيب والشهادة فاطر السماوات والأرض رب كل شيء ومليكه، أشهد أن لا إله إلا أنت، أعوذ بك من شر نفسي ومن شر الشيطان وشركه وأن أقترف على نفسي سوءاً أو أجره إلى مسلم.',1],
- ['أعوذ بكلمات الله التامات من شر ما خلق.',3],
- ['اللهم صل وسلم وبارك على نبينا محمد.',10],
- ['اللهم إنا نعوذ بك من أن نشرك بك شيئاً نعلمه ونستغفرك لما لا نعلمه.',3],
- ['اللهم إني أعوذ بك من الهم والحزن، وأعوذ بك من العجز والكسل، وأعوذ بك من الجبن والبخل، وأعوذ بك من غلبة الدين وقهر الرجال.',3],
- ['أستغفر الله العظيم الذي لا إله إلا هو الحي القيوم وأتوب إليه.',3],
- ['يا رب لك الحمد كما ينبغي لجلال وجهك ولعظيم سلطانك.',3],
- ['اللهم إني أسألك علماً نافعاً ورزقاً طيباً وعملاً متقبلاً.',1],
- ['اللهم أنت ربي لا إله إلا أنت، عليك توكلت وأنت رب العرش العظيم، ما شاء الله كان وما لم يشأ لم يكن، ولا حول ولا قوة إلا بالله العلي العظيم، أعلم أن الله على كل شيء قدير وأن الله قد أحاط بكل شيء علماً، اللهم إني أعوذ بك من شر نفسي ومن شر كل دابة أنت آخذ بناصيتها إن ربي على صراط مستقيم.',1],
- ['لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.',100],
- ['سبحان الله وبحمده.',100],
- ['أستغفر الله وأتوب إليه.',100]
- ];
- const evening=morning.slice(0,31).map(x=>[x[0],x[1]]);
- evening[4]=['أمسينا وأمسى الملك لله والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، رب أسألك خير هذه الليلة وخير ما بعدها، وأعوذ بك من شر هذه الليلة وشر ما بعدها، رب أعوذ بك من الكسل وسوء الكبر، رب أعوذ بك من عذاب في النار وعذاب في القبر.',1];
- evening[7]=['اللهم إني أمسيت أشهدك وأشهد حملة عرشك وملائكتك وجميع خلقك أنك أنت الله لا إله إلا أنت وحدك لا شريك لك وأن محمداً عبدك ورسولك.',4];
- evening[8]=['اللهم ما أمسى بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك فلك الحمد ولك الشكر.',1];
- evening[11]=['اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك المصير.',1];
- evening[12]=['أمسينا على فطرة الإسلام وعلى كلمة الإخلاص وعلى دين نبينا محمد صلى الله عليه وسلم وعلى ملة أبينا إبراهيم حنيفاً مسلماً وما كان من المشركين.',1];
- evening.splice(26,1);
- const sleep=[
- ['يجمع كفيه وينفث فيهما ويقرأ: قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَهُ كُفُوًا أَحَدٌ. قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ. قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ. ثم يمسح بهما ما استطاع من جسده، يبدأ برأسه ووجهه وما أقبل من جسده.',3],
- ['اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ.',1],
- ['آمَنَ الرَّسُولُ بِمَا أُنْزِلَ إِلَيْهِ مِنْ رَبِّهِ وَالْمُؤْمِنُونَ ۚ كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِنْ رُسُلِهِ ۚ وَقَالُوا سَمِعْنَا وَأَطَعْنَا غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ ۝ لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ رَبَّنَا لَا تُؤَاخِذْنَا إِنْ نَسِينَا أَوْ أَخْطَأْنَا رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِنْ قَبْلِنَا رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا أَنْتَ مَوْلَانَا فَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ.',1],
- ['باسمك ربي وضعت جنبي وبك أرفعه، فإن أمسكت نفسي فارحمها، وإن أرسلتها فاحفظها بما تحفظ به عبادك الصالحين.',1],
- ['اللهم إنك خلقت نفسي وأنت توفاها، لك مماتها ومحياها، إن أحييتها فاحفظها، وإن أمتها فاغفر لها، اللهم إني أسألك العافية.',1],
- ['اللهم قني عذابك يوم تبعث عبادك.',3],
- ['باسمك اللهم أموت وأحيا.',1],
- ['سبحان الله.',33],['الحمد لله.',33],['الله أكبر.',34],
- ['اللهم رب السماوات السبع ورب الأرض ورب العرش العظيم، ربنا ورب كل شيء، فالق الحب والنوى، ومنزل التوراة والإنجيل والفرقان، أعوذ بك من شر كل شيء أنت آخذ بناصيته. اللهم أنت الأول فليس قبلك شيء، وأنت الآخر فليس بعدك شيء، وأنت الظاهر فليس فوقك شيء، وأنت الباطن فليس دونك شيء، اقض عنا الدين وأغننا من الفقر.',1],
- ['الحمد لله الذي أطعمنا وسقانا وكفانا وآوانا، فكم ممن لا كافي له ولا مؤوي.',1],
- ['اللهم عالم الغيب والشهادة فاطر السماوات والأرض رب كل شيء ومليكه، أشهد أن لا إله إلا أنت، أعوذ بك من شر نفسي ومن شر الشيطان وشركه، وأن أقترف على نفسي سوءاً أو أجره إلى مسلم.',1],
- ['قراءة سورة السجدة.',1],
- ['اللهم أسلمت نفسي إليك، وفوضت أمري إليك، ووجهت وجهي إليك، وألجأت ظهري إليك، رغبة ورهبة إليك، لا ملجأ ولا منجا منك إلا إليك، آمنت بكتابك الذي أنزلت وبنبيك الذي أرسلت.',1]
- ];
- const progressKey='maloka-adhkar-progress-v1';
- const todayKey=new Date().toLocaleDateString('en-CA');
- let saved={};try{saved=JSON.parse(localStorage.getItem(progressKey)||'{}')}catch{}
- if(saved.date!==todayKey)saved={date:todayKey,counts:{}};
- function saveProgress(){try{localStorage.setItem(progressKey,JSON.stringify(saved))}catch{}}
- function makeAdhkarPage(kind){
-   const data=kind==='الصباح'?morning:kind==='المساء'?evening:sleep;
-   const key=kind;const box=document.createElement('div');box.className='adhkar-page';
-   const info=document.createElement('p');info.textContent='اضغطي «تم» بعد قراءة الذكر. التقدم محفوظ على هذا الجهاز خلال اليوم.';box.append(info);
-   const progress=document.createElement('p');progress.className='adhkar-progress';box.append(progress);
-   const list=document.createElement('div');list.className='adhkar-list';box.append(list);
-   const counts=saved.counts[key]||{};
-   function paint(){
-     const total=data.reduce((a,x)=>a+x[1],0),done=data.reduce((a,x,i)=>a+Math.min(counts[i]||0,x[1]),0);
-     progress.textContent='التقدم: '+done+' / '+total+' تكرار';
-     progress.setAttribute('role','status');
-   }
-   data.forEach((item,i)=>{
-     const card=document.createElement('article');card.className='adhkar-item';
-     const p=document.createElement('p');p.textContent=item[0];
-     const meta=document.createElement('p');meta.className='adhkar-count';
-     const b=document.createElement('button');b.type='button';
-     const reset=document.createElement('button');reset.type='button';reset.className='alt';reset.textContent='إعادة';
-     function draw(){const n=Math.min(counts[i]||0,item[1]);meta.textContent='المطلوب: '+item[1]+' • تم: '+n;b.textContent=n>=item[1]?'اكتمل ✓':'تم ('+(n+1)+' / '+item[1]+')';b.disabled=n>=item[1];}
-     b.onclick=()=>{counts[i]=Math.min((counts[i]||0)+1,item[1]);saved.counts[key]=counts;saveProgress();draw();paint();if(kind==='النوم'&&data.every((x,j)=>(counts[j]||0)>=x[1]))showSurah()};
-     reset.onclick=()=>{counts[i]=0;saved.counts[key]=counts;saveProgress();draw();paint()};
-     card.append(p,meta,b,reset);list.append(card);draw();
-   });
-   paint();return box;
- }
- function showSurah(){
-   const box=document.createElement('div');box.className='surah-page';
-   const status=document.createElement('p');status.textContent='سورة الملك — 30 آية. حمّلي النص القرآني بالرسم العثماني.';box.append(status);
-   const verses=document.createElement('div');verses.className='quran-verses';box.append(verses);
-   const finish=document.createElement('button');finish.textContent='أنهيت قراءة السورة';finish.disabled=true;box.append(finish);
-   const note=document.createElement('p');note.textContent='زر الإتمام هيتاح بعد الوصول لآخر آية. تقدري ترجعي وتكملي القراءة في أي وقت.';box.append(note);
-   showPage('سورة الملك',box,()=>showAdhkarMenu());
-   let quranData=null;
-   try{quranData=JSON.parse(localStorage.getItem('maloka-surah-almulk')||'null')}catch{}
-   const renderVerses=arr=>{
-     verses.replaceChildren();
-     arr.forEach(a=>{const p=document.createElement('p');p.className='quran-verse';p.textContent=a.text+' ﴿'+a.numberInSurah+'﴾';verses.append(p)});
-     const last=verses.lastElementChild;
-     const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))finish.disabled=false},{threshold:.5});
-     if(last)observer.observe(last);
-   };
-   if(quranData&&quranData.length===30)renderVerses(quranData);
-   else{status.textContent='جارٍ تحميل نص سورة الملك من مصدر المصحف...';fetch('https://api.alquran.cloud/v1/surah/67/quran-uthmani').then(r=>{if(!r.ok)throw Error('network');return r.json()}).then(j=>{const arr=j.data.ayahs;if(!Array.isArray(arr)||arr.length!==30)throw Error('verses');localStorage.setItem('maloka-surah-almulk',JSON.stringify(arr));renderVerses(arr);status.textContent='سورة الملك — 30 آية';}).catch(()=>{status.textContent='تعذر تحميل النص الآن. اتصلي بالإنترنت ثم أعيدي فتح سورة الملك.';finish.disabled=true;});}
-   finish.onclick=()=>{showDetail(journal,'Journaling');};
+   const button=document.createElement('button');button.type='button';button.className='home-tile';
+   button.innerHTML='<span class="tile-icon">'+emoji+'</span><span class="tile-name"></span>';
+   button.querySelector('.tile-name').textContent=label;button.addEventListener('click',fn);return button;
  }
  function showAdhkar(kind){const content=makeAdhkarPage(kind);showPage('أذكار '+kind,content,showAdhkarMenu)}
  function showAdhkarMenu(){
@@ -547,22 +443,20 @@ check();
    subPage.append(menuButton('أذكار الصباح','🌅',()=>showAdhkar('الصباح')),menuButton('أذكار المساء','🌇',()=>showAdhkar('المساء')),menuButton('أذكار النوم','🌙',()=>showAdhkar('النوم')));
    showPage('الأذكار',subPage,showHome);
  }
- adhkarTile.addEventListener('click',showAdhkarMenu);
- function addDetailTile(d,index){
-   const summary=d.querySelector(':scope > summary');
-   let title=summary?summary.textContent.trim():'قسم Maloka';
-   if(summary)summary.remove();
-   const found=title.match(/\p{Extended_Pictographic}\uFE0F?/u),icon=found?found[0]:'✨';
-   if(found)title=title.replace(found[0],'').trim();
-   titles[index]=title;d.hidden=true;d.open=true;d.classList.add('maloka-section');
-   panel.appendChild(d);
-   const tile=menuButton(title,icon,()=>showDetail(d,title));grid.append(tile);
+ grid.append(menuButton('الأذكار','🤲',showAdhkarMenu));
+ const todo=sections.find(d=>/مهام المذاكرة|to\\s*do\\s*list/i.test(d.querySelector(':scope > summary')?.textContent||''));
+ const studyWithMe=sections.find(d=>d.id==='study'||/study with me/i.test(d.querySelector(':scope > summary')?.textContent||''));
+ function moveSectionToPanel(d){
+   const summary=d.querySelector(':scope > summary');if(summary)summary.remove();
+   d.hidden=true;d.open=true;d.classList.add('maloka-section');panel.appendChild(d);
  }
- // Journaling is placed directly after the unified Adhkar section; all other original sections remain.
- if(journal){addDetailTile(journal,0)}
- sections.filter(d=>d!==journal).forEach((d,i)=>addDetailTile(d,i+1));
+ sections.forEach(d=>{
+   moveSectionToPanel(d);
+   if(d===todo)grid.append(menuButton('To do list','📝',()=>showDetail(d,'To do list')));
+   if(d===studyWithMe)grid.append(menuButton('Study with me','🌳',()=>showDetail(d,'Study with me')));
+ });
  const archive=document.getElementById('archive');
- if(archive){const h=archive.querySelector('h2');if(h)h.remove();const title='أرشيف الرسائل';const tile=menuButton(title,'💌',()=>{if(window.archive)window.archive();showDetail(archive,title)});grid.append(tile);}
+ if(archive){archive.hidden=true;const h=archive.querySelector('h2');if(h)h.remove();panel.appendChild(archive);}
  // Keep the old feature nodes and their handlers intact but out of the primary navigation.
  [oldSleep,oldMorning].filter(Boolean).forEach(d=>{d.hidden=true;d.setAttribute('aria-hidden','true');d.dataset.legacyAdhkar='true';panel.appendChild(d)});
  back.onclick=showHome;
