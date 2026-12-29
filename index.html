@@ -627,7 +627,7 @@ main{background:transparent!important}
 (()=> {
  const data=window.MALOKA_EXTRA_ADHKAR;if(!data)return;
  const main=document.querySelector('main'),today=new Date().toLocaleDateString('en-CA');
- const key='maloka-extra-adhkar-'+today;let done={};try{done=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+ const key='maloka-extra-adhkar-'+today;let done={},progress={};try{done=JSON.parse(localStorage.getItem(key)||'{}');progress=JSON.parse(localStorage.getItem(key+'-progress')||'{}')}catch(e){}
  function section(id,title,items){
   const d=document.createElement('details');d.id=id;d.hidden=true;d.open=true;
   const summary=document.createElement('summary');summary.textContent=title;d.append(summary);
@@ -637,10 +637,11 @@ main{background:transparent!important}
    const h=document.createElement('h3');h.textContent=item.title;
    const p=document.createElement('p');p.textContent=item.text;
    const ref=document.createElement('small');ref.textContent='التكرار: '+item.count+' — المرجع: '+item.source;
-   const status=document.createElement('p');status.className='adhkar-count';status.textContent='العدد: 0 من '+item.count;
-   const b=document.createElement('button');b.type='button';let n=0;b.textContent='تم الذكر 0 / '+item.count;
-   b.onclick=()=>{if(n<item.count)n++;status.textContent='العدد: '+n+' من '+item.count;b.textContent='تم الذكر '+n+' / '+item.count;
-    if(n>=item.count){done[k]=true;try{localStorage.setItem(key,JSON.stringify(done))}catch(e){}card.remove();}
+   const status=document.createElement('p');status.className='adhkar-count';let n=Math.min(Number(item.count),Number(progress[k]||0));status.textContent='العدد: '+n+' من '+item.count;
+   const b=document.createElement('button');b.type='button';b.textContent='تم الذكر '+n+' / '+item.count;
+   b.onclick=()=>{if(n<Number(item.count))n++;status.textContent='العدد: '+n+' من '+item.count;b.textContent='تم الذكر '+n+' / '+item.count;
+    try{progress[k]=n;localStorage.setItem(key+'-progress',JSON.stringify(progress))}catch(e){}
+    if(n>=Number(item.count)){done[k]=true;delete progress[k];try{localStorage.setItem(key,JSON.stringify(done));localStorage.setItem(key+'-progress',JSON.stringify(progress))}catch(e){}card.remove();}
    };
    card.append(h,p,ref,status,b);root.append(card);
   });main.append(d);
