@@ -206,10 +206,10 @@ $('find').oninput=notes;notes();
 <style>.q{font-size:1.35rem;line-height:2.4;text-align:center}input[type=checkbox]{width:auto;margin-inline-end:8px}</style>
 <details><summary>أذكار النوم 🌙</summary>
 <p>آية الكرسي والمعوذات (البخاري)، وسورة الملك (روى الترمذي أن النبي ﷺ كان لا ينام حتى يقرأ السجدة والملك).</p>
-<button id="quran">اعرضي الآيات وسورة الملك</button><div id="ayat" class="q" lang="ar"></div>
+<button id="quran">اعرضي سورة الملك كاملة</button><div id="ayat" class="q" lang="ar"></div>
 <p>التسبيح قبل النوم (البخاري ومسلم):</p><div data-z="سبحان الله|33"></div><div data-z="الحمد لله|33"></div><div data-z="الله أكبر|34"></div>
 <button id="slept">خلصت، عاوزة أفضفض قبل النوم</button>
-<div id="sleep" hidden><p>اكتبي اللي تحبيه بس، ومش لازم تحلي حاجة دلوقتي.</p>
+<div id="sleep" hidden><h3>أسئلة التدوين قبل النوم</h3><p>اكتبي اللي تحبيه بس، ومش لازم تحلي حاجة دلوقتي.</p>
 <textarea placeholder="إيه أكتر حاجة شاغلة دماغك؟"></textarea><textarea placeholder="إيه اللي حصل النهارده وعاوزة تحكيه؟"></textarea><textarea placeholder="إيه حاجة حلوة حصلت؟"></textarea><textarea placeholder="إيه اللي ممكن يستنى لبكرة؟"></textarea>
 <button id="dump">احفظي في يومياتي</button><p id="smsg" role="status"></p></div></details>
 <details><summary>أذكار الصباح والمساء 🤲</summary>
@@ -238,8 +238,7 @@ const ok=r=>r?'اتحفظ 💗':'مقدرناش نحفظ على الجهاز د�
 const today=()=>new Date().toLocaleDateString('en-CA');
 document.querySelectorAll('[data-z]').forEach(d=>{const[t,n]=d.dataset.z.split('|');let c=0;const b=el('button',''),r=el('button','من الأول');r.className='alt';const paint=()=>b.textContent=c+' من '+n;b.onclick=()=>{if(c<+n)c++;paint()};r.onclick=()=>{c=0;paint()};paint();d.append(el('p',t),b,r)});
 // Quran text is fetched, never typed by hand, then kept on the device
-$('quran').onclick=async()=>{const box=$('ayat');let q=load('moloka-quran',null);if(!q){box.textContent='بنحمّل...';try{q=await Promise.all(['ayah/2:255','surah/112','surah/113','surah/114','surah/67'].map(async p=>{const r=await fetch('https://api.alquran.cloud/v1/'+p+'/quran-uthmani');if(!r.ok)throw 0;const d=(await r.json()).data;return{name:d.ayahs?d.name:'آية الكرسي',text:d.ayahs?d.ayahs.map(a=>a.text+' ﴿'+a.numberInSurah+'﴾').join(' '):d.text}}));put('moloka-quran',q)}catch(e){box.textContent='معرفناش نحمّل الآيات. اتأكدي من النت ودوسي تاني، أو اقريها من المصحف.';return}}
-box.replaceChildren(...q.flatMap(s=>[el('h2',s.name),el('p',s.text)]))};
+$('quran').onclick=()=>{const box=$('ayat'),s=window.MALOKA_SURAH_MULK;if(!s){box.textContent='نص السورة غير متاح في هذه النسخة.';return}box.replaceChildren(el('h2',s.name),el('p',s.text),el('small',s.source))};
 $('slept').onclick=()=>$('sleep').hidden=false;
 $('dump').onclick=()=>{const a=[...$('sleep').querySelectorAll('textarea')],text=a.filter(x=>x.value.trim()).map(x=>x.placeholder+' '+x.value.trim()).join(' | ');if(!text){$('smsg').textContent='اكتبي حاجة الأول.';return}document.dispatchEvent(new CustomEvent('addnote',{detail:text}));a.forEach(x=>x.value='');$('smsg').textContent='اتحفظ في يومياتك. تصبحي على خير 🌙'};
 let F=load('moloka-faces',[]);
@@ -521,7 +520,8 @@ main{background:transparent!important}
    const source=document.createElement('small');source.textContent='التكرار: '+item[2]+' — المرجع: '+item[3];
    const count=document.createElement('p');count.className='adhkar-count';let n=Math.min(Number(item[2]),Number(progress[key]||0));
    const b=document.createElement('button');b.type='button';b.textContent='تم الذكر 0 / '+item[2];
-   count.textContent='العدد: '+n+' من '+item[2];b.textContent='تم الذكر '+n+' / '+item[2];\n   b.onclick=()=>{if(n<Number(item[2]))n++;count.textContent='العدد: '+n+' من '+item[2];b.textContent='تم الذكر '+n+' / '+item[2];try{progress[key]=n;localStorage.setItem(storeKey+'-progress',JSON.stringify(progress))}catch(e){}if(n>=Number(item[2])){done[key]=true;try{localStorage.setItem(storeKey,JSON.stringify(done));delete progress[key];localStorage.setItem(storeKey+'-progress',JSON.stringify(progress))}catch(e){}card.remove()}};
+   count.textContent='العدد: '+n+' من '+item[2];b.textContent='تم الذكر '+n+' / '+item[2];
+   b.onclick=()=>{if(n<Number(item[2]))n++;count.textContent='العدد: '+n+' من '+item[2];b.textContent='تم الذكر '+n+' / '+item[2];try{progress[key]=n;localStorage.setItem(storeKey+'-progress',JSON.stringify(progress))}catch(e){}if(n>=Number(item[2])){done[key]=true;try{localStorage.setItem(storeKey,JSON.stringify(done));delete progress[key];localStorage.setItem(storeKey+'-progress',JSON.stringify(progress))}catch(e){}card.remove()}};
    card.append(h,p,source,count,b);root.append(card);
   });
  }
@@ -533,7 +533,8 @@ main{background:transparent!important}
   const title=daySection.querySelector(':scope>p');if(title)title.textContent=kind==='الصباح'?'أذكار الصباح — من القرآن والسنة.':'أذكار المساء — من القرآن والسنة.';
   renderItems(daySection,kind==='الصباح'?morningItems:eveningItems,'day-'+kind);
  }
- sleepSection.querySelectorAll('[data-z]').forEach(x=>x.hidden=true);\n const sleepRoot=sleepSection.querySelector('.complete-adhkar-list')||document.createElement('div');
+ sleepSection.querySelectorAll('[data-z]').forEach(x=>x.hidden=true);
+ const sleepRoot=sleepSection.querySelector('.complete-adhkar-list')||document.createElement('div');
  sleepRoot.className='complete-adhkar-list';sleepSection.appendChild(sleepRoot);
  renderItems(sleepSection,sleepItems,'sleep');
  window.malokaChooseAdhkar=choose;
