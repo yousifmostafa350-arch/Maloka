@@ -211,7 +211,13 @@ $('find').oninput=notes;notes();
 <button id="slept">خلصت، عاوزة أفضفض قبل النوم</button>
 <div id="sleep" hidden><h3>أسئلة التدوين قبل النوم</h3><p>اكتبي اللي تحبيه بس، ومش لازم تحلي حاجة دلوقتي.</p>
 <textarea placeholder="إيه أكتر حاجة شاغلة دماغك؟"></textarea><textarea placeholder="إيه اللي حصل النهارده وعاوزة تحكيه؟"></textarea><textarea placeholder="إيه حاجة حلوة حصلت؟"></textarea><textarea placeholder="إيه اللي ممكن يستنى لبكرة؟"></textarea>
-<button id="dump">احفظي في يومياتي</button><p id="smsg" role="status"></p></div></details>
+<button id="dump">احفظي في يومياتي</button><p id="smsg" role="status"></p></div>
+<div id="sleepReassure" class="sleep-reassure" role="note" hidden>
+<h3>🌙 طمّني قلبك يا ملوكة</h3>
+<p>الأفكار اللي جتلك دلوقتي عن الموت دي وسواس، مش حقيقة ومش نذير، وإنتِ مش مسؤولة عنه ولا ذنبك فيه. انتِ في أمان، وذكرك لربنا قبل النوم حصن ليكي.</p>
+<p>مش مطلوب منك تردي على الفكرة ولا تدوري على يقين؛ سيبيها تعدي كأنها صوت بعيد، خدي نفس هادي، وارجعي لذكرك أو لحاجة بتحبيها.</p>
+<p>ربنا رحيم بيكي وبيرحم تعبك. ولو الوسواس زاد، كملي مع دكتورك أو أخصائية نفسية — ده مش ضعف، ده خطوة شجاعة. تصبحي على خير 🌷</p>
+</div></details>
 <details><summary>أذكار الصباح والمساء 🤲</summary>
 <p>من صحيح البخاري ومسلم. لو فاتك حاجة، عادي.</p>
 <div data-z="سبحان الله وبحمده|100"></div><div data-z="لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير|100"></div>
@@ -285,6 +291,41 @@ $('helpStart').onclick=()=>{const v=$('helpNeed').value;$('helpResult').textCont
 <label><input type="checkbox" id="darkMode" style="width:auto"> الوضع الليلي</label>
 <hr><h3>تذكير يومي (وقت فتح التطبيق)</h3><label>الوقت<input type="time" id="reminderTime" value="20:00"></label><label><input type="checkbox" id="reminderOn" style="width:auto"> فعّلي التذكير</label><button id="saveSettings">حفظ الإعدادات</button><p class="tiny" id="settingsMsg" role="status">التذكير يظهر أثناء فتح التطبيق أو عند الرجوع إليه؛ لا يضمن المتصفح تنبيهًا في الخلفية بعد إغلاقه.</p>
 </details>
+<section id="exerciseSection" class="maloka-tool-page" hidden>
+<div class="exercise-intro">
+<h3>🏋️‍♀️ تمرين البيت — 22 دقيقة</h3>
+<p class="soft">نحت وشد الجسم كامل، مقاومة بدون أوزان وبدون قفز. تقدري تعملي اللي تقدري عليه وترتاحي وقت ما تحبي.</p>
+</div>
+<div class="video-frame">
+<iframe src="https://www.youtube.com/embed/uncpFTbQQ2c" title="نحت وشد الجسم كامل — 22 دقيقة مقاومة بدون أوزان بدون قفز | Full Body Workout" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<p class="video-title">🎬 نحت وشد الجسم كامل 🔥 22 دقيقة مقاومة بدون أوزان بدون قفز | Full Body Workout</p>
+<p class="soft">من قناة Doha Dergham ضحي درغام</p>
+<p><a href="https://youtu.be/uncpFTbQQ2c?si=x4Xsu3UD10use-Ad" target="_blank" rel="noopener">فتح الفيديو على يوتيوب ↗</a></p>
+<div class="exercise-track">
+<button type="button" id="exerciseDone">خلصت التمرين النهارده 💪</button>
+<p id="exerciseMsg" class="soft" role="status"></p>
+</div>
+<p class="tiny">لو حسّيتي بدوخة أو تعب شديد وقفي فورًا. ولو عندك حالة صحية أو إصابة، استشيري دكتورك قبل التمرين.</p>
+</section>
+<section id="challengeSection" class="maloka-tool-page" hidden>
+<div class="challenge-card">
+<p class="soft">تحدي بيتغير كل يوم: ذكر بسيط وعدد كبير شوية، بس على مهلك — مش لازم تخلصيه مرة واحدة، ومش امتحان.</p>
+<h3 id="challengeText">سبحان الله</h3>
+<p class="challenge-numbers"><strong id="challengeCount">0</strong> من <span id="challengeTarget">1000</span></p>
+<div class="challenge-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="challengeBar"><span id="challengeFill"></span></div>
+<p id="challengeHint" class="soft"></p>
+<div class="challenge-actions">
+<button type="button" id="challengeTap">عدّي +1</button>
+<button type="button" class="alt" data-add="10">+10</button>
+<button type="button" class="alt" data-add="50">+50</button>
+<button type="button" class="alt" data-add="100">+100</button>
+<button type="button" class="alt" id="challengeReset">من الأول</button>
+</div>
+<p id="challengeDone" class="challenge-done" role="status" hidden>ما شاء الله! خلصتي تحدي النهارده 🎉</p>
+</div>
+<p class="tiny">التحدي للتنظيم والتحفيز بس؛ والأفضل إنك تقولي الذكر على مهلك وبقلب حاضر، مش للعدد لوحده.</p>
+</section>
 
 
 <script>
@@ -408,20 +449,20 @@ check();
  const back=document.createElement('button');back.type='button';back.className='alt';back.textContent='← رجوع';
  const heading=document.createElement('h2');top.append(back,heading);
  const panel=document.createElement('div');panel.className='page-content';view.append(top,panel);
+ function hidePanelPages(){Array.from(panel.children).forEach(c=>{c.hidden=true;});}
  function showPage(title,content,backAction){
-   panel.replaceChildren(content);heading.textContent=title;
+   hidePanelPages();
+   if(content.parentNode!==panel)panel.appendChild(content);
+   content.hidden=false;heading.textContent=title;
    intro.hidden=true;grid.hidden=true;view.hidden=false;
    back.onclick=backAction||showHome;window.scrollTo(0,0);
  }
  function showHome(){
    intro.hidden=false;grid.hidden=false;view.hidden=true;
-   sections.forEach(d=>{d.hidden=true;});
    window.scrollTo(0,0);
  }
  function showDetail(d,title){
-   panel.replaceChildren(d);d.hidden=false;d.open=true;heading.textContent=title;
-   intro.hidden=true;grid.hidden=true;view.hidden=false;
-   back.onclick=showHome;window.scrollTo(0,0);
+   showPage(title,d,showHome);d.open=true;
  }
  const subPage=document.createElement('div');subPage.className='adhkar-menu';
  function menuButton(label,emoji,fn){
@@ -443,17 +484,37 @@ check();
    showPage('الأذكار',subPage,showHome);
  }
  grid.append(menuButton('الأذكار','🤲',showAdhkarMenu));
+ const exerciseSection=document.getElementById('exerciseSection');
+ if(exerciseSection)grid.append(menuButton('التمرين','🏋️‍♀️',()=>{exerciseSection.hidden=false;showPage('التمرين',exerciseSection,showHome)}));
+ const challengeSection=document.getElementById('challengeSection');
+ if(challengeSection)grid.append(menuButton('تحدي اليوم','🎯',()=>{challengeSection.hidden=false;showPage('تحدي اليوم',challengeSection,showHome)}));
  const todo=sections.find(d=>/مهام المذاكرة|to\s*do\s*list/i.test(d.querySelector(':scope > summary')?.textContent||''));
  const studyWithMe=sections.find(d=>d.id==='study'||/study with me/i.test(d.querySelector(':scope > summary')?.textContent||''));
  function moveSectionToPanel(d){
-   const summary=d.querySelector(':scope > summary');if(summary)summary.remove();
    d.hidden=true;d.open=true;d.classList.add('maloka-section');panel.appendChild(d);
  }
+ const priority=['يومياتي','Study with me','To do list','رحلتي','أقدر أواجه','وقت القلق','رسائلي','تقويمي','تقييمي','أذكار إضافية','بياناتي','إعداداتي'];
+ const tiles=[];
  sections.forEach(d=>{
+   const raw=d.querySelector(':scope > summary')?.textContent.trim()||'';
    moveSectionToPanel(d);
-   if(d===todo)grid.append(menuButton('To do list','📝',()=>showDetail(d,'To do list')));
-   if(d===studyWithMe)grid.append(menuButton('Study with me','🌳',()=>showDetail(d,'Study with me')));
+   let label='',icon='';
+   if(d===todo){label='To do list';icon='📝';}
+   else if(d===studyWithMe){label='Study with me';icon='🌳';}
+   else if(/كلام بيني وبين نفسي|يومياتي|journaling/i.test(raw)){label='يومياتي';icon='📖';}
+   else if(/رحلتي نحو الاستقلال/.test(raw)){label='رحلتي';icon='🌷';}
+   else if(/أنا أقدر أواجه/.test(raw)){label='أقدر أواجه';icon='🌱';}
+   else if(/تقييم يومي/.test(raw)){label='تقييمي';icon='🌼';}
+   else if(/بياناتي/.test(raw)){label='بياناتي';icon='🗂️';}
+   else if(/وقت ما القلق يعلى/.test(raw)){label='وقت القلق';icon='🫂';}
+   else if(/رسائل لنفسي/.test(raw)){label='رسائلي';icon='💌';}
+   else if(/أذكار إضافية/.test(raw)){label='أذكار إضافية';icon='📿';}
+   else if(/تقويمي/.test(raw)){label='تقويمي';icon='🗓️';}
+   else if(/إعداداتي/.test(raw)){label='إعداداتي';icon='🎀';}
+   if(label)tiles.push({label,icon,d});
  });
+ tiles.sort((a,b)=>priority.indexOf(a.label)-priority.indexOf(b.label));
+ tiles.forEach(t=>grid.append(menuButton(t.label,t.icon,()=>showDetail(t.d,t.label))));
  const archive=document.getElementById('archive');
  if(archive){archive.hidden=true;const h=archive.querySelector('h2');if(h)h.remove();panel.appendChild(archive);}
  // Keep the old feature nodes and their handlers intact but out of the primary navigation.
@@ -497,7 +558,7 @@ main{background:transparent!important}
 .quran-verses{max-height:62vh;overflow:auto;padding:8px;border:1px solid rgba(201,154,67,.45);border-radius:16px}
 @media(max-width:420px){#homeGrid,.adhkar-menu{gap:8px}.adhkar-item{padding:10px}}
 </style>
-<script src="./adhkar-data.js?v=20261230-adhkar1"></script>
+<script src="./adhkar-data.js?v=20261230-adhkar2"></script>
 <script id="maloka-complete-adhkar">
 (()=>{
  const morning=document.querySelector('details > summary')?.parentElement;
@@ -536,17 +597,12 @@ main{background:transparent!important}
   const title=daySection.querySelector(':scope>p');if(title)title.textContent=kind==='الصباح'?'أذكار الصباح — من القرآن والسنة.':'أذكار المساء — من القرآن والسنة.';
   renderItems(daySection,kind==='الصباح'?morningItems:eveningItems,'day-'+kind);
  }
+ daySection.querySelectorAll('[data-z]').forEach(x=>x.hidden=true);
  sleepSection.querySelectorAll('[data-z]').forEach(x=>x.hidden=true);
  const sleepRoot=sleepSection.querySelector('.complete-adhkar-list')||document.createElement('div');
  sleepRoot.className='complete-adhkar-list';sleepSection.appendChild(sleepRoot);
  renderItems(sleepSection,sleepItems,'sleep');
  window.malokaChooseAdhkar=choose;
- const oldShow=window.showAdhkar;
- const navScript=[...document.scripts].find(s=>s.textContent.includes('function showAdhkar(kind)'));
- if(navScript){
-  navScript.textContent=navScript.textContent.replace("function showAdhkar(kind){","function showAdhkar(kind){
-   if(kind==='الصباح'||kind==='المساء'){window.malokaChooseAdhkar(kind);}");
- }
  fetch('./morning.json').then(response=>{if(!response.ok)throw new Error('تعذر تحميل morning.json');return response.json()}).then(rows=>{
   morningItems=rows.map(item=>['الذكر '+item.order,item.content,String(item.count),item.source]);
   choose('الصباح');
@@ -665,6 +721,8 @@ function render(){
  const rewardForm=el('div');const name=document.createElement('input');name.placeholder='اكتبي مكافأتك';name.setAttribute('aria-label','اسم المكافأة');const cost=document.createElement('select');[[50,'50 نقطة'],[100,'100 نقطة'],[200,'200 نقطة']].forEach(([v,t])=>{const o=el('option',t);o.value=String(v);cost.append(o)});const add=el('button','إضافة مكافأة');add.type='button';add.onclick=()=>{if(!name.value.trim())return;game.rewards.push({name:name.value.trim(),cost:+cost.value,claimed:false});save();render()};rewardForm.append(name,cost,add);dashboard.append(rewardForm);
 }
 document.addEventListener('maloka-adhkar-completed',e=>{award('adhkar-'+today()+'-'+String(e.detail?.id||'item'),5)});
+document.addEventListener('maloka-challenge-completed',e=>{award('challenge-'+(e.detail?.date||today()),30)});
+document.addEventListener('maloka-exercise-completed',e=>{award('exercise-'+(e.detail?.date||today()),20)});
 document.addEventListener('change',e=>{const c=e.target;if(!(c instanceof HTMLInputElement)||c.type!=='checkbox'||!c.closest('#tasks')||!c.checked)return;const li=c.closest('li'),id=li?.dataset.taskId;if(!id)return;const taskText=li.textContent;let pts=10;if(taskText.includes('مهم'))pts=20;else if(taskText.includes('لو في وقت'))pts=5;award(id,pts)},{capture:true});
 const taskList=document.getElementById('tasks');if(taskList)new MutationObserver(()=>render()).observe(taskList,{childList:true,subtree:true});
 render();
@@ -698,6 +756,113 @@ render();
  grid.prepend(stage);grid.classList.add('brain-hub');
  const place=()=>{const g=document.getElementById('malokaGameDashboard');if(g&&!g.contains(grid))g.before(grid)};
  place();addEventListener('load',()=>setTimeout(place,0));
+})();
+</script>
+
+<style id="maloka-tools-style">
+.maloka-tool-page{color:#fff3dc}
+.maloka-tool-page h3{color:#f2cc7b;font-family:'El Messiri',serif;margin:6px 0 10px;font-size:1.4rem}
+#exerciseSection .exercise-intro{margin-bottom:8px}
+#exerciseSection .video-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:1px solid rgba(201,154,67,.6);background:#000;margin:12px 0;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+#exerciseSection .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#exerciseSection .video-title{font-weight:700;line-height:1.8;color:#fff0d5;margin:10px 0 2px}
+.exercise-track{margin-top:10px;padding-top:6px}
+.challenge-card{padding:16px 14px;border:1px solid rgba(201,154,67,.55);border-radius:20px;background:radial-gradient(circle at 88% 0%,rgba(220,173,82,.16),transparent 45%),linear-gradient(145deg,#302212,#120d08);text-align:center}
+.challenge-card h3{font-size:1.6rem;margin:10px 0 4px;color:#f4cf82}
+.challenge-numbers{font-size:1.15rem;color:#f8e9ce;margin:4px 0 10px}
+.challenge-numbers strong{font:700 1.8rem 'El Messiri',serif;color:#f3ca78}
+.challenge-track{height:14px;border-radius:20px;background:#493820;overflow:hidden;margin:8px 0 12px;border:1px solid rgba(218,174,88,.3)}
+.challenge-track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#b77d2d,#f3d68c);border-radius:20px;transition:width .25s ease}
+.challenge-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.challenge-actions button{margin:2px;padding:9px 14px}
+.challenge-done{padding:10px 12px;border:1px solid #c99a43;border-radius:14px;background:rgba(126,87,31,.22);color:#ffe7b0!important;font-weight:700}
+.sleep-reassure{padding:16px;margin-top:14px;border:1px solid rgba(201,154,67,.65);border-radius:20px;background:radial-gradient(circle at 10% 0%,rgba(220,173,82,.18),transparent 50%),linear-gradient(145deg,#2d2112,#130e08);color:#fff0d5;animation:pageIn .35s ease}
+.sleep-reassure h3{color:#f2cc7b;font-family:'El Messiri',serif;margin:0 0 8px;font-size:1.25rem}
+.sleep-reassure p{line-height:2;margin:8px 0}
+#sleepReassure[hidden]{display:none!important}
+</style>
+<script id="maloka-tools">
+(()=>{
+ const $=id=>document.getElementById(id);
+ const today=()=>new Date().toLocaleDateString('en-CA');
+ const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+ const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+ // Exercise tracker
+ const exKey='maloka-exercise-v1';
+ let ex=read(exKey,[]);if(!Array.isArray(ex))ex=[];
+ function paintExercise(){
+  const b=$('exerciseDone');if(!b)return;
+  const done=ex.includes(today());
+  b.textContent=done?'تم التمرين النهارده ✅':'خلصت التمرين النهارده 💪';
+  const from=new Date(Date.now()-6*864e5).toLocaleDateString('en-CA');
+  const week=ex.filter(d=>d>=from&&d<=today()).length;
+  const msg=$('exerciseMsg');if(msg)msg.textContent=week?'مرات التمرين في آخر ٧ أيام: '+week:'أول تمرين يبدأ بخطوة صغيرة 🌱';
+ }
+ const exBtn=$('exerciseDone');
+ if(exBtn)exBtn.addEventListener('click',()=>{
+  if(!ex.includes(today())){ex.push(today());write(exKey,ex);document.dispatchEvent(new CustomEvent('maloka-exercise-completed',{detail:{date:today()}}));}
+  paintExercise();
+ });
+ paintExercise();
+
+ // Daily challenge
+ const CHALLENGES=[
+  {text:'سبحان الله',target:1000,hint:'«سبحان الله» — كلمة خفيفة على اللسان، ثقيلة في الميزان.'},
+  {text:'الحمد لله',target:1000,hint:'«الحمد لله» — حمد لله على كل حال.'},
+  {text:'الله أكبر',target:1000,hint:'«الله أكبر» — كبير فوق كل همّ.'},
+  {text:'لا إله إلا الله',target:1000,hint:'«لا إله إلا الله» — كلمة التوحيد.'},
+  {text:'أستغفر الله',target:1000,hint:'«أستغفر الله» — استغفار هادي يطمّن القلب.'},
+  {text:'سبحان الله وبحمده',target:500,hint:'«سبحان الله وبحمده» — غراس الجنة.'},
+  {text:'لا حول ولا قوة إلا بالله',target:500,hint:'«لا حول ولا قوة إلا بالله» — كنز من كنوز الجنة.'}
+ ];
+ const chKey='maloka-challenge-v1';
+ const dayIndex=()=>{const now=new Date();const start=new Date(2026,11,30);const day=Math.round((new Date(now.getFullYear(),now.getMonth(),now.getDate())-start)/864e5);return ((day%CHALLENGES.length)+CHALLENGES.length)%CHALLENGES.length};
+ const idx=dayIndex(),ch=CHALLENGES[idx];
+ let state=read(chKey,null);
+ if(!state||state.date!==today()||state.idx!==idx)state={date:today(),idx,count:0,done:false};
+ function paintChallenge(){
+  const textEl=$('challengeText');if(!textEl)return;
+  textEl.textContent=ch.text;
+  $('challengeTarget').textContent=String(ch.target);
+  $('challengeCount').textContent=String(state.count);
+  $('challengeHint').textContent=ch.hint;
+  const p=Math.min(100,Math.round(state.count/ch.target*100));
+  $('challengeFill').style.width=p+'%';
+  $('challengeBar').setAttribute('aria-valuenow',String(p));
+  $('challengeDone').hidden=!state.done;
+ }
+ function add(n){
+  if(state.count>=ch.target)return;
+  state.count=Math.min(ch.target,state.count+n);
+  if(state.count>=ch.target&&!state.done){state.done=true;document.dispatchEvent(new CustomEvent('maloka-challenge-completed',{detail:{date:state.date,text:ch.text,target:ch.target}}));}
+  write(chKey,state);paintChallenge();
+ }
+ const tap=$('challengeTap');
+ if(tap)tap.addEventListener('click',()=>add(1));
+ document.querySelectorAll('#challengeSection [data-add]').forEach(b=>b.addEventListener('click',()=>add(+b.dataset.add)));
+ const chReset=$('challengeReset');
+ if(chReset)chReset.addEventListener('click',()=>{state.count=0;state.done=false;write(chKey,state);paintChallenge();});
+ paintChallenge();
+ if(state.done)setTimeout(()=>document.dispatchEvent(new CustomEvent('maloka-challenge-completed',{detail:{date:state.date,text:ch.text,target:ch.target}})),0);
+
+ // Sleep adhkar reassurance for death-related waswas
+ const box=$('sleepReassure');
+ if(box){
+  const reveal=(scroll)=>{if(box.hidden)box.hidden=false;if(scroll)setTimeout(()=>box.scrollIntoView({behavior:'smooth',block:'nearest'}),120);};
+  const dump=$('dump'),smsg=$('smsg');
+  if(dump)dump.addEventListener('click',()=>{if(smsg&&/اتحفظ/.test(smsg.textContent))reveal(true);});
+  const sleepSection=[...document.querySelectorAll('details')].find(d=>/أذكار النوم/.test(d.querySelector(':scope>summary')?.textContent||''));
+  const checkAll=()=>{
+   if(!sleepSection)return;
+   const list=sleepSection.querySelector('.complete-adhkar-list');if(!list)return;
+   const cards=list.querySelectorAll('.adhkar-item').length;
+   let doneCount=0;try{doneCount=Object.keys(JSON.parse(localStorage.getItem('maloka-adhkar-done-v3-'+today())||'{}')).filter(k=>k.startsWith('sleep-')).length}catch(e){}
+   if(doneCount>0&&cards===0)reveal(true);
+  };
+  document.addEventListener('maloka-adhkar-completed',e=>{if(String(e.detail&&e.detail.id||'').startsWith('sleep-'))setTimeout(checkAll,60);});
+  setTimeout(checkAll,300);
+ }
 })();
 </script>
 </body>
